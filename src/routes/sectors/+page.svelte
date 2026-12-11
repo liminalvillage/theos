@@ -1,0 +1,111 @@
+<script lang="ts">
+  import { camera, SECTORS_BASE } from "$lib/backdrop/camera.svelte";
+  import { SITE } from "$lib/content/manifest";
+  import { pointed } from "$lib/sectors.svelte";
+
+  let { data } = $props();
+  const written = $derived(data.sectors.filter((s) => s.written).length);
+
+  $effect(() => {
+    camera.base = SECTORS_BASE;
+    camera.days = 0;
+  });
+</script>
+
+<svelte:head>
+  <title>12 SECTors | {SITE.name}</title>
+  <meta
+    name="description"
+    content="The twelve sectors of THΞOS: twelve lenses on one interconnected whole, from community and governance to food, energy and wellbeing."
+  />
+</svelte:head>
+
+<div class="column">
+  <h1>12 SECTors</h1>
+  <p class="status">
+    Twelve lenses on one interconnected whole. {written === 1
+      ? "One sector is"
+      : `${written} sectors are`} written so far; the others are open for a first draft.
+  </p>
+
+  <ol class="sectors veil">
+    {#each data.sectors as s (s.slug)}
+      <li class:pointed={pointed.slug === s.slug}>
+        <a
+          href="/sectors/{s.slug}/"
+          onpointerenter={() => (pointed.slug = s.slug)}
+          onpointerleave={() => (pointed.slug = null)}
+          onfocus={() => (pointed.slug = s.slug)}
+          onblur={() => (pointed.slug = null)}
+        >
+          {s.title}
+        </a>
+        {#if !s.written}<span class="unwritten">not written yet</span>{/if}
+      </li>
+    {/each}
+  </ol>
+
+  <section class="essay" aria-labelledby="slicing-title">
+    <h2 id="slicing-title">Slicing the Pie</h2>
+    <p class="sub">A prosocial coordination protocol for the people and the planet</p>
+    <div class="prose veil">
+      {@html data.slicing}
+    </div>
+  </section>
+</div>
+
+<style>
+  h1 {
+    font-size: clamp(2.6rem, 6vw, 4.2rem);
+  }
+  .status {
+    margin-top: 1.1rem;
+    color: var(--ink-soft);
+    text-wrap: pretty;
+  }
+  .sectors {
+    margin: 2.6rem 0 0;
+    padding-left: 2.2em;
+    font-size: 1.15rem;
+    line-height: 1.3;
+  }
+  .sectors li {
+    padding-left: 0.4em;
+  }
+  .sectors li + li {
+    margin-top: 0.55em;
+  }
+  .sectors li::marker {
+    color: var(--accent);
+    font-size: 0.85em;
+  }
+  .sectors a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .sectors .pointed a,
+  .sectors a:hover {
+    color: var(--accent-ink);
+    text-decoration: underline;
+    text-decoration-thickness: 0.06em;
+  }
+  .unwritten {
+    margin-left: 0.5em;
+    font-size: 0.8em;
+    font-style: italic;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .essay {
+    margin-top: clamp(6rem, 24vh, 12rem);
+  }
+  .essay h2 {
+    font-size: clamp(2.1rem, 4.6vw, 3.3rem);
+  }
+  .sub {
+    margin: 0.7rem 0 3.2rem;
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--ink-soft);
+  }
+</style>

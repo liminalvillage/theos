@@ -1,0 +1,110 @@
+<script lang="ts">
+  import { page } from "$app/state";
+  import { REPO } from "$lib/content/manifest";
+  import { theme, toggleTheme } from "$lib/theme.svelte";
+
+  const inSectors = $derived(page.url.pathname.startsWith("/sectors"));
+</script>
+
+<header class="head">
+  <a class="wordmark" href="/" aria-label="THΞOS, home">THΞOS</a>
+  <nav aria-label="Site">
+    <a href="/#introduction" aria-current={inSectors ? undefined : "page"}>Proposal</a>
+    <a href="/sectors/" aria-current={inSectors ? "page" : undefined}>Sectors</a>
+    <a href={REPO}>GitHub</a>
+    <button
+      type="button"
+      onclick={toggleTheme}
+      aria-label={theme.current === "dark" ? "Switch to the day theme" : "Switch to the night theme"}
+    >
+      <!-- Shows the theme in use: a moon by night, a sun by day. -->
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        {#if theme.current === "dark"}
+          <path d="M15.5 3.6a8.6 8.6 0 1 0 4.9 12.9A7 7 0 0 1 15.5 3.6z" />
+        {:else}
+          <circle cx="12" cy="12" r="4.4" />
+          <path
+            d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"
+          />
+        {/if}
+      </svg>
+    </button>
+  </nav>
+</header>
+
+<style>
+  .head {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 5;
+    height: var(--head);
+    padding-inline: var(--gutter);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    background: color-mix(in srgb, var(--paper) 93%, transparent);
+  }
+  /* Text scrolling up fades out under the bar instead of meeting a hard edge. */
+  .head::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto 0;
+    height: 1.6rem;
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--paper) 93%, transparent), transparent);
+    pointer-events: none;
+  }
+  .wordmark {
+    font-size: 1.3rem;
+    letter-spacing: 0.22em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.9rem, 3vw, 2rem);
+    font-size: 0.95rem;
+  }
+  nav a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    padding-block: 0.3rem;
+    border-bottom: 1px solid transparent;
+  }
+  nav a:hover {
+    color: var(--ink);
+  }
+  nav a[aria-current="page"] {
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+  }
+  button {
+    display: grid;
+    place-items: center;
+    width: 2.3rem;
+    height: 2.3rem;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--card) 70%, transparent);
+    color: var(--accent);
+    cursor: pointer;
+  }
+  button:hover {
+    border-color: var(--accent);
+  }
+  svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  @media (max-width: 26rem) {
+    .wordmark {
+      font-size: 1.1rem;
+      letter-spacing: 0.16em;
+    }
+  }
+</style>

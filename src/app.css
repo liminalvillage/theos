@@ -1,0 +1,267 @@
+/*
+  THΞOS wears kronOS's seed-of-life skin: indigo and gold by night, cream and
+  amethyst by day. The tokens below are that skin's palette; the canvas
+  backdrop (components/Backdrop.svelte) reads them from here.
+*/
+
+:root {
+  --font: "EB Garamond Variable", "EB Garamond", Garamond, "Iowan Old Style",
+    "Palatino Linotype", Palatino, Georgia, serif;
+
+  --gutter: clamp(1.25rem, 6vw, 6.5rem);
+  --measure: 34rem;
+  --head: 4.25rem;
+
+  /* The centre of the geometry, in % of the stage (read by the backdrop). */
+  --dial-x: 50;
+  --dial-y: 30;
+
+  color-scheme: dark;
+  --paper: #120e22;
+  --paper-deep: #0b0817;
+  --card: #1b1630;
+  --ink: #f4eedd;
+  --ink-soft: #d3c8b0;
+  --muted: #b0a48c;
+  --accent: #e3bf6a;
+  --accent-deep: #b8933f;
+  --accent-ink: #f0d38f;
+  --on-accent: #221805;
+  --second: #aa92ec;
+  --line: #2c2547;
+  --tone-1: #2a2142;
+  --tone-2: #1d1238;
+  --tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='104'%3E%3Cg fill='none' stroke='%23e3bf6a' stroke-opacity='0.07' stroke-width='1'%3E%3Ccircle cx='60' cy='52' r='16'/%3E%3Ccircle cx='76' cy='52' r='16'/%3E%3Ccircle cx='44' cy='52' r='16'/%3E%3Ccircle cx='68' cy='38.1' r='16'/%3E%3Ccircle cx='52' cy='38.1' r='16'/%3E%3Ccircle cx='68' cy='65.9' r='16'/%3E%3Ccircle cx='52' cy='65.9' r='16'/%3E%3Ccircle cx='60' cy='52' r='32'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --paper: #f8f4ea;
+  --paper-deep: #efe8d8;
+  --card: #fffcf5;
+  --ink: #231c3a;
+  --ink-soft: #4a4163;
+  --muted: #5a5172;
+  --accent: #6a3fa6;
+  --accent-deep: #512f82;
+  --accent-ink: #57338c;
+  --on-accent: #ffffff;
+  --second: #966e1e;
+  --line: #e6dcc6;
+  --tone-1: #fdf3d6;
+  --tone-2: #ece3f4;
+  --tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='104'%3E%3Cg fill='none' stroke='%238a6a2a' stroke-opacity='0.1' stroke-width='1'%3E%3Ccircle cx='60' cy='52' r='16'/%3E%3Ccircle cx='76' cy='52' r='16'/%3E%3Ccircle cx='44' cy='52' r='16'/%3E%3Ccircle cx='68' cy='38.1' r='16'/%3E%3Ccircle cx='52' cy='38.1' r='16'/%3E%3Ccircle cx='68' cy='65.9' r='16'/%3E%3Ccircle cx='52' cy='65.9' r='16'/%3E%3Ccircle cx='60' cy='52' r='32'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+@media (min-width: 60rem) {
+  :root {
+    --dial-x: 72;
+    --dial-y: 50;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* The skin's still backdrop: what shows without JavaScript or a canvas. */
+  background:
+    var(--tile),
+    radial-gradient(60% 45% at 50% 40%, var(--tone-1) 0%, transparent 72%),
+    radial-gradient(90% 50% at 50% 110%, var(--tone-2) 0%, transparent 70%),
+    var(--paper);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: clamp(1.1875rem, 1.06rem + 0.42vw, 1.375rem);
+  line-height: 1.55;
+  font-optical-sizing: auto;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  scroll-padding-top: calc(var(--head) + 1rem);
+}
+
+/* Jumps within a page glide; a new page opens at its top at once. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.navigating) {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.012em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--accent-ink);
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.18em;
+}
+a:hover {
+  text-decoration-thickness: 0.12em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.skip {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 10;
+  padding: 0.4rem 0.9rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: 999px;
+  transform: translateY(-300%);
+}
+.skip:focus {
+  transform: none;
+}
+
+/* ── Layout ─────────────────────────────────────────────────────────────── */
+
+/* One column of text on the left; the geometry keeps the right. */
+.column {
+  padding-inline: var(--gutter);
+}
+.column > * {
+  max-width: var(--measure);
+}
+
+/*
+  A veil of the ground colour behind running text, so the geometry stays a
+  background there. Headings stand outside it, on the open figure.
+*/
+.veil {
+  position: relative;
+  isolation: isolate;
+}
+.veil::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -2.5rem calc(-1 * var(--gutter));
+  background: color-mix(in srgb, var(--paper) 84%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+  pointer-events: none;
+}
+@media (min-width: 60rem) {
+  .veil::before {
+    inset: -2.5rem -9rem -2.5rem calc(-1 * var(--gutter));
+    background: linear-gradient(
+      to right,
+      color-mix(in srgb, var(--paper) 88%, transparent) 0 72%,
+      transparent
+    );
+  }
+}
+
+.button {
+  display: inline-block;
+  padding: 0.5em 1.35em 0.56em;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+.button:hover {
+  background: var(--accent-ink);
+}
+:root[data-theme="light"] .button:hover {
+  background: var(--accent-deep);
+}
+
+/* ── Running text (rendered markdown) ───────────────────────────────────── */
+
+.prose > * + * {
+  margin-top: 1em;
+}
+.prose h2 {
+  font-size: 1.7rem;
+  margin-top: 2.4em;
+}
+.prose h3 {
+  font-size: 1.3rem;
+  font-style: italic;
+  margin-top: 2em;
+}
+.prose h2 + *,
+.prose h3 + * {
+  margin-top: 0.6em;
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.2em;
+}
+.prose li + li {
+  margin-top: 0.45em;
+}
+.prose li::marker {
+  color: var(--accent);
+}
+.prose blockquote {
+  margin-inline: 0;
+  padding-left: 1.1em;
+  border-left: 1px solid var(--accent);
+  color: var(--ink-soft);
+  font-style: italic;
+}
+.prose blockquote > * + * {
+  margin-top: 0.8em;
+}
+.prose code {
+  font-size: 0.82em;
+}
+/* Diagrams were drawn for white paper: give them a plate in either theme. */
+.prose .plate {
+  margin-block: 1.6em;
+}
+.prose .plate img {
+  display: block;
+  padding: 0.75rem;
+  background: #fffcf5;
+  border-radius: 0.5rem;
+  border: 1px solid var(--line);
+}
