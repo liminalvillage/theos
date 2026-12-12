@@ -1,5 +1,6 @@
 <script lang="ts">
   import { camera } from "$lib/backdrop/camera.svelte";
+  import Prose from "$lib/components/Prose.svelte";
   import { REPO, SITE } from "$lib/content/manifest";
 
   let { data } = $props();
@@ -58,7 +59,7 @@
       <h2 id="{c.slug}-title">{c.title}</h2>
     </header>
     <div class="prose veil">
-      {@html c.html}
+      <Prose parts={c.parts} />
     </div>
   </section>
 {/each}
@@ -67,8 +68,8 @@
   <h2>The proposal continues in twelve sectors</h2>
   <p class="veil">
     Every field of life is a lens on the same whole. The sectors are where the protocol meets
-    each of them, and most are still unwritten: this is a living proposal, and contributions to
-    its definition and refinement are welcome.
+    each of them: twelve first drafts of how it would help, open to revision like the rest of
+    this living proposal.
   </p>
   <p class="actions">
     <a class="button" href="/sectors/">Explore the twelve sectors</a>

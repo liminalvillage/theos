@@ -1,10 +1,11 @@
 <script lang="ts">
   import { camera, SECTORS_BASE } from "$lib/backdrop/camera.svelte";
+  import Prose from "$lib/components/Prose.svelte";
   import { SITE } from "$lib/content/manifest";
   import { pointed } from "$lib/sectors.svelte";
 
   let { data } = $props();
-  const written = $derived(data.sectors.filter((s) => s.written).length);
+  const unwritten = $derived(data.sectors.filter((s) => !s.written).length);
 
   $effect(() => {
     camera.base = SECTORS_BASE;
@@ -23,9 +24,9 @@
 <div class="column">
   <h1>12 SECTors</h1>
   <p class="status">
-    Twelve lenses on one interconnected whole. {written === 1
-      ? "One sector is"
-      : `${written} sectors are`} written so far; the others are open for a first draft.
+    Twelve lenses on one interconnected whole. Each sector is a first draft of how the protocol
+    would help in that field{unwritten ? `; ${unwritten} still wait to be written` : ""}, and
+    each is open to revision.
   </p>
 
   <ol class="sectors veil">
@@ -41,6 +42,7 @@
           {s.title}
         </a>
         {#if !s.written}<span class="unwritten">not written yet</span>{/if}
+        {#if s.summary}<p class="summary">{s.summary}</p>{/if}
       </li>
     {/each}
   </ol>
@@ -49,7 +51,7 @@
     <h2 id="slicing-title">Slicing the Pie</h2>
     <p class="sub">A prosocial coordination protocol for the people and the planet</p>
     <div class="prose veil">
-      {@html data.slicing}
+      <Prose parts={data.slicing} />
     </div>
   </section>
 </div>
@@ -73,7 +75,14 @@
     padding-left: 0.4em;
   }
   .sectors li + li {
-    margin-top: 0.55em;
+    margin-top: 0.9em;
+  }
+  .summary {
+    margin-top: 0.15em;
+    font-size: 0.82em;
+    line-height: 1.4;
+    color: var(--ink-soft);
+    text-wrap: pretty;
   }
   .sectors li::marker {
     color: var(--accent);

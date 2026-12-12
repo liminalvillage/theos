@@ -4,8 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite dev",
-    "build": "vite build",
+    "content": "node scripts/content.mjs",
+    "figures": "node scripts/figures.mjs",
+    "dev": "node scripts/content.mjs && vite dev",
+    "build": "node scripts/content.mjs && vite build",
     "preview": "vite preview",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "test": "vitest run"
@@ -15,6 +17,7 @@
     "@sveltejs/adapter-static": "^3.0.11",
     "@sveltejs/kit": "^2.70.4",
     "@sveltejs/vite-plugin-svelte": "^5.1.1",
+    "@types/node": "^22.20.8",
     "marked": "^18.4.1",
     "svelte": "^5.60.2",
     "svelte-check": "^4.7.9",

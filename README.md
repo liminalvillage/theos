@@ -1,8 +1,9 @@
 # THΞOS website
 
 The website of THΞOS, the Holonic Earth Operating System: an open source
-proposal for a prosocial coordination protocol. It carries the whole text of
-the proposal (previously the GitBook at docs.theos.io) and its twelve sectors.
+proposal for a prosocial coordination protocol. It shows the whole text of
+the proposal and its twelve sectors, which are written in the GitBook at
+docs.theos.io.
 
 Built with SvelteKit and prerendered to plain HTML, so any static file host
 can serve it.
@@ -11,28 +12,59 @@ can serve it.
 
 ```sh
 pnpm install
-pnpm dev        # http://localhost:5173
-pnpm build      # writes the site to build/
+pnpm dev        # fetches the text, then http://localhost:5173
+pnpm build      # fetches the text, then writes the site to build/
 pnpm preview    # serves build/
 pnpm check      # type-check
-pnpm test       # the backdrop's geometry tests
+pnpm test       # the backdrop's geometry and the GitBook reader
 ```
 
-Deploy by uploading the contents of `build/`.
+Deploy by uploading the contents of `build/`. The build needs `git` and
+access to GitHub. The site changes only when it is built again, so a change
+in the GitBook reaches it at the next build.
 
-## Edit the text
+## Where the text lives
 
-All of the text is markdown in `src/lib/content`:
+The GitBook is the only source of the text and its images. GitBook keeps it
+in step with the repository
+[liminalvillage/theosdocs](https://github.com/liminalvillage/theosdocs), in
+both directions: an edit made in GitBook is committed there, and a commit
+there appears in GitBook.
 
-- `chapters/<slug>.md`: the ten chapters of the proposal, shown on the home
-  page in the order listed in `manifest.ts`.
-- `sectors/<slug>.md`: the twelve sectors. A sector whose file is empty shows
-  as "not written yet" and invites a first draft; write in the file and the
-  page appears.
-- `sectors/_slicing-the-pie.md`: the essay on the sectors page.
-- `manifest.ts`: titles, order, and the site's name and description.
+`pnpm content` (run by `pnpm dev` and `pnpm build`) fetches that repository
+into `content/`, which this repository ignores. The site reads from it:
 
-Images used by the text live in `static/images/docs`.
+- `SUMMARY.md` gives the titles and the order. Its first group is the
+  proposal, shown as chapters on the home page. Its second group opens with
+  the essay shown on the sectors page, followed by the sectors.
+- Each page's address here is made from its title, so renaming a page in the
+  GitBook changes its address.
+- A sector's one-line summary is its page description in GitBook. A sector
+  page with no text shows as "not written yet".
+- Images and files come from the GitBook's `.gitbook/assets`. Only the ones
+  a page uses are copied into the built site.
+
+To try out a change before it is published, edit the files in `content/`.
+While `content/` has uncommitted edits or is on a branch other than `main`,
+`pnpm content` leaves it alone.
+
+`src/lib/content/manifest.ts` holds only the site's own name, description
+and links.
+
+## Diagrams
+
+The line drawings that explain the proposal are Svelte components in
+`src/lib/figures`, drawn in the skin's colours so they follow day and night.
+
+Each one is also stored in the GitBook as an image, `figure-<name>.svg`, so
+that the GitBook shows it and decides where it goes and what its caption
+says. When this site meets an image with such a name, it draws the live
+diagram in its place.
+
+To add or change a diagram: write the component, list it in `names.ts` and
+`index.ts` (its default caption and its description for screen readers), run
+`pnpm figures` to write the image files into `content/`, and commit them to
+the GitBook's repository. In GitBook, insert the image where it belongs.
 
 ## The backdrop
 

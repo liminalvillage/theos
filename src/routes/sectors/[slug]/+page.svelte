@@ -1,10 +1,11 @@
 <script lang="ts">
   import { camera, SECTORS_BASE } from "$lib/backdrop/camera.svelte";
-  import { SITE, editUrl } from "$lib/content/manifest";
+  import Prose from "$lib/components/Prose.svelte";
+  import { SITE } from "$lib/content/manifest";
 
   let { data } = $props();
   const s = $derived(data.sector);
-  const edit = $derived(editUrl(`sectors/${s.slug}.md`));
+  const edit = $derived(s.edit);
 
   // Each sector turns the figure one twelfth of a circle.
   $effect(() => {
@@ -17,17 +18,20 @@
   <title>{s.title} | {SITE.name}</title>
   <meta
     name="description"
-    content="{s.title}: sector {s.number} of the twelve sectors of THΞOS, the Holonic Earth Operating System."
+    content="{s.title}, sector {s.number} of the twelve sectors of THΞOS. {s.summary}"
   />
 </svelte:head>
 
 <article class="column">
   <p class="where"><a href="/sectors/">12 SECTors</a>, sector {s.number} of {data.sectors.length}</p>
-  <h1>{s.title}</h1>
+  <header>
+    <h1>{s.title}</h1>
+    {#if s.summary}<p class="summary">{s.summary}</p>{/if}
+  </header>
 
   {#if s.written}
     <div class="prose veil">
-      {@html s.html}
+      <Prose parts={s.parts} />
     </div>
     <p class="edit"><a href={edit}>Suggest a change to this sector on GitHub</a></p>
   {:else}
@@ -58,9 +62,20 @@
     font-style: italic;
     color: var(--ink-soft);
   }
-  h1 {
+  header {
     margin: 0.6rem 0 3.2rem;
+  }
+  h1 {
+    margin: 0;
     font-size: clamp(2.3rem, 5vw, 3.6rem);
+  }
+  .summary {
+    margin: 1rem 0 0;
+    font-size: 1.2rem;
+    font-style: italic;
+    line-height: 1.4;
+    color: var(--ink-soft);
+    text-wrap: pretty;
   }
   .unwritten p + p {
     margin-top: 1em;
