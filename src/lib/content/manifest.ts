@@ -8,8 +8,11 @@ export const PAPER = "/Prosocial.pdf";
 export const SITE = {
   name: "THΞOS",
   title: "The Holonic Earth Operating System",
+  // Shown under the name on the home page.
   description:
-    "THΞOS is an open source proposal for a novel social coordination protocol which moves beyond blockchains and conventional scarcity economics to create an holistic behavioural system for humanity, aligned with planetary boundaries.",
+    "THΞOS is an open source proposal for an operating system for the planet we share: a small set of rules by which people could make together everything we will ever need, within what the Earth can renew. None of it runs yet. The first pieces are small enough to build in a weekend.",
+  // For search results and link previews, which cut a long text short.
+  meta: "An open source proposal, not yet built, for a small set of rules by which people could make together everything we need, within what the Earth can renew.",
 };
 
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];

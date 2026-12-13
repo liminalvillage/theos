@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { PAPER, REPO } from "$lib/content/manifest";
+  import { DOCS_REPO, PAPER } from "$lib/content/manifest";
 </script>
 
 <footer class="foot">
@@ -9,7 +9,7 @@
     by Bryan Curtin and Roberto Valenti.
   </p>
   <p>
-    <a href={REPO}>Contribute on GitHub</a>
+    <a href={DOCS_REPO}>Contribute on GitHub</a>
   </p>
 </footer>
 

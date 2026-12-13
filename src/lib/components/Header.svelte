@@ -11,7 +11,8 @@
   <nav aria-label="Site">
     <a href="/#introduction" aria-current={inSectors ? undefined : "page"}>Proposal</a>
     <a href="/sectors/" aria-current={inSectors ? "page" : undefined}>Sectors</a>
-    <a href={REPO}>GitHub</a>
+    <a href="/#invitation">Build</a>
+    <a class="repo" href={REPO}>GitHub</a>
     <button
       type="button"
       onclick={toggleTheme}
@@ -101,10 +102,46 @@
     stroke-linecap: round;
     stroke-linejoin: round;
   }
-  @media (max-width: 26rem) {
+  /* Narrow screens keep the three ways in; GitHub is also in the footer. */
+  @media (max-width: 34rem) {
+    .repo {
+      display: none;
+    }
+  }
+  @media (max-width: 28rem) {
+    .head {
+      gap: 0.75rem;
+    }
     .wordmark {
-      font-size: 1.1rem;
-      letter-spacing: 0.16em;
+      font-size: 1.05rem;
+      letter-spacing: 0.14em;
+    }
+    nav {
+      gap: 0.65rem;
+      font-size: 0.88rem;
+    }
+    button {
+      width: 2rem;
+      height: 2rem;
+    }
+  }
+  /* The narrowest phones, and a desktop window zoomed to 400%. */
+  @media (max-width: 22rem) {
+    .head {
+      padding-inline: 0.9rem;
+      gap: 0.5rem;
+    }
+    .wordmark {
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+    }
+    nav {
+      gap: 0.5rem;
+      font-size: 0.82rem;
+    }
+    button {
+      width: 1.8rem;
+      height: 1.8rem;
     }
   }
 </style>

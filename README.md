@@ -38,9 +38,12 @@ into `content/`, which this repository ignores. The site reads from it:
   proposal, shown as chapters on the home page. Its second group opens with
   the essay shown on the sectors page, followed by the sectors.
 - Each page's address here is made from its title, so renaming a page in the
-  GitBook changes its address.
-- A sector's one-line summary is its page description in GitBook. A sector
-  page with no text shows as "not written yet".
+  GitBook changes its address. The header, the home page and any unwritten sector
+  page link to the last chapter, The Invitation, at `/#invitation`: if that
+  chapter is renamed, change those links too.
+- The line under a chapter's or a sector's title, and under the essay's, is
+  that page's description in GitBook. A sector page with no text shows as
+  "not written yet".
 - Images and files come from the GitBook's `.gitbook/assets`. Only the ones
   a page uses are copied into the built site.
 

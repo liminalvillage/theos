@@ -1,7 +1,7 @@
 <script lang="ts">
   import { camera } from "$lib/backdrop/camera.svelte";
   import Prose from "$lib/components/Prose.svelte";
-  import { REPO, SITE } from "$lib/content/manifest";
+  import { DOCS_REPO, SITE } from "$lib/content/manifest";
 
   let { data } = $props();
 
@@ -22,9 +22,9 @@
 
 <svelte:head>
   <title>{SITE.name} | {SITE.title}</title>
-  <meta name="description" content={SITE.description} />
+  <meta name="description" content={SITE.meta} />
   <meta property="og:title" content="{SITE.name} | {SITE.title}" />
-  <meta property="og:description" content={SITE.description} />
+  <meta property="og:description" content={SITE.meta} />
   <meta property="og:type" content="website" />
 </svelte:head>
 
@@ -38,6 +38,7 @@
     <p class="lede">{SITE.description}</p>
     <p class="actions">
       <a class="button" href="#introduction">Read the proposal</a>
+      <a href="#invitation">Build the first piece</a>
       <a href="/sectors/">Explore the twelve sectors</a>
     </p>
   </div>
@@ -55,8 +56,11 @@
 {#each data.chapters as c (c.slug)}
   <section class="chapter column" id={c.slug} aria-labelledby="{c.slug}-title">
     <header>
-      <span class="numeral" aria-hidden="true">{c.numeral}</span>
-      <h2 id="{c.slug}-title">{c.title}</h2>
+      <div class="title">
+        <span class="numeral" aria-hidden="true">{c.numeral}</span>
+        <h2 id="{c.slug}-title">{c.title}</h2>
+      </div>
+      {#if c.summary}<p class="summary">{c.summary}</p>{/if}
     </header>
     <div class="prose veil">
       <Prose parts={c.parts} />
@@ -65,15 +69,14 @@
 {/each}
 
 <section class="onward column">
-  <h2>The proposal continues in twelve sectors</h2>
+  <h2>Twelve sectors, twelve first things to build</h2>
   <p class="veil">
-    Every field of life is a lens on the same whole. The sectors are where the protocol meets
-    each of them: twelve first drafts of how it would help, open to revision like the rest of
-    this living proposal.
+    The proposal continues in twelve sectors, each a lens on the same whole. Every page shows
+    what the rules would change in its field, what to build first, and where it meets the others.
   </p>
   <p class="actions">
-    <a class="button" href="/sectors/">Explore the twelve sectors</a>
-    <a href={REPO}>Contribute on GitHub</a>
+    <a class="button" href="/sectors/">Choose a sector</a>
+    <a href={DOCS_REPO}>Contribute on GitHub</a>
   </p>
 </section>
 
@@ -172,6 +175,15 @@
     letter-spacing: 0.08em;
     color: var(--accent);
   }
+  /* The chapter in one sentence, set like a sector's summary. */
+  .summary {
+    margin-top: 1rem;
+    font-size: 1.2rem;
+    font-style: italic;
+    line-height: 1.4;
+    color: var(--ink-soft);
+    text-wrap: pretty;
+  }
 
   .onward {
     padding-top: clamp(7rem, 30vh, 15rem);
@@ -190,7 +202,7 @@
       font-size: clamp(3.6rem, 6.2vw, 5.6rem);
     }
     /* The numeral hangs in the margin, as in a treatise. */
-    .chapter header {
+    .title {
       position: relative;
     }
     .numeral {

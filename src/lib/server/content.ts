@@ -101,11 +101,13 @@ function render(path: string): Part[] {
   return parts;
 }
 
+/** The chapters of the proposal; `summary` is the page's description in the GitBook. */
 export const chapters = () =>
   CHAPTERS.map((c, i) => ({
     slug: c.slug,
     title: c.title,
     numeral: roman(i + 1),
+    summary: parsePage(file(c.path)).description,
     parts: render(c.path),
   }));
 
@@ -137,4 +139,7 @@ export const sector = (slug: string) => {
   };
 };
 
-export const slicingThePie = () => render(ESSAY);
+export const slicingThePie = () => ({
+  summary: parsePage(file(ESSAY)).description,
+  parts: render(ESSAY),
+});

@@ -42,6 +42,8 @@
         <a href={edit}>write its first draft on GitHub</a>.
       </p>
     </div>
+    <!-- A written sector links to the last chapter from its own text. -->
+    <p class="build"><a href="/#invitation">How to build the first piece</a></p>
   {/if}
 
   <nav class="pager" aria-label="Neighbouring sectors">
@@ -80,7 +82,8 @@
   .unwritten p + p {
     margin-top: 1em;
   }
-  .edit {
+  .edit,
+  .build {
     margin-top: 3.5rem;
     font-size: 0.95rem;
   }

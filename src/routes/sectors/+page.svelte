@@ -26,7 +26,7 @@
   <p class="status">
     Twelve lenses on one interconnected whole. Each sector is a first draft of how the protocol
     would help in that field{unwritten ? `; ${unwritten} still wait to be written` : ""}, and
-    each is open to revision.
+    each {unwritten ? "written one " : ""}names one small thing to build first.
   </p>
 
   <ol class="sectors veil">
@@ -48,10 +48,12 @@
   </ol>
 
   <section class="essay" aria-labelledby="slicing-title">
-    <h2 id="slicing-title">Slicing the Pie</h2>
-    <p class="sub">A prosocial coordination protocol for the people and the planet</p>
+    <header>
+      <h2 id="slicing-title">Slicing the Pie</h2>
+      {#if data.slicing.summary}<p class="sub">{data.slicing.summary}</p>{/if}
+    </header>
     <div class="prose veil">
-      <Prose parts={data.slicing} />
+      <Prose parts={data.slicing.parts} />
     </div>
   </section>
 </div>
@@ -108,13 +110,18 @@
   .essay {
     margin-top: clamp(6rem, 24vh, 12rem);
   }
+  .essay header {
+    margin-bottom: 3.2rem;
+  }
   .essay h2 {
     font-size: clamp(2.1rem, 4.6vw, 3.3rem);
   }
   .sub {
-    margin: 0.7rem 0 3.2rem;
+    margin-top: 0.7rem;
     font-size: 1.2rem;
     font-style: italic;
+    line-height: 1.4;
     color: var(--ink-soft);
+    text-wrap: pretty;
   }
 </style>
