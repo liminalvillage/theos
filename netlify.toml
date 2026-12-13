@@ -1,0 +1,8 @@
+# Netlify builds the site from this repository: it fetches the GitBook text
+# (scripts/content.mjs, which needs git and GitHub) and prerenders to build/.
+[build]
+  command = "pnpm build"
+  publish = "build"
+
+[build.environment]
+  NODE_VERSION = "22"
