@@ -7,3 +7,4 @@ build
 vite.config.ts.timestamp-*
 graphify-out
 /content
+/generated

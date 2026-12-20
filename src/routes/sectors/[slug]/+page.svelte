@@ -2,6 +2,7 @@
   import { camera, SECTORS_BASE } from "$lib/backdrop/camera.svelte";
   import Prose from "$lib/components/Prose.svelte";
   import { SITE } from "$lib/content/manifest";
+  import Status from "$lib/work/Status.svelte";
 
   let { data } = $props();
   const s = $derived(data.sector);
@@ -33,6 +34,28 @@
     <div class="prose veil">
       <Prose parts={s.parts} />
     </div>
+    {#if data.tool}
+      {@const t = data.tool}
+      <aside class="tool veil" aria-label="The tool to build first">
+        <p>
+          <span class="lead">Build this first:</span>
+          <a href="/work/{t.id}/">{t.title}</a>
+          <Status phase={t.phase} label={t.status} />
+        </p>
+        <p class="detail">
+          {#if t.builds.length}
+            Built in {t.builds.length === 1 ? "one place" : `${t.builds.length} places`}{t.builds[0].place
+              ? `, first in ${t.builds[0].place}`
+              : ""}; another place can always build its own.
+          {:else if t.people}
+            {t.people === 1 ? "One person is" : `${t.people} people are`} on it. Not built yet.
+          {:else}
+            Not built yet, and nobody has claimed it.
+          {/if}
+          <a href="/work/{t.id}/">See the quest and take part</a>.
+        </p>
+      </aside>
+    {/if}
     <p class="edit"><a href={edit}>Suggest a change to this sector on GitHub</a></p>
   {:else}
     <div class="unwritten veil">
@@ -43,7 +66,7 @@
       </p>
     </div>
     <!-- A written sector links to the last chapter from its own text. -->
-    <p class="build"><a href="/#invitation">How to build the first piece</a></p>
+    <p class="build"><a href="/work/">How to build the first piece</a></p>
   {/if}
 
   <nav class="pager" aria-label="Neighbouring sectors">
@@ -78,6 +101,29 @@
     line-height: 1.4;
     color: var(--ink-soft);
     text-wrap: pretty;
+  }
+  .tool {
+    margin-top: 2.6rem;
+    padding: 1rem 1.15rem;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: 0.4rem;
+  }
+  .tool p:first-child {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.3rem 1rem;
+    font-size: 1.1rem;
+  }
+  .tool .lead {
+    font-style: italic;
+    color: var(--muted);
+  }
+  .tool .detail {
+    margin-top: 0.4rem;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
   }
   .unwritten p + p {
     margin-top: 1em;

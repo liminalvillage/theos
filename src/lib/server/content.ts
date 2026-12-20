@@ -124,6 +124,17 @@ export const sectors = () =>
     };
   });
 
+/**
+ * A sector's "Build this first" section ends with a "Not built yet" line in
+ * the GitBook. The site shows the tool's live status from THΞOS Work in its
+ * place (routes/sectors/[slug]), so the line is left out here. Remove it from
+ * the GitBook and this can go.
+ */
+const withoutBuildStatus = (parts: Part[]): Part[] =>
+  parts
+    .map((p) => ("html" in p ? { html: p.html.replace(/<p>Not built yet:[\s\S]*?<\/p>\n?/g, "") } : p))
+    .filter((p) => !("html" in p) || p.html.trim());
+
 export const sector = (slug: string) => {
   const list = sectors();
   const found = list.find((s) => s.slug === slug);
@@ -132,7 +143,7 @@ export const sector = (slug: string) => {
   const { path } = SECTORS[found.number - 1];
   return {
     ...found,
-    parts: found.written ? render(path) : [],
+    parts: found.written ? withoutBuildStatus(render(path)) : [],
     edit: editUrl(path),
     previous: list[(found.number - 2 + n) % n],
     next: list[found.number % n],
@@ -143,3 +154,32 @@ export const slicingThePie = () => ({
   summary: parsePage(file(ESSAY)).description,
   parts: render(ESSAY),
 });
+
+/** Each sector with the file it is written in, for matching quests to sectors. */
+export const sectorRefs = () => SECTORS.map((s, i) => ({ path: s.path, slug: s.slug, title: s.title, number: i + 1 }));
+
+/**
+ * The whole proposal as Markdown, in reading order, for the files LLMs read.
+ * Links point to this site's pages (`origin` + address), and each diagram is
+ * replaced by its description, since a reader of plain text cannot see it.
+ */
+export const sources = (origin: string) =>
+  [
+    ...CHAPTERS.map((c) => ({ title: c.title, path: c.path, address: `/#${c.slug}` })),
+    { title: lenses.pages[0].title, path: ESSAY, address: "/sectors/" },
+    ...SECTORS.map((s) => ({ title: s.title, path: s.path, address: `/sectors/${s.slug}/` })),
+  ].map((p) => {
+    const page = parsePage(file(p.path));
+    const absolute = (target: string) => {
+      const to = resolve(p.path, target);
+      return to.startsWith("/") ? `${origin}${to}` : to;
+    };
+    const markdown = blocks(page.body)
+      .map((block) =>
+        "markdown" in block
+          ? relink(block.markdown, absolute)
+          : `*[Figure: ${[block.caption, block.alt].filter(Boolean).join(" ")}]*`,
+      )
+      .join("\n\n");
+    return { ...p, url: `${origin}${p.address}`, description: page.description, markdown };
+  });

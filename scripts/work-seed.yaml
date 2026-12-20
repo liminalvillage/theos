@@ -1,0 +1,288 @@
+# The first quests of THΞOS Work, before they are written to the holon.
+#
+# `pnpm work:seed` turns this list into Holons quests (scripts/seed-work.mjs).
+# A tool's spec is not copied here: it is read from the "Build this first"
+# section of its sector in the GitBook, so the text has one home. Fact checks
+# are made for every chapter from SUMMARY.md.
+#
+# Once the quests are in the holon, the holon is the source of truth; edit
+# them there (Holons app, @holons/mcp-ui, or the issue forms), not here.
+#
+# Fields follow the Holons Quest (packages/core/src/tasks/types.ts):
+#   category      tool | writing | protocol | site
+#   sector        the sector's file in the GitBook (tools only)
+#   dependencies  quest ids that must be done first
+#   feeds         quest ids this tool passes its lists to (drawn on the board)
+#   difficulty    first | some | deep
+#   done          what must be true for the quest to be done
+
+statuses:
+  - { key: open, label: Open }
+  - { key: claimed, label: Claimed }
+  - { key: building, label: Being built }
+  - { key: review, label: In review }
+  - { key: blocked, label: Blocked }
+  - { key: done, label: Done, closed: true }
+
+# The common conditions for every tool, from "Five rules for a shared
+# automation" in the-invitation.md.
+toolDone:
+  - The code is public under an open source licence, with a README that says how to run it.
+  - It works on an old phone with little signal, and has a paper fallback.
+  - Shared lists hold needs and neighbourhoods, never names or addresses.
+  - Three people who did not build it have used it, and what confused them is fixed.
+  - The build is reported on this quest with its repository and its place.
+
+tools:
+  - id: tool-needs-board
+    title: Needs Board
+    sector: community-and-resilence.md
+    priority: urgent
+    difficulty: first
+    skills: [web page, forms, printing]
+    feeds: [tool-contribution-ledger, tool-recipe-tree, tool-materials-passport, tool-care-rota]
+  - id: tool-well-log
+    title: Well Log
+    sector: water-availability.md
+    priority: high
+    difficulty: first
+    skills: [SMS or form, chart]
+    feeds: [tool-limit-gauge]
+  - id: tool-recipe-tree
+    title: Recipe Tree
+    sector: food-and-agriculture.md
+    priority: high
+    difficulty: some
+    skills: [data structures, units]
+    feeds: [tool-open-price-tag]
+  - id: tool-materials-passport
+    title: Materials Passport
+    sector: habitat-and-infrastructure.md
+    priority: high
+    difficulty: some
+    skills: [photos, matching]
+  - id: tool-energy-count
+    title: Energy Count
+    sector: energy-and-earth-resources.md
+    priority: high
+    difficulty: first
+    skills: [arithmetic, units]
+    feeds: [tool-open-price-tag, tool-limit-gauge]
+  - id: tool-care-rota
+    title: Care Rota
+    sector: wellbeing.md
+    priority: high
+    difficulty: some
+    skills: [scheduling, reminders, privacy]
+    feeds: [tool-contribution-ledger]
+  - id: tool-consent-round
+    title: Consent Round
+    sector: governance-and-institutions.md
+    priority: medium
+    difficulty: first
+    skills: [forms, records]
+    feeds: [tool-well-log, tool-limit-gauge]
+  - id: tool-contribution-ledger
+    title: Contribution Ledger
+    sector: economy-and-wealth.md
+    priority: medium
+    difficulty: some
+    skills: [ledger, privacy]
+    dependencies: [tool-needs-board]
+  - id: tool-open-price-tag
+    title: Open Price Tag
+    sector: business-and-trade.md
+    priority: medium
+    difficulty: some
+    skills: [printing, units]
+    dependencies: [tool-recipe-tree]
+  - id: tool-steward-log
+    title: Steward's Log
+    sector: ecosystem-services.md
+    priority: medium
+    difficulty: first
+    skills: [photos, dated records]
+    feeds: [tool-contribution-ledger, tool-needs-board]
+  - id: tool-limit-gauge
+    title: Limit Gauge
+    sector: climate-change-intensity.md
+    priority: medium
+    difficulty: first
+    skills: [chart, arithmetic]
+    feeds: [tool-open-price-tag]
+  - id: tool-commons-bulletin
+    title: Commons Bulletin
+    sector: cultural.md
+    priority: low
+    difficulty: first
+    skills: [writing, printing]
+    feeds: [tool-needs-board]
+
+others:
+  # Writing and docs. Fact checks for each chapter are added from SUMMARY.md.
+  - id: writing-translation-it
+    category: writing
+    title: Translate the proposal into Italian
+    priority: medium
+    difficulty: some
+    skills: [Italian, editing]
+    description: >-
+      Translate the ten chapters, The Invitation and the twelve sectors into
+      plain Italian, keeping the short sentences and concrete examples of the
+      English. GitBook can hold the translation as a second space.
+    done:
+      - Every chapter and sector has an Italian version in the GitBook.
+      - A native speaker who did not translate it has read it through.
+  - id: writing-translation-other
+    category: writing
+    title: Translate The Invitation into another language
+    priority: medium
+    difficulty: first
+    skills: [a second language]
+    description: >-
+      The Invitation is the page that asks people to build. Translate it into
+      a language spoken where the tools would help most, with the Needs Board
+      prompt in that language too. Say which language in your claim.
+    done:
+      - The translation is in the GitBook or linked from the issue thread.
+      - The Needs Board prompt has been tried in that language with an AI assistant.
+  - id: writing-build-stories
+    category: writing
+    title: Write the first build story
+    priority: low
+    difficulty: first
+    skills: [writing, interviewing]
+    dependencies: [tool-needs-board]
+    description: >-
+      Once a tool is in use somewhere, write one page on it: the place, the
+      need, who built it with which assistant, what confused the first users,
+      and what changed. No names of people who asked for help.
+    done:
+      - The story is published in the GitBook under a new "Stories" group.
+
+  # Protocol design: the open questions the proposal names.
+  - id: protocol-reward-unit
+    category: protocol
+    title: What is a reward paid in?
+    priority: high
+    difficulty: deep
+    skills: [economics, mechanism design]
+    description: >-
+      The Transition names this as open. Prosocial Incentives says the reward
+      for meeting a need grows with how many share it, but not what the
+      reward is: a tally, a claim on resources, a currency, standing. Write
+      the options, what each would reward in practice, and how each could go
+      wrong, using the bread, roof and care example.
+    done:
+      - A written comparison of at least three options, posted in the issue thread.
+      - The chapter or a new page in the GitBook records what was decided, or why it is still open.
+  - id: protocol-partial-participation
+    category: protocol
+    title: What happens when half the households stay outside?
+    priority: high
+    difficulty: deep
+    skills: [commons governance, game theory]
+    description: >-
+      Also named open in The Transition. A shared well, half its households in
+      the protocol and half not: who sets the reserve line, whose use counts,
+      and what the incentives do to those outside. Look at how commons with
+      mixed membership are governed today.
+    done:
+      - A written answer with at least one real-world precedent, posted in the issue thread.
+      - The Transition is updated with the answer or the narrower question that remains.
+  - id: protocol-reward-function
+    category: protocol
+    title: Define the reward function
+    priority: medium
+    difficulty: deep
+    skills: [mathematics, mechanism design]
+    description: >-
+      Needs are ranked "by how many people share a need and how strongly they
+      feel it". Propose a function from published needs to rewards: how
+      strength is stated, how it resists one person posting many needs, and
+      how it behaves when a need is nearly met. The Contribution Ledger will
+      use it.
+    done:
+      - A function with worked numbers for the nine-loaves example, in the issue thread.
+      - The Contribution Ledger quest links to it.
+  - id: protocol-reserve-incentive
+    category: protocol
+    title: From reserve ratio to regeneration incentive
+    priority: medium
+    difficulty: deep
+    skills: [ecology, control systems]
+    description: >-
+      Regeneration and Planetary Boundaries say the incentive to restore grows
+      as a reserve nears its line, like a thermostat. Propose the curve: how
+      fast it climbs, whether it can overshoot, and how it is tuned. The Limit
+      Gauge draws it.
+    done:
+      - A curve with its parameters and a worked example for a village well.
+      - The Limit Gauge quest links to it.
+  - id: protocol-shared-record
+    category: protocol
+    title: How do the shared lists travel between communities?
+    priority: medium
+    difficulty: deep
+    skills: [distributed systems, offline-first]
+    description: >-
+      Needs-driven Economy says needs are published "on a blockchain". The
+      tools work offline, by text message and on paper. Decide what the
+      shared record needs to be: who can write, how lists merge when two
+      villages join (The Transition), and whether a federation of holons, as
+      in Holons, is enough.
+    done:
+      - A short design note comparing at least two approaches, in the issue thread.
+      - Needs-driven Economy says what the shared record is.
+
+  # The website and this coordination system.
+  - id: site-work-board
+    category: site
+    title: A work board on the website
+    priority: high
+    difficulty: some
+    skills: [SvelteKit, Holons]
+    description: >-
+      Show every quest of the THΞOS holon on the site: a board by track and
+      status, a page for each quest, and the live status of each sector's
+      tool on its sector page.
+    done:
+      - /work/ and a page for each quest are built from the holon.
+  - id: site-llms-txt
+    category: site
+    title: Files that an AI assistant can read
+    priority: high
+    difficulty: some
+    skills: [SvelteKit, writing for LLMs]
+    description: >-
+      Publish /llms.txt, /llms-full.txt, /contribute.md, /work.json and one
+      Markdown file per quest, so that pointing an assistant at the site is
+      enough for it to find work and help.
+    done:
+      - An assistant given only the address of /llms.txt finds a fitting quest and a claim link.
+  - id: site-issue-bridge
+    category: site
+    title: Issue forms that write to the holon
+    priority: high
+    difficulty: some
+    skills: [GitHub Actions, Holons]
+    dependencies: [site-work-board]
+    description: >-
+      Issue forms in theosdocs to claim a quest, report a build, propose a
+      quest or report a blocker, and an Action that checks each one, writes
+      it to the holon with the steward key, answers on the issue and rebuilds
+      the site.
+    done:
+      - A claim made with the form shows on the site after the rebuild.
+  - id: site-tool-template
+    category: site
+    title: A starter repository for a tool
+    priority: medium
+    difficulty: first
+    skills: [writing, static pages]
+    description: >-
+      A template repository with AGENTS.md (the five rules, the quest id, how
+      to report back), a licence and a page that works offline on an old
+      phone, so a builder and their assistant start from the same place.
+    done:
+      - The template is public and The Invitation links to it.

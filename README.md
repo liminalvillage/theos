@@ -69,6 +69,48 @@ To add or change a diagram: write the component, list it in `names.ts` and
 `pnpm figures` to write the image files into `content/`, and commit them to
 the GitBook's repository. In GitBook, insert the image where it belongs.
 
+## Work: the plan people and AI assistants join
+
+`/work/` shows everything THΞOS still needs as **quests**: the twelve tools,
+the open protocol questions, writing, and this site. The same plan is
+published for AI assistants, so that telling one "read <site>/llms.txt and
+help me contribute" is enough for it to find a quest with its person, claim
+it, build it and report back:
+
+- `/llms.txt` is the way in, in the [llmstxt.org](https://llmstxt.org) format.
+- `/contribute.md` holds the steps an assistant follows, and the five rules.
+- `/work.json` lists every quest, and `/work/<id>.md` gives each one in
+  Markdown with its claim links and a prompt to paste.
+- `/llms-full.txt` is the whole proposal in one Markdown file.
+
+The quests are [Holons](https://github.com/liminalvillage/holons) quests,
+kept in the THΞOS holon on the Nostr relays. `pnpm work`, which `pnpm dev`
+and `pnpm build` run, reads them into `generated/work.json` (ignored by git):
+
+- With `THEOS_HOLON` set to the holon's id, it reads the holon, with no key
+  needed. If the relays cannot be reached the build fails, so an old plan is
+  never published as the current one.
+- Without it, it builds a **preview** from `scripts/work-seed.yaml`, and
+  every page and file says so.
+
+`pnpm work:found --name "THΞOS Work"` founds a new holon with
+`@holons/core` (`foundNewHolon`) and prints its id. The key in
+`HOLOSPHERE_NSEC` becomes the holon's anchor: whoever holds it speaks for the
+holon, so keep it in a password manager or the system keychain.
+
+`pnpm work:seed` prints the first quests made from `scripts/work-seed.yaml`
+and from the "Build this first" section of each sector. To write them to
+the holon once, as a member, run
+`HOLOSPHERE_NSEC=… pnpm work:seed --holon <id> --write`. Keep the key out of
+the repository. After that the holon is the source of truth: change quests
+in a Holons app, with `@holons/mcp-ui`, or through the issue forms, not in
+the YAML.
+
+Claims and reports reach the holon through issue forms in the GitBook's
+repository (`claim`, `build`, `blocker`, `propose`), which the claim links on
+each quest open. Set `SITE_URL` when building anywhere other than Netlify (Netlify provides
+`URL`), so that the files for LLMs carry absolute links.
+
 ## The backdrop
 
 The background is the Seed of Life skin from kronOS, drawn on a canvas behind

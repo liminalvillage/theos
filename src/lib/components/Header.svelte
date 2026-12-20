@@ -4,14 +4,15 @@
   import { theme, toggleTheme } from "$lib/theme.svelte";
 
   const inSectors = $derived(page.url.pathname.startsWith("/sectors"));
+  const inWork = $derived(page.url.pathname.startsWith("/work"));
 </script>
 
 <header class="head">
   <a class="wordmark" href="/" aria-label="THΞOS, home">THΞOS</a>
   <nav aria-label="Site">
-    <a href="/#introduction" aria-current={inSectors ? undefined : "page"}>Proposal</a>
+    <a href="/#introduction" aria-current={inSectors || inWork ? undefined : "page"}>Proposal</a>
     <a href="/sectors/" aria-current={inSectors ? "page" : undefined}>Sectors</a>
-    <a href="/#invitation">Build</a>
+    <a href="/work/" aria-current={inWork ? "page" : undefined}>Build</a>
     <a class="repo" href={REPO}>GitHub</a>
     <button
       type="button"
