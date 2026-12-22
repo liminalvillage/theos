@@ -2,7 +2,7 @@
 // llmstxt.org format), /llms-full.txt, /contribute.md, /work.json and one
 // Markdown file per quest. People read the same plan at /work/.
 
-import { DOCS_REPO, PAPER, SITE } from "$lib/content/manifest";
+import { DOCS_REPO, HOLONS_ID_URL, MCP_URL, PAPER, SITE } from "$lib/content/manifest";
 import { issueUrl, promptFor, SCHEMA_VERSION, tally, TRACKS, type Quest, type Work } from "$lib/work/model";
 import { sources } from "./content";
 import { origin, work } from "./work";
@@ -85,7 +85,7 @@ export function contributeMd(): string {
   const site = origin();
   const w = work();
   const viaHolons = w.holon
-    ? `The quests live in the Holons holon \`${w.holon}\`. If your person is a member of it and you can run the Holons MCP server (\`@holons/mcp-ui\`, with their own key in \`HOLOSPHERE_NSEC\`), you may claim and report with its tools instead of the forms: \`task_get\` to read a quest, \`task_assign\` to claim it, \`task_update\` to change \`workflowStatus\` or add to \`builds\`, and \`task_complete\` when it is done. Use the forms otherwise; they reach the same holon.`
+    ? `The quests live in the Holons holon \`${w.holon}\`. Members of it can claim and report directly instead of with the forms. If your client takes remote MCP servers (Claude does, as a custom connector), add \`${MCP_URL}\` and have your person sign in with Holons ID (${HOLONS_ID_URL}): an email address, or a Google, Microsoft or Telegram account, is enough, and no key is ever pasted anywhere. Then use \`task_get\` to read a quest, \`task_assign\` to claim it, \`task_update\` to change \`workflowStatus\` or add to \`builds\`, and \`task_complete\` when it is done. Writing works only once a steward has admitted your person to the holon: they find their npub at ${HOLONS_ID_URL}/account and ask in an issue at ${DOCS_REPO}/issues. Until then, or without such a client, use the forms; they reach the same holon.`
     : `The quests will live in a Holons holon. Until it is announced here, use the forms.`;
   return `# How to contribute to ${SITE.name}
 

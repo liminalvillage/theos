@@ -6,7 +6,7 @@
 # are made for every chapter from SUMMARY.md.
 #
 # Once the quests are in the holon, the holon is the source of truth; edit
-# them there (Holons app, @holons/mcp-ui, or the issue forms), not here.
+# them there (a Holons app, mcp.holons.io, or the issue forms), not here.
 #
 # Fields follow the Holons Quest (packages/core/src/tasks/types.ts):
 #   category      tool | writing | protocol | site

@@ -4,6 +4,9 @@
 export const REPO = "https://github.com/liminalvillage/theoswebsite";
 export const DOCS_REPO = "https://github.com/liminalvillage/theosdocs";
 export const PAPER = "/Prosocial.pdf";
+/** The Holons MCP server members connect an AI assistant to, and the sign-in it uses. */
+export const MCP_URL = "https://mcp.holons.io/mcp";
+export const HOLONS_ID_URL = "https://id.holons.io";
 
 export const SITE = {
   name: "THΞOS",

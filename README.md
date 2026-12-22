@@ -103,8 +103,12 @@ and from the "Build this first" section of each sector. To write them to
 the holon once, as a member, run
 `HOLOSPHERE_NSEC=… pnpm work:seed --holon <id> --write`. Keep the key out of
 the repository. After that the holon is the source of truth: change quests
-in a Holons app, with `@holons/mcp-ui`, or through the issue forms, not in
-the YAML.
+in a Holons app, through the issue forms, or from an AI assistant connected
+to `https://mcp.holons.io/mcp`, not in the YAML. Signing in there goes
+through Holons ID (id.holons.io), by email or a Google, Microsoft or
+Telegram account; the founding key can be the one Holons ID keeps for you,
+which `/account` lets you save. A member writes only after a steward admits
+their npub to the holon.
 
 Claims and reports reach the holon through issue forms in the GitBook's
 repository (`claim`, `build`, `blocker`, `propose`), which the claim links on
