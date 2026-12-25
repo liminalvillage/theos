@@ -6,7 +6,7 @@
 # are made for every chapter from SUMMARY.md.
 #
 # Once the quests are in the holon, the holon is the source of truth; edit
-# them there (a Holons app, mcp.holons.io, or the issue forms), not here.
+# them there (a Holons app or mcp.holons.io), not here.
 #
 # Fields follow the Holons Quest (packages/core/src/tasks/types.ts):
 #   category      tool | writing | protocol | site
@@ -15,6 +15,7 @@
 #   feeds         quest ids this tool passes its lists to (drawn on the board)
 #   difficulty    first | some | deep
 #   done          what must be true for the quest to be done
+#   workflowStatus  only for work already begun; the rest start as open
 
 statuses:
   - { key: open, label: Open }
@@ -239,6 +240,7 @@ others:
   - id: site-work-board
     category: site
     title: A work board on the website
+    workflowStatus: building
     priority: high
     difficulty: some
     skills: [SvelteKit, Holons]
@@ -251,6 +253,7 @@ others:
   - id: site-llms-txt
     category: site
     title: Files that an AI assistant can read
+    workflowStatus: building
     priority: high
     difficulty: some
     skills: [SvelteKit, writing for LLMs]

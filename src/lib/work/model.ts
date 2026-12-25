@@ -217,28 +217,29 @@ export function tally(quests: Quest[]) {
   return t;
 }
 
-/** A link that opens a prefilled issue form for a quest in the GitBook's repository. */
-export function issueUrl(
-  repo: string,
-  form: "claim" | "build" | "blocker" | "propose",
-  quest?: { id: string; title: string },
-): string {
-  const titles = { claim: "Claim", build: "Build", blocker: "Blocked", propose: "Proposal" };
-  const p = new URLSearchParams({ template: `${form}.yml` });
-  if (quest) {
-    p.set("title", `${titles[form]}: ${quest.title}`);
-    p.set("quest", quest.id);
-  }
-  return `${repo}/issues/new?${p.toString()}`;
-}
+const REPORTS = {
+  claim: { title: "Claim", ask: "Where I am (a town or region, never an address):\n\nWhat I will do first:\n" },
+  build: {
+    title: "Build",
+    ask: "Repository:\n\nPlace (a town or region, never an address):\n\nWhat is still missing, or what should come next:\n",
+  },
+  blocker: { title: "Blocked", ask: "What I need to go on:\n" },
+  tried: { title: "Tried", ask: "Where I tried it (a town or region), and with how many people:\n\nWhere they stopped:\n\nWhat worked:\n" },
+  offer: { title: "Offer", ask: "What I can give:\n" },
+  propose: { title: "Proposal", ask: "What is missing, and who needs it:\n\nIt is done when:\n" },
+} as const;
+export type Report = keyof typeof REPORTS;
 
-/** The words to paste into an AI assistant to start on a quest. */
-export function promptFor(quest: Quest, site: string): string {
-  return [
-    `I want to help THΞOS, an open source proposal for meeting basic needs within what the Earth can renew.`,
-    `Read ${site}/contribute.md for how to take part, then the quest "${quest.title}" at ${site}/work/${quest.id}.md.`,
-    quest.track === "tool"
-      ? `Help me build it for where I live. Ask me about my place and the people who will use it before you write any code.`
-      : `Help me do it. Ask me what I know and what I can give before you start.`,
-  ].join(" ");
+/**
+ * A link that opens an issue in the GitBook's repository, already filled in.
+ * The title and the "Quest:" line are what a steward, or a program, reads to
+ * bring it into the holon.
+ */
+export function issueUrl(repo: string, report: Report, quest?: { id: string; title: string }): string {
+  const { title, ask } = REPORTS[report];
+  const p = new URLSearchParams({
+    title: `${title}: ${quest?.title ?? ""}`,
+    body: `${quest ? `Quest: ${quest.id}\n\n` : ""}${ask}`,
+  });
+  return `${repo}/issues/new?${p.toString()}`;
 }

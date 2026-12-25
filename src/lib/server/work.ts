@@ -4,7 +4,8 @@
 import { env } from "$env/dynamic/private";
 import { marked } from "marked";
 import { normalize, type Quest, type RawWork, type Work } from "$lib/work/model";
-import { sectorRefs } from "./content";
+import { moves, prophecy } from "$lib/work/moves";
+import { sectorRefs, sectors } from "./content";
 
 const files = import.meta.glob("/generated/work.json", { import: "default", eager: true });
 
@@ -19,6 +20,12 @@ export function work(): Work {
 }
 
 export const quest = (id: string): Quest | null => work().quests.find((q) => q.id === id) ?? null;
+
+/** What can be done now, best first. */
+export const openMoves = () => moves(work().quests);
+
+/** The twelve lines of the future the proposal tells, and how far each has come. */
+export const lines = () => prophecy(sectors(), work().quests);
 
 /** The tool that a sector asks people to build first. */
 export const toolOf = (sectorSlug: string): Quest | null =>

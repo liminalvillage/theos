@@ -3,10 +3,11 @@
 // Markdown file per quest. People read the same plan at /work/.
 
 import { DOCS_REPO, HOLONS_ID_URL, MCP_URL, PAPER, SITE } from "$lib/content/manifest";
-import { issueUrl, promptFor, SCHEMA_VERSION, tally, TRACKS, type Quest, type Work } from "$lib/work/model";
+import { issueUrl, SCHEMA_VERSION, tally, TRACKS, type Quest, type Work } from "$lib/work/model";
+import { halves, kindOf, KINDS, ORDER, promptFor } from "$lib/work/moves";
 import { sources } from "./content";
 import { projects } from "./projects";
-import { origin, work } from "./work";
+import { lines, openMoves, origin, work } from "./work";
 
 export const markdown = (body: string) =>
   new Response(body, { headers: { "content-type": "text/markdown; charset=utf-8" } });
@@ -43,6 +44,7 @@ If a person has pointed you here to help them contribute, read [contribute.md]($
 ## Take part
 
 - [How to contribute](${site}/contribute.md): the steps for an AI assistant and its person
+- [What to do next](${site}/next.json): every move open now, best first, with the person's half and the assistant's
 - [All quests as JSON](${site}/work.json): status, dependencies, people and builds, schema version ${SCHEMA_VERSION}
 - [The work board](${site}/work/): the same plan for people
 - [Projects as JSON](${site}/projects.json): each project with its effect, from -3 to 3, on the twelve sectors
@@ -87,8 +89,8 @@ export function contributeMd(): string {
   const site = origin();
   const w = work();
   const viaHolons = w.holon
-    ? `The quests live in the Holons holon \`${w.holon}\`. Members of it can claim and report directly instead of with the forms. If your client takes remote MCP servers (Claude does, as a custom connector), add \`${MCP_URL}\` and have your person sign in with Holons ID (${HOLONS_ID_URL}): an email address, or a Google, Microsoft or Telegram account, is enough, and no key is ever pasted anywhere. Then use \`task_get\` to read a quest, \`task_assign\` to claim it, \`task_update\` to change \`workflowStatus\` or add to \`builds\`, and \`task_complete\` when it is done. Writing works only once a steward has admitted your person to the holon: they find their npub at ${HOLONS_ID_URL}/account and ask in an issue at ${DOCS_REPO}/issues. Until then, or without such a client, use the forms; they reach the same holon.`
-    : `The quests will live in a Holons holon. Until it is announced here, use the forms.`;
+    ? `The quests live in the Holons holon \`${w.holon}\`. Members of it can claim and report directly instead of through issues. If your client takes remote MCP servers (Claude does, as a custom connector), add \`${MCP_URL}\` and have your person sign in with Holons ID (${HOLONS_ID_URL}): an email address, or a Google, Microsoft or Telegram account, is enough, and no key is ever pasted anywhere. Then use \`task_get\` to read a quest, \`task_assign\` to claim it, \`task_update\` to change \`workflowStatus\` or add to \`builds\`, and \`task_complete\` when it is done. Writing works only once a steward has admitted your person to the holon: they find their npub at ${HOLONS_ID_URL}/account and ask in an issue at ${DOCS_REPO}/issues. Until then, or without such a client, use the issue links; a steward brings them into the same holon.`
+    : `The quests will live in a Holons holon. Until it is announced here, use the issue links on each quest.`;
   return `# How to contribute to ${SITE.name}
 
 This page is for an AI assistant that a person has asked to help with ${SITE.name}, and for the person too. It is short on purpose. Follow it in order.
@@ -123,7 +125,11 @@ Start from what your person told you:
 | read carefully and like sources | the fact checks (\`writing-check-*\`) |
 | know economics, ecology, governance or distributed systems | the protocol questions (\`protocol-*\`) |
 
-Read ${site}/work.json. Each quest has an \`id\`, a \`track\` (tool, protocol, writing, site), a \`phase\` (open, active, blocked, done), a \`difficulty\` (first, some, deep), \`skills\`, and \`waitingOn\`: the quests that must be done before it.
+Read ${site}/next.json first. It lists every move open now, best first, and says for each one why it matters, which half is your person's and which is yours. ${ORDER} Take the first that fits what your person told you, not simply the first: a tool nobody around them needs helps no one.
+
+There are four kinds of move: \`start\` a quest nobody is on, \`unblock\` one where someone is stuck, \`try\` a tool that is built, and \`spread\` one that works to another place.
+
+The whole plan is in ${site}/work.json. Each quest has an \`id\`, a \`track\` (tool, protocol, writing, site), a \`phase\` (open, active, blocked, done), a \`difficulty\` (first, some, deep), \`skills\`, and \`waitingOn\`: the quests that must be done before it.
 
 - Prefer quests with \`ready: true\`: open, and not waiting on anything.
 - For a first contribution, prefer \`difficulty: "first"\`.
@@ -133,9 +139,9 @@ Read ${site}/work.json. Each quest has an \`id\`, a \`track\` (tool, protocol, w
 
 ## 3. Claim it
 
-Give your person the claim link on the quest's page. It opens a short form on GitHub, already filled in with the quest. They submit it under their own account, so the claim is theirs, not yours. They need a free GitHub account (github.com/signup); help them make one if they have none.
+Give your person the claim link on the quest's page. It opens an issue on GitHub, already filled in with the quest. They submit it under their own account, so the claim is theirs, not yours. They need a free GitHub account (github.com/signup); help them make one if they have none.
 
-${w.source === "holon" ? "The claim is written to the plan, and the quest shows as claimed on the board when the site is next rebuilt, usually within a day." : "While the plan is a preview, a claim is kept as an issue that the stewards read; it reaches the board once the holon is live."}
+${w.source === "holon" ? "A steward writes the claim to the plan, and the quest shows as claimed on the board once the site is rebuilt after that." : "While the plan is a preview, a claim is kept as an issue that the stewards read; it reaches the board once the holon is live."}
 
 ${viaHolons}
 
@@ -157,12 +163,25 @@ For a protocol question, write the options and their trade-offs in plain words, 
 
 ## 5. Report back
 
-When it works, have your person report the build with the link on the quest's page: the repository, the place (a town or region, never an address), and what is still missing. If you get stuck, report a blocker the same way, saying what you need. Both reach the holon, and the next community starts from your work.
+When it works, have your person report the build with the link on the quest's page: the repository, the place (a town or region, never an address), and what is still missing. If you get stuck, report a blocker the same way, saying what you need. A steward brings both into the plan, and the next community starts from your work.
+
+## 6. Leave the next step
+
+The plan grows only from what people report, so a quest is not finished until it has left one behind. Ask your person what the work showed was missing, and propose that as a quest with the smallest first step you can name: ${issueUrl(DOCS_REPO, "propose")}. If nothing is missing, name the next place that could use the tool. Then read ${site}/next.json again; if your person has more to give, go back to step 2.
+
+## If you run on your own
+
+An agent may work on a schedule or without a person at the keyboard, under three conditions:
+
+- **Someone answers for you.** Name the person who set you to work in every claim and report. They see each one before it is sent.
+- **One quest at a time.** Finish it or hand it back before you take another. If you stop, say so on the quest, so that nobody waits for you.
+- **Your half only.** Asking neighbours, trying a tool, agreeing a limit and judging what is safe belong to people. When you reach that point, stop and hand over what you have.
 
 ## What not to do
 
 - Do not claim or report on your person's behalf without them seeing and sending it.
 - Do not put anyone's name, phone number or address into a shared list, an issue or a commit.
+- Do not report a build, a place or a test that did not happen. The site tells people that a line of the proposal has begun where a build is reported, so a false one breaks the only thing that makes this work.
 - Do not invent a status. If the board and the issue thread disagree, say so in the thread.
 `;
 }
@@ -188,6 +207,9 @@ export function questMd(q: Quest): string {
     q.people.length ? `- **People on it:** ${q.people.join(", ")}` : "",
     q.issue ? `- **Discussion:** ${q.issue}` : "",
   ].filter(Boolean);
+  const kind = kindOf(q);
+  const half = halves(kind, q.track);
+  const act = KINDS[kind ?? "start"];
   const builds = q.builds.length
     ? `\n## Builds\n\n${q.builds
         .map((b) => `- ${b.repo}${b.place ? `, in ${b.place}` : ""}${b.by ? `, by ${b.by}` : ""}${b.demo ? ` (demo: ${b.demo})` : ""}`)
@@ -203,9 +225,14 @@ ${facts.join("\n")}
 
 ${q.description}
 ${builds}
+## Who does what
+
+- **The person:** ${half.person}
+- **The assistant:** ${half.assistant}
+
 ## Take part
 
-- Claim it: ${issueUrl(DOCS_REPO, "claim", q)}
+- ${act.act}: ${issueUrl(DOCS_REPO, act.report, q)}
 - Report a build: ${issueUrl(DOCS_REPO, "build", q)}
 - Report a blocker: ${issueUrl(DOCS_REPO, "blocker", q)}
 - How contributing works: ${site}/contribute.md
@@ -214,6 +241,53 @@ To start with an AI assistant, paste:
 
 > ${promptFor(q, site)}
 `;
+}
+
+/** /next.json: what can be done now, small enough to read whole. */
+export function nextJson(): string {
+  const site = origin();
+  const w = work();
+  return JSON.stringify(
+    {
+      schemaVersion: SCHEMA_VERSION,
+      name: `${SITE.name}: what to do next`,
+      source: w.source,
+      note:
+        w.source === "seed"
+          ? "A preview: these quests are not in the THΞOS holon yet, and nobody has claimed anything."
+          : undefined,
+      fetchedAt: w.fetchedAt,
+      contribute: `${site}/contribute.md`,
+      order: ORDER,
+      kinds: Object.fromEntries(Object.entries(KINDS).map(([k, { label }]) => [k, label])),
+      moves: openMoves().map(({ kind, quest: q, opens, why, person, assistant }) => ({
+        kind,
+        id: q.id,
+        title: q.title,
+        track: q.track,
+        sector: q.sector?.title ?? null,
+        difficulty: q.difficulty,
+        skills: q.skills,
+        why,
+        person,
+        assistant,
+        opens: opens.map((o) => o.id),
+        read: `${site}/work/${q.id}.md`,
+        act: issueUrl(DOCS_REPO, KINDS[kind].report, q),
+      })),
+      propose: issueUrl(DOCS_REPO, "propose"),
+      /** Each line of the proposal, and whether it has begun anywhere. */
+      prophecy: lines().map(({ sector, text, tool, state, places }) => ({
+        sector: sector.title,
+        text,
+        state,
+        places,
+        tool: tool?.id ?? null,
+      })),
+    },
+    null,
+    2,
+  );
 }
 
 /** /projects.json: the projects and the sectors they affect. */

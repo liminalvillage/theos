@@ -38,9 +38,9 @@ into `content/`, which this repository ignores. The site reads from it:
   proposal, shown as chapters on the home page. Its second group opens with
   the essay shown on the sectors page, followed by the sectors.
 - Each page's address here is made from its title, so renaming a page in the
-  GitBook changes its address. The header, the home page and any unwritten sector
-  page link to the last chapter, The Invitation, at `/#invitation`: if that
-  chapter is renamed, change those links too.
+  GitBook changes its address. `/contribute.md` links to the last chapter, The
+  Invitation, at `/#invitation`: if that chapter is renamed, change the link in
+  `src/lib/server/llm.ts` too.
 - The line under a chapter's or a sector's title, and under the essay's, is
   that page's description in GitBook. A sector page with no text shows as
   "not written yet".
@@ -79,6 +79,8 @@ it, build it and report back:
 
 - `/llms.txt` is the way in, in the [llmstxt.org](https://llmstxt.org) format.
 - `/contribute.md` holds the steps an assistant follows, and the five rules.
+- `/next.json` lists what can be done now, best first, with the person's half
+  and the assistant's half of each.
 - `/work.json` lists every quest, and `/work/<id>.md` gives each one in
   Markdown with its claim links and a prompt to paste.
 - `/llms-full.txt` is the whole proposal in one Markdown file.
@@ -93,24 +95,42 @@ and `pnpm build` run, reads them into `generated/work.json` (ignored by git):
 - Without it, it builds a **preview** from `scripts/work-seed.yaml`, and
   every page and file says so.
 
-The THΞOS holon is founded together with its sectors, as described below.
+The THΞOS holon is `holon_pzgrdvjwaeacvqxcmmyvdt8z49ehes`, founded on 25 December
+2026 together with its sectors, as described below. `netlify.toml` sets it for the
+published site. To see the same quests on your machine, run
+`THEOS_HOLON=holon_pzgrdvjwaeacvqxcmmyvdt8z49ehes pnpm dev`.
 
 `pnpm work:seed` prints the first quests made from `scripts/work-seed.yaml`
 and from the "Build this first" section of each sector. To write them to
 the holon once, as a member, run
 `HOLOSPHERE_NSEC=… pnpm work:seed --holon <id> --write`. Keep the key out of
 the repository. After that the holon is the source of truth: change quests
-in a Holons app, through the issue forms, or from an AI assistant connected
+in a Holons app, or from an AI assistant connected
 to `https://mcp.holons.io/mcp`, not in the YAML. Signing in there goes
 through Holons ID (id.holons.io), by email or a Google, Microsoft or
 Telegram account; the founding key can be the one Holons ID keeps for you,
 which `/account` lets you save. A member writes only after a steward admits
 their npub to the holon.
 
-Claims and reports reach the holon through issue forms in the GitBook's
-repository (`claim`, `build`, `blocker`, `propose`), which the claim links on
-each quest open. Set `SITE_URL` when building anywhere other than Netlify (Netlify provides
-`URL`), so that the files for LLMs carry absolute links.
+The links on each quest open an issue in the GitBook's repository, filled in with
+a title and a `Quest: <id>` line. A steward brings it into the holon by hand; the
+quest `site-issue-bridge` is to automate that. Set `SITE_URL` when building
+anywhere other than Netlify (Netlify provides `URL`), so that the files for LLMs
+carry absolute links.
+
+### What to do next
+
+`src/lib/work/moves.ts` turns the quests into **moves**, and every surface reads
+them from there: the finder on `/work/`, `/next.json` and each quest's page.
+
+- There are four kinds: `unblock` a quest someone is stuck on, `try` one in
+  review, `start` one that is free, and `spread` a tool that works to another
+  place. A finished tool stays on the list as `spread`, so the list renews itself.
+- What is stuck comes first, then what needs trying, then new work by priority
+  and by how many quests wait for it.
+- The home page ends with the twelve sectors' descriptions from the GitBook, told
+  as if they were so. A line counts as begun only where a build is reported on
+  its sector's tool, whatever the quest's status says.
 
 ## The holons: THΞOS, its sectors, their projects
 
@@ -135,12 +155,13 @@ HOLOSPHERE_NSEC=… THEOS_HOLON=… pnpm theos:project --file farm.yaml --write
 HOLOSPHERE_NSEC=… THEOS_HOLON=… pnpm theos:project --admit <holon> --write
 ```
 
-`--master <id>` adds the sectors to a holon you already founded, or finishes
-a run that stopped. The key in `HOLOSPHERE_NSEC` becomes the anchor of every
-holon it founds: whoever holds it speaks for them, so keep it in a password
-manager or the system keychain. A project can be founded with its own
-people's key; a steward of THΞOS then hosts it with `--admit`. An entry in
-`scripts/projects-seed.yaml` shows the shape of the file.
+THΞOS itself is founded already: running this again without `--master` would
+found a second one. `--master <id>` adds the sectors to a holon you already
+founded, or finishes a run that stopped. The key in `HOLOSPHERE_NSEC` becomes
+the anchor of every holon it founds: whoever holds it speaks for them, so keep
+it in a password manager or the system keychain. A project can be founded with
+its own people's key; a steward of THΞOS then hosts it with `--admit`. An entry
+in `scripts/projects-seed.yaml` shows the shape of the file.
 
 `pnpm work` also reads the projects, into `generated/projects.json`. The site
 shows them at `/projects/`, in the zoomable `/navigator/`, on each sector's page and in `/projects.json`.

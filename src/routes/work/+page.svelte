@@ -2,6 +2,7 @@
   import { camera, SECTORS_BASE } from "$lib/backdrop/camera.svelte";
   import { SITE } from "$lib/content/manifest";
   import CopyPrompt from "$lib/work/CopyPrompt.svelte";
+  import FindPart from "$lib/work/FindPart.svelte";
   import Status from "$lib/work/Status.svelte";
   import WorkWheel from "$lib/work/WorkWheel.svelte";
   import { TRACKS } from "$lib/work/model";
@@ -56,15 +57,20 @@
     </p>
   {/if}
 
+  <section class="find veil" id="part" aria-labelledby="part-title">
+    <h2 id="part-title">Find your part</h2>
+    <FindPart moves={data.moves} site={data.site} repo={data.repo} />
+  </section>
+
   <section class="start veil" aria-labelledby="start-title">
-    <h2 id="start-title">Start with your AI assistant</h2>
+    <h2 id="start-title">Or let your assistant find it</h2>
     <p>Paste this into Claude, ChatGPT or any assistant that can read web pages:</p>
     <CopyPrompt text={pointer} />
     <p class="small">
-      It will read <a href="/llms.txt">llms.txt</a> and
-      <a href="/contribute.md">contribute.md</a>, ask where you live and what you can give, and help
-      you pick a quest, claim it and build it. Without an assistant, read the list below and use the
-      claim link on any quest.
+      It will read <a href="/contribute.md">how contributing works</a> and
+      <a href="/next.json">what can be done now</a>, ask where you live and what you can give, and
+      carry its half of the work while you do yours. When you finish, the two of you leave the next
+      step for whoever comes after.
     </p>
   </section>
 
@@ -149,10 +155,12 @@
     font-size: 0.95rem;
     color: var(--ink-soft);
   }
+  .find,
   .start,
   .state {
     margin-top: 3.5rem;
   }
+  .find h2,
   .start h2,
   .state h2 {
     margin-bottom: 1rem;

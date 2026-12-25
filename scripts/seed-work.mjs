@@ -63,7 +63,7 @@ function quest(fields, { now, holon }) {
     ...extra,
     id,
     description: `${description}${doneList(done)}`,
-    workflowStatus: "open",
+    workflowStatus: extra.workflowStatus ?? "open",
     builds: [],
   };
 }
@@ -114,12 +114,14 @@ export function seedQuests({ protocolDir = PROTOCOL, seedFile = SEED, now = Date
 }
 
 async function write(holon, { statuses, quests }) {
-  const { loadSettings, saveSettings } = await import("@holons/core/settings");
+  const { patchSettings, readHolonSettings } = await import("@holons/core/settings");
   const hs = await connect();
 
-  const settings = (await loadSettings(hs, holon)) ?? {};
+  // The settings also hold the sectors. Taking "could not read" for "empty" would write over them.
+  const settings = await readHolonSettings(hs, holon);
+  if (!settings) throw new Error(`Could not read the settings of ${holon}. Nothing was written.`);
   if (!Array.isArray(settings.taskStatuses)) {
-    await saveSettings(hs, holon, { ...settings, taskStatuses: statuses });
+    await patchSettings(hs, holon, { taskStatuses: statuses });
     console.log(`Set the holon's task statuses: ${statuses.map((s) => s.key).join(", ")}.`);
   }
 

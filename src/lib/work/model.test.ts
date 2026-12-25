@@ -139,11 +139,16 @@ describe("tally", () => {
 });
 
 describe("issueUrl", () => {
-  it("prefills the form with the quest", () => {
+  it("opens an issue filled in with the quest", () => {
     const url = new URL(issueUrl("https://github.com/o/r", "claim", { id: "tool-well-log", title: "Well Log" }));
     expect(url.pathname).toBe("/o/r/issues/new");
-    expect(url.searchParams.get("template")).toBe("claim.yml");
-    expect(url.searchParams.get("quest")).toBe("tool-well-log");
     expect(url.searchParams.get("title")).toBe("Claim: Well Log");
+    expect(url.searchParams.get("body")).toMatch(/^Quest: tool-well-log\n/);
+  });
+
+  it("needs no quest for a proposal", () => {
+    const url = new URL(issueUrl("https://github.com/o/r", "propose"));
+    expect(url.searchParams.get("title")).toBe("Proposal: ");
+    expect(url.searchParams.get("body")).not.toContain("Quest:");
   });
 });

@@ -104,16 +104,20 @@
 
   <section class="act" aria-labelledby="act-title">
     <h2 id="act-title">Take part</h2>
+    <dl class="halves">
+      <div><dt>Your half</dt><dd>{data.halves.person}</dd></div>
+      <div><dt>Your assistant’s half</dt><dd>{data.halves.assistant}</dd></div>
+    </dl>
     <p>To start with an AI assistant, paste:</p>
     <CopyPrompt text={data.prompt} />
     <p class="actions">
-      <a class="button" href={data.links.claim}>Claim this quest</a>
+      <a class="button" href={data.act.href}>{data.act.label}</a>
       <a href={data.links.build}>Report a build</a>
       <a href={data.links.blocker}>Report a blocker</a>
     </p>
     <p class="small">
-      Each link opens a short form on GitHub, filled in with this quest. What you send there is
-      written to the plan, and shows here when the site is next rebuilt. <a href="/contribute.md"
+      Each link opens an issue on GitHub, already filled in with this quest. A steward brings it into
+      the plan, and it shows here when the site is next rebuilt. <a href="/contribute.md"
         >How contributing works</a
       >.
     </p>
@@ -183,6 +187,19 @@
   }
   li::marker {
     color: var(--accent);
+  }
+  .halves {
+    margin: 0 0 1.6rem;
+  }
+  .halves div + div {
+    margin-top: 0.8rem;
+  }
+  .halves dt {
+    font-style: italic;
+    color: var(--muted);
+  }
+  .halves dd {
+    margin: 0;
   }
   .act > p:first-of-type {
     margin-bottom: 0.8rem;
