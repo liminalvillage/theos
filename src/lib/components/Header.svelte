@@ -3,7 +3,8 @@
   import { REPO } from "$lib/content/manifest";
   import { theme, toggleTheme } from "$lib/theme.svelte";
 
-  const inSectors = $derived(page.url.pathname.startsWith("/sectors"));
+  // Projects are reached through the sectors that host them.
+  const inSectors = $derived(/^\/(sectors|projects|navigator)/.test(page.url.pathname));
   const inWork = $derived(page.url.pathname.startsWith("/work"));
 </script>
 

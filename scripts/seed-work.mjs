@@ -16,10 +16,10 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
 import { createTask } from "@holons/core/tasks";
+import { connect, finish, sleep } from "./holons.mjs";
 
 const PROTOCOL = fileURLToPath(new URL("../content/protocol/", import.meta.url));
 const SEED = fileURLToPath(new URL("./work-seed.yaml", import.meta.url));
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const INITIATOR = { id: "theos-seed", username: "theos" };
 
 const slugify = (s) =>
@@ -114,16 +114,8 @@ export function seedQuests({ protocolDir = PROTOCOL, seedFile = SEED, now = Date
 }
 
 async function write(holon, { statuses, quests }) {
-  const { createHoloSphere, resolveRelays } = await import("@holons/core/holosphere");
   const { loadSettings, saveSettings } = await import("@holons/core/settings");
-  const nsec = process.env.HOLOSPHERE_NSEC;
-  if (!nsec) throw new Error("Set HOLOSPHERE_NSEC to the key of a member of the holon.");
-  const hs = await createHoloSphere({
-    appName: process.env.HOLONS_APP ?? "Holons",
-    privateKey: nsec,
-    relays: resolveRelays(process.env.HOLOSPHERE_RELAYS),
-    awaitReady: true,
-  });
+  const hs = await connect();
 
   const settings = (await loadSettings(hs, holon)) ?? {};
   if (!Array.isArray(settings.taskStatuses)) {
@@ -137,16 +129,11 @@ async function write(holon, { statuses, quests }) {
     if (existing.has(q.id)) continue;
     await hs.put(holon, "quests", q);
     added++;
-    // Stopgap for @holons/core 3.0.0-alpha.1, whose close() drops writes still
-    // in flight. Fixed upstream in holons dev (bc7fe34d1: close() drains the
-    // outbox); remove this pause and the wait below once a release has it.
+    // Part of the stopgap in finish(): remove it with that one.
     await sleep(250);
   }
-  await hs.flushOutbox();
-  // put() returns once the record is stored locally; give the last events time to reach the relays.
-  await sleep(4000);
+  await finish(hs);
   console.log(`${added} quests written to ${holon}; ${quests.length - added} were already there.`);
-  await hs.close();
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

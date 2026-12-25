@@ -93,10 +93,7 @@ and `pnpm build` run, reads them into `generated/work.json` (ignored by git):
 - Without it, it builds a **preview** from `scripts/work-seed.yaml`, and
   every page and file says so.
 
-`pnpm work:found --name "THΞOS Work"` founds a new holon with
-`@holons/core` (`foundNewHolon`) and prints its id. The key in
-`HOLOSPHERE_NSEC` becomes the holon's anchor: whoever holds it speaks for the
-holon, so keep it in a password manager or the system keychain.
+The THΞOS holon is founded together with its sectors, as described below.
 
 `pnpm work:seed` prints the first quests made from `scripts/work-seed.yaml`
 and from the "Build this first" section of each sector. To write them to
@@ -114,6 +111,41 @@ Claims and reports reach the holon through issue forms in the GitBook's
 repository (`claim`, `build`, `blocker`, `propose`), which the claim links on
 each quest open. Set `SITE_URL` when building anywhere other than Netlify (Netlify provides
 `URL`), so that the files for LLMs carry absolute links.
+
+## The holons: THΞOS, its sectors, their projects
+
+THΞOS is a master holon. Each of the twelve sectors is a holon linked to it,
+and each project is a holon hosted by a sector.
+
+- The master's settings hold the `framework`: the sectors in order, each with
+  its key (its file's name in the GitBook) and its holon's id.
+- A project's holon holds its profile, a record in the `projects` lens with
+  its `effects`: a whole number from -3 to 3 for each sector it changes.
+- The project is labelled with, and hosted by, the sector it helps most. A
+  tie goes to the first sector in order, and `sector` in the profile can
+  choose another one it helps. The label is worked out, not stored.
+- Every sector a project affects points to its profile, so a farm that feeds
+  people and drains the well is hosted by Food and also seen by Water.
+
+```sh
+pnpm theos:found                                   # shows the plan
+HOLOSPHERE_NSEC=… pnpm theos:found --write         # founds all thirteen
+pnpm theos:project --file farm.yaml                # shows label and effects
+HOLOSPHERE_NSEC=… THEOS_HOLON=… pnpm theos:project --file farm.yaml --write
+HOLOSPHERE_NSEC=… THEOS_HOLON=… pnpm theos:project --admit <holon> --write
+```
+
+`--master <id>` adds the sectors to a holon you already founded, or finishes
+a run that stopped. The key in `HOLOSPHERE_NSEC` becomes the anchor of every
+holon it founds: whoever holds it speaks for them, so keep it in a password
+manager or the system keychain. A project can be founded with its own
+people's key; a steward of THΞOS then hosts it with `--admit`. An entry in
+`scripts/projects-seed.yaml` shows the shape of the file.
+
+`pnpm work` also reads the projects, into `generated/projects.json`. The site
+shows them at `/projects/`, in the zoomable `/navigator/`, on each sector's page and in `/projects.json`.
+Each sector has one colour (`--sector-1` to `--sector-12` in `src/app.css`), and its links use it.
+Without `THEOS_HOLON` it shows the examples in `scripts/projects-seed.yaml`.
 
 ## The backdrop
 

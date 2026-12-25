@@ -27,11 +27,13 @@
     Twelve lenses on one interconnected whole. Each sector is a first draft of how the protocol
     would help in that field{unwritten ? `; ${unwritten} still wait to be written` : ""}, and
     each {unwritten ? "written one " : ""}names one small thing to build first.
+    <a href="/projects/">Projects</a> belong to the sector they help most.
+    The <a href="/navigator/">navigator</a> moves between the whole and its parts.
   </p>
 
   <ol class="sectors veil">
     {#each data.sectors as s (s.slug)}
-      <li class:pointed={pointed.slug === s.slug}>
+      <li class:pointed={pointed.slug === s.slug} style:--sector="var(--sector-{s.number})">
         <a
           href="/sectors/{s.slug}/"
           onpointerenter={() => (pointed.slug = s.slug)}
@@ -87,16 +89,15 @@
     text-wrap: pretty;
   }
   .sectors li::marker {
-    color: var(--accent);
+    color: var(--sector);
     font-size: 0.85em;
   }
   .sectors a {
-    color: var(--ink);
+    color: var(--sector);
     text-decoration: none;
   }
   .sectors .pointed a,
   .sectors a:hover {
-    color: var(--accent-ink);
     text-decoration: underline;
     text-decoration-thickness: 0.06em;
   }

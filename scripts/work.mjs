@@ -1,4 +1,5 @@
-// Reads THΞOS Work, the quests of the THΞOS holon, into generated/work.json.
+// Reads the THΞOS holon: its quests into generated/work.json, and the projects
+// its twelve sectors hold into generated/projects.json.
 //
 // Every `pnpm dev` and `pnpm build` runs this after scripts/content.mjs.
 //
@@ -9,11 +10,15 @@
 // - Without it, it writes a preview made from scripts/work-seed.yaml, marked
 //   as such, so the site can be worked on before the holon exists.
 
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { parse } from "yaml";
+import { frameworkOf, readProjects } from "./holons.mjs";
 import { seedQuests } from "./seed-work.mjs";
 
 const OUT = fileURLToPath(new URL("../generated/work.json", import.meta.url));
+const PROJECTS_OUT = fileURLToPath(new URL("../generated/projects.json", import.meta.url));
+const PROJECTS_SEED = fileURLToPath(new URL("./projects-seed.yaml", import.meta.url));
 const TIMEOUT_MS = 45_000;
 
 async function fromHolon(holon) {
@@ -23,13 +28,22 @@ async function fromHolon(holon) {
   const relays = resolveRelays(process.env.HOLOSPHERE_RELAYS);
   // Reading needs no key: a throwaway one is made, and nothing is written.
   const hs = await createHoloSphere({ appName: process.env.HOLONS_APP ?? "Holons", relays, awaitReady: true });
-  const [settings, quests] = await Promise.all([loadSettings(hs, holon), hs.getAll(holon, "quests")]);
+  const [{ settings, framework, projects }, quests] = await Promise.all([
+    loadSettings(hs, holon).then(async (settings) => {
+      // A holon founded before the sectors has no framework, and so no projects.
+      const framework = frameworkOf(settings);
+      return { settings, framework, projects: framework ? await readProjects(hs, framework) : [] };
+    }),
+    hs.getAll(holon, "quests"),
+  ]);
   return {
     source: "holon",
     holon,
     relays,
     statuses: resolveTaskStatuses(settings),
     quests: (quests ?? []).filter((q) => q && !q._deleted),
+    projects,
+    sectorHolons: Object.fromEntries((framework?.sectors ?? []).map((s) => [s.key, s.holon])),
   };
 }
 
@@ -56,11 +70,19 @@ if (holon) {
   }
 } else {
   const { statuses, quests } = seedQuests();
-  work = { source: "seed", holon: null, relays: [], statuses, quests };
+  const projects = parse(readFileSync(PROJECTS_SEED, "utf8")).map((p, i) => ({ id: `example-${i + 1}`, ...p }));
+  work = { source: "seed", holon: null, relays: [], statuses, quests, projects, sectorHolons: {} };
 }
 
 mkdirSync(fileURLToPath(new URL("../generated/", import.meta.url)), { recursive: true });
-writeFileSync(OUT, JSON.stringify({ ...work, fetchedAt: new Date().toISOString() }, null, 2));
+const { projects, sectorHolons, ...plan } = work;
+const fetchedAt = new Date().toISOString();
+writeFileSync(OUT, JSON.stringify({ ...plan, fetchedAt }, null, 2));
+writeFileSync(
+  PROJECTS_OUT,
+  JSON.stringify({ source: work.source, holon: work.holon, fetchedAt, sectorHolons, projects }, null, 2),
+);
+console.log(`generated/projects.json: ${projects.length} ${work.source === "seed" ? "example " : ""}projects.`);
 console.log(
   work.source === "holon"
     ? `generated/work.json: ${work.quests.length} quests read from the holon ${holon}.`

@@ -13,7 +13,8 @@
     "test": "vitest run",
     "work": "node scripts/work.mjs",
     "work:seed": "node scripts/seed-work.mjs",
-    "work:found": "node scripts/found-holon.mjs"
+    "theos:found": "node scripts/theos.mjs",
+    "theos:project": "node scripts/project.mjs"
   },
   "devDependencies": {
     "@fontsource-variable/eb-garamond": "^5.3.1",

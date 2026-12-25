@@ -2,6 +2,7 @@
   import { camera, SECTORS_BASE } from "$lib/backdrop/camera.svelte";
   import Prose from "$lib/components/Prose.svelte";
   import { SITE } from "$lib/content/manifest";
+  import ProjectEffects from "$lib/projects/ProjectEffects.svelte";
   import Status from "$lib/work/Status.svelte";
 
   let { data } = $props();
@@ -23,7 +24,7 @@
   />
 </svelte:head>
 
-<article class="column">
+<article class="column" style:--sector="var(--sector-{s.number})">
   <p class="where"><a href="/sectors/">12 SECTors</a>, sector {s.number} of {data.sectors.length}</p>
   <header>
     <h1>{s.title}</h1>
@@ -69,12 +70,29 @@
     <p class="build"><a href="/work/">How to build the first piece</a></p>
   {/if}
 
+  {#if data.projects.length}
+    <section class="projects veil" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects that affect this sector</h2>
+      <ul>
+        {#each data.projects as p (p.id)}
+          <li>
+            <a href="/projects/#{p.id}" style:--sector="var(--sector-{p.sector.number})">{p.name}</a>{#if p.example}<span class="note">, an example</span>{/if}
+            <ProjectEffects effects={p.effects} only={s.slug} />
+            <p class="note">
+              {p.sector.slug === s.slug ? "Hosted by this sector" : `Hosted by ${p.sector.title}`}
+            </p>
+          </li>
+        {/each}
+      </ul>
+    </section>
+  {/if}
+
   <nav class="pager" aria-label="Neighbouring sectors">
-    <a rel="prev" href="/sectors/{s.previous.slug}/">
+    <a rel="prev" href="/sectors/{s.previous.slug}/" style:--sector="var(--sector-{s.previous.number})">
       <span>Sector {s.previous.number}</span>
       {s.previous.title}
     </a>
-    <a rel="next" href="/sectors/{s.next.slug}/">
+    <a rel="next" href="/sectors/{s.next.slug}/" style:--sector="var(--sector-{s.next.number})">
       <span>Sector {s.next.number}</span>
       {s.next.title}
     </a>
@@ -106,7 +124,7 @@
     margin-top: 2.6rem;
     padding: 1rem 1.15rem;
     border: 1px solid var(--line);
-    border-left: 3px solid var(--accent);
+    border-left: 3px solid var(--sector);
     border-radius: 0.4rem;
   }
   .tool p:first-child {
@@ -125,6 +143,25 @@
     font-size: 0.95rem;
     color: var(--ink-soft);
   }
+  .projects {
+    margin-top: 2.6rem;
+  }
+  .projects h2 {
+    font-size: 1.5rem;
+  }
+  .projects ul {
+    margin: 0.8rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .projects li + li {
+    margin-top: 1.1rem;
+  }
+  .note {
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--muted);
+  }
   .unwritten p + p {
     margin-top: 1em;
   }
@@ -142,12 +179,15 @@
     border-top: 1px solid var(--line);
     line-height: 1.25;
   }
+  .projects a,
   .pager a {
-    color: var(--ink);
+    color: var(--sector);
+  }
+  .pager a {
     text-decoration: none;
   }
   .pager a:hover {
-    color: var(--accent-ink);
+    text-decoration: underline;
   }
   .pager a[rel="next"] {
     text-align: right;

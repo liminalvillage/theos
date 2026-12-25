@@ -28,6 +28,19 @@
   --accent-ink: #f0d38f;
   --on-accent: #221805;
   --second: #aa92ec;
+  /* One colour per sector, by its number. Each reads as text on this theme's paper. */
+  --sector-1: #fe9d4a;
+  --sector-2: #8caafe;
+  --sector-3: #deba42;
+  --sector-4: #c59e89;
+  --sector-5: #65c1fe;
+  --sector-6: #5dd19e;
+  --sector-7: #56d3da;
+  --sector-8: #fe6d5a;
+  --sector-9: #c4a4fe;
+  --sector-10: #95cb54;
+  --sector-11: #f87ce0;
+  --sector-12: #fea2b7;
   --line: #2c2547;
   --tone-1: #2a2142;
   --tone-2: #1d1238;
@@ -47,6 +60,18 @@
   --accent-ink: #57338c;
   --on-accent: #ffffff;
   --second: #966e1e;
+  --sector-1: #9c5301;
+  --sector-2: #3d5abd;
+  --sector-3: #7d6504;
+  --sector-4: #775541;
+  --sector-5: #036da1;
+  --sector-6: #067650;
+  --sector-7: #097378;
+  --sector-8: #be3122;
+  --sector-9: #7d4dbe;
+  --sector-10: #4a7304;
+  --sector-11: #a22a90;
+  --sector-12: #b83460;
   --line: #e6dcc6;
   --tone-1: #fdf3d6;
   --tone-2: #ece3f4;

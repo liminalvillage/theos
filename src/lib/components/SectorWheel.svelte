@@ -47,6 +47,7 @@
         class:written={w.written}
         class:current={w.slug === current}
         class:pointed={w.slug === pointed.slug}
+        style:--sector="var(--sector-{w.number})"
         onpointerenter={() => (pointed.slug = w.slug)}
         onpointerleave={() => (pointed.slug = null)}
       >
@@ -81,7 +82,7 @@
   }
   path {
     fill: transparent;
-    stroke: color-mix(in srgb, var(--accent) 62%, transparent);
+    stroke: color-mix(in srgb, var(--sector) 75%, transparent);
     stroke-width: 1px;
     vector-effect: non-scaling-stroke;
     transition: fill 0.15s;
@@ -94,16 +95,16 @@
     pointer-events: none;
   }
   .written path {
-    fill: color-mix(in srgb, var(--accent) 16%, transparent);
+    fill: color-mix(in srgb, var(--sector) 20%, transparent);
   }
   .pointed path {
-    fill: color-mix(in srgb, var(--accent) 34%, transparent);
+    fill: color-mix(in srgb, var(--sector) 40%, transparent);
   }
   .current path {
-    fill: var(--accent);
+    fill: var(--sector);
   }
   .current text {
-    fill: var(--on-accent);
+    fill: var(--paper);
     font-weight: 600;
   }
   .pointed text {

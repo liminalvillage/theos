@@ -5,6 +5,7 @@
 import { DOCS_REPO, HOLONS_ID_URL, MCP_URL, PAPER, SITE } from "$lib/content/manifest";
 import { issueUrl, promptFor, SCHEMA_VERSION, tally, TRACKS, type Quest, type Work } from "$lib/work/model";
 import { sources } from "./content";
+import { projects } from "./projects";
 import { origin, work } from "./work";
 
 export const markdown = (body: string) =>
@@ -44,6 +45,7 @@ If a person has pointed you here to help them contribute, read [contribute.md]($
 - [How to contribute](${site}/contribute.md): the steps for an AI assistant and its person
 - [All quests as JSON](${site}/work.json): status, dependencies, people and builds, schema version ${SCHEMA_VERSION}
 - [The work board](${site}/work/): the same plan for people
+- [Projects as JSON](${site}/projects.json): each project with its effect, from -3 to 3, on the twelve sectors
 - [Propose a quest](${issueUrl(DOCS_REPO, "propose")}): when the work you see is not on the board
 
 ## Quests that can start now
@@ -213,6 +215,10 @@ To start with an AI assistant, paste:
 > ${promptFor(q, site)}
 `;
 }
+
+/** /projects.json: the projects and the sectors they affect. */
+export const projectsJson = (): string =>
+  JSON.stringify({ schemaVersion: SCHEMA_VERSION, name: `${SITE.name} projects`, ...projects() }, null, 2);
 
 /** /work.json: the plan, with a stable shape for programs. */
 export function workJson(): string {
