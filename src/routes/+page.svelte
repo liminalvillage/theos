@@ -1,9 +1,12 @@
 <script lang="ts">
   import { camera } from "$lib/backdrop/camera.svelte";
   import Prose from "$lib/components/Prose.svelte";
-  import { DOCS_REPO, SITE } from "$lib/content/manifest";
+  import { SITE } from "$lib/content/manifest";
+  import Prophecy from "$lib/work/Prophecy.svelte";
 
   let { data } = $props();
+  const COUNT = ["none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "all"];
+  const begun = $derived(data.prophecy.filter((l) => l.state === "begun").length);
 
   // The name is an acrostic: its initials, read down, spell THΞOS.
   const NAME: [string, string][] = [
@@ -38,7 +41,7 @@
     <p class="lede">{SITE.description}</p>
     <p class="actions">
       <a class="button" href="#introduction">Read the proposal</a>
-      <a href="#invitation">Build the first piece</a>
+      <a href="/work/#part">Find your part</a>
       <a href="/sectors/">Explore the twelve sectors</a>
     </p>
   </div>
@@ -69,15 +72,19 @@
 {/each}
 
 <section class="onward column">
-  <h2>Twelve sectors, twelve first things to build</h2>
-  <p class="veil">
-    The proposal continues in twelve sectors, each a lens on the same whole. Every page shows
-    what the rules would change in its field, what to build first, and where it meets the others.
-  </p>
-  <p class="actions">
-    <a class="button" href="/sectors/">Choose a sector</a>
-    <a href={DOCS_REPO}>Contribute on GitHub</a>
-  </p>
+  <h2>{begun ? `Twelve things, ${COUNT[begun]} of them begun` : "Twelve things that are not true yet"}</h2>
+  <div class="veil">
+    <p>
+      The twelve sectors tell these as if they were already so. Each one begins in a place when
+      someone there builds one small tool and their neighbours use it. It is a prophecy that only its
+      readers can fulfil.
+    </p>
+    <Prophecy lines={data.prophecy} />
+    <p class="actions">
+      <a class="button" href="/work/#part">Find your part</a>
+      <a href="/sectors/">Explore the twelve sectors</a>
+    </p>
+  </div>
 </section>
 
 <style>
@@ -191,6 +198,9 @@
   .onward h2 {
     font-size: clamp(1.9rem, 3.8vw, 2.7rem);
     margin-bottom: 3.2rem;
+  }
+  .onward .veil > p:first-child {
+    margin-bottom: 2.4rem;
   }
 
   @media (min-width: 60rem) {

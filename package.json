@@ -1,19 +1,24 @@
 {
-  "name": "theoswebsite",
+  "name": "theos",
   "version": "2.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "content": "node scripts/content.mjs",
     "figures": "node scripts/figures.mjs",
-    "dev": "node scripts/content.mjs && vite dev",
-    "build": "node scripts/content.mjs && vite build",
+    "dev": "node scripts/content.mjs && node scripts/work.mjs && vite dev",
+    "build": "node scripts/content.mjs && node scripts/work.mjs && vite build",
     "preview": "vite preview",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-    "test": "vitest run"
+    "test": "vitest run",
+    "work": "node scripts/work.mjs",
+    "work:seed": "node scripts/seed-work.mjs",
+    "theos:found": "node scripts/theos.mjs",
+    "theos:project": "node scripts/project.mjs"
   },
   "devDependencies": {
     "@fontsource-variable/eb-garamond": "^5.3.1",
+    "@holons/core": "3.0.0-alpha.1",
     "@sveltejs/adapter-static": "^3.0.11",
     "@sveltejs/kit": "^2.70.4",
     "@sveltejs/vite-plugin-svelte": "^5.1.1",
@@ -23,6 +28,7 @@
     "svelte-check": "^4.7.9",
     "typescript": "^5.9.3",
     "vite": "^6.4.6",
-    "vitest": "^4.1.12"
+    "vitest": "^4.1.12",
+    "yaml": "^2.9.1"
   }
 }
