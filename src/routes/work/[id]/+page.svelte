@@ -116,10 +116,9 @@
       <a href={data.links.blocker}>Report a blocker</a>
     </p>
     <p class="small">
-      Each link opens an issue on GitHub, already filled in with this quest. A steward brings it into
-      the plan, and it shows here when the site is next rebuilt. <a href="/contribute.md"
-        >How contributing works</a
-      >.
+      Each link opens an issue on GitHub, already filled in with this quest. A claim puts your GitHub
+      name on this page within minutes; close the issue to let the quest go. A build joins the plan
+      once a steward accepts it. <a href="/contribute.md">How contributing works</a>.
     </p>
   </section>
 </article>

@@ -5,6 +5,10 @@
 // into what the pages and the files for LLMs need. It is pure, so it is
 // tested on its own (model.test.ts) and safe to import anywhere.
 
+import { REPORTS, type Report } from "./reports.js";
+
+export type { Report };
+
 export const SCHEMA_VERSION = 1;
 
 export const TRACKS = [
@@ -217,29 +221,16 @@ export function tally(quests: Quest[]) {
   return t;
 }
 
-const REPORTS = {
-  claim: { title: "Claim", ask: "Where I am (a town or region, never an address):\n\nWhat I will do first:\n" },
-  build: {
-    title: "Build",
-    ask: "Repository:\n\nPlace (a town or region, never an address):\n\nWhat is still missing, or what should come next:\n",
-  },
-  blocker: { title: "Blocked", ask: "What I need to go on:\n" },
-  tried: { title: "Tried", ask: "Where I tried it (a town or region), and with how many people:\n\nWhere they stopped:\n\nWhat worked:\n" },
-  offer: { title: "Offer", ask: "What I can give:\n" },
-  propose: { title: "Proposal", ask: "What is missing, and who needs it:\n\nIt is done when:\n" },
-} as const;
-export type Report = keyof typeof REPORTS;
-
 /**
  * A link that opens an issue in the GitBook's repository, already filled in.
- * The title and the "Quest:" line are what a steward, or a program, reads to
- * bring it into the holon.
+ * The bridge reads the title, the "Quest:" line and the answers back
+ * (reports.js) to bring it into the holon.
  */
 export function issueUrl(repo: string, report: Report, quest?: { id: string; title: string }): string {
-  const { title, ask } = REPORTS[report];
+  const { title, fields } = REPORTS[report];
   const p = new URLSearchParams({
     title: `${title}: ${quest?.title ?? ""}`,
-    body: `${quest ? `Quest: ${quest.id}\n\n` : ""}${ask}`,
+    body: `${quest ? `Quest: ${quest.id}\n\n` : ""}${fields.map((f) => `${f.label}:\n`).join("\n")}`,
   });
   return `${repo}/issues/new?${p.toString()}`;
 }

@@ -113,10 +113,39 @@ which `/account` lets you save. A member writes only after a steward admits
 their npub to the holon.
 
 The links on each quest open an issue in the GitBook's repository, filled in with
-a title and a `Quest: <id>` line. A steward brings it into the holon by hand; the
-quest `site-issue-bridge` is to automate that. Set `SITE_URL` when building
-anywhere other than Netlify (Netlify provides `URL`), so that the files for LLMs
+a title and a `Quest: <id>` line, and the bridge carries it into the holon. Set
+`SITE_URL` when building anywhere other than Netlify (Netlify provides `URL`), so that the files for LLMs
 carry absolute links.
+
+### The bridge from GitHub
+
+`scripts/bridge.mjs` reads the issues of `theosdocs`, works out what each quest
+should say (`src/lib/work/bridge.js`), writes the difference to the holon, answers
+each issue in one comment it keeps up to date, and has Netlify rebuild the site.
+The workflow `bridge.yml` in `theosdocs` runs it when an issue changes and once a
+day. Without `--write` it prints what it would do.
+
+| Issue | What happens |
+|---|---|
+| Claim | The person's GitHub name goes on the quest, one quest at a time. Closing the issue lets it go. |
+| Blocked | The quest shows as stuck until the issue is closed. Only for someone on it, or a steward. |
+| Build | The quest shows as ready to be tried. The repository and place join the plan once accepted. |
+| Tried, Offer | Whoever holds the quest is told. Nothing is written. |
+| Proposal | Becomes a quest once accepted and labelled `tool`, `protocol`, `writing` or `site`. |
+
+A steward accepts by adding the label `accepted`. It counts only from the GitHub
+names in the variable `STEWARDS`, and only for the text as it stood then. This is
+the rule to keep: AI assistants read these pages and the holon keeps its history,
+so nothing a stranger writes gets there before a steward has read it.
+
+It is set up in the settings of `theosdocs`:
+
+- Secret `BRIDGE_NSEC`: the bridge's own key, seated in the holon as a member. It
+  refuses to run with a key that speaks for the holon, so never give it the
+  founding key. If it leaks, remove that member and seat a new one.
+- Secret `NETLIFY_BUILD_HOOK`: the address of a build hook on Netlify.
+- Variable `STEWARDS`: GitHub names, separated by commas.
+- Variable `BRIDGE`: `on` to run it. Anything else stops it.
 
 ### What to do next
 
