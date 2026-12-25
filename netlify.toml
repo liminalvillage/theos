@@ -6,3 +6,5 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  # The THΞOS holon, public and founded once. Quests and projects are read from it.
+  THEOS_HOLON = "holon_pzgrdvjwaeacvqxcmmyvdt8z49ehes"
