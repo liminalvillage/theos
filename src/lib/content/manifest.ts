@@ -1,7 +1,7 @@
 // The site's name and where its sources live. The text itself is written in
 // the GitBook at docs.theos.io and fetched into content/ (scripts/content.mjs).
 
-export const REPO = "https://github.com/liminalvillage/theoswebsite";
+export const REPO = "https://github.com/liminalvillage/theos";
 export const DOCS_REPO = "https://github.com/liminalvillage/theosdocs";
 export const PAPER = "/Prosocial.pdf";
 /** The Holons MCP server members connect an AI assistant to, and the sign-in it uses. */
