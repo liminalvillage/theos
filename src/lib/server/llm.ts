@@ -89,7 +89,7 @@ export function contributeMd(): string {
   const site = origin();
   const w = work();
   const viaHolons = w.holon
-    ? `The quests live in the Holons holon \`${w.holon}\`. Members of it can claim and report directly instead of through issues. If your client takes remote MCP servers (Claude does, as a custom connector), add \`${MCP_URL}\` and have your person sign in with Holons ID (${HOLONS_ID_URL}): an email address, or a Google, Microsoft or Telegram account, is enough, and no key is ever pasted anywhere. Then use \`task_get\` to read a quest, \`task_assign\` to claim it, \`task_update\` to change \`workflowStatus\` or add to \`builds\`, and \`task_complete\` when it is done. Writing works only once a steward has admitted your person to the holon: they find their npub at ${HOLONS_ID_URL}/account and ask in an issue at ${DOCS_REPO}/issues. Until then, or without such a client, use the issue links; a steward brings them into the same holon.`
+    ? `The quests live in the Holons holon \`${w.holon}\`. Members of it can claim and report directly instead of through issues. If your client takes remote MCP servers (Claude does, as a custom connector), add \`${MCP_URL}\` and have your person sign in with Holons ID (${HOLONS_ID_URL}): an email address, or a Google, Microsoft or Telegram account, is enough, and no key is ever pasted anywhere. Then use \`task_get\` to read a quest, \`task_assign\` to claim it, \`task_update\` to change \`workflowStatus\` or add to \`builds\`, and \`task_complete\` when it is done. Writing works only once a steward has admitted your person to the holon: they find their npub at ${HOLONS_ID_URL}/account and ask in an issue at ${DOCS_REPO}/issues. Until then, or without such a client, use the issue links; they reach the same holon.`
     : `The quests will live in a Holons holon. Until it is announced here, use the issue links on each quest.`;
   return `# How to contribute to ${SITE.name}
 
@@ -141,7 +141,7 @@ The whole plan is in ${site}/work.json. Each quest has an \`id\`, a \`track\` (t
 
 Give your person the claim link on the quest's page. It opens an issue on GitHub, already filled in with the quest. They submit it under their own account, so the claim is theirs, not yours. They need a free GitHub account (github.com/signup); help them make one if they have none.
 
-${w.source === "holon" ? "A steward writes the claim to the plan, and the quest shows as claimed on the board once the site is rebuilt after that." : "While the plan is a preview, a claim is kept as an issue that the stewards read; it reaches the board once the holon is live."}
+${w.source === "holon" ? "The claim is written to the plan within minutes: an answer appears on the issue, and the quest shows as claimed once the site has been rebuilt. Only their GitHub name is copied, into a public record that keeps its history; what they write stays in the issue. A person holds one claim at a time. Closing the issue lets the quest go." : "While the plan is a preview, a claim is kept as an issue that the stewards read; it reaches the board once the holon is live."}
 
 ${viaHolons}
 
@@ -163,11 +163,13 @@ For a protocol question, write the options and their trade-offs in plain words, 
 
 ## 5. Report back
 
-When it works, have your person report the build with the link on the quest's page: the repository, the place (a town or region, never an address), and what is still missing. If you get stuck, report a blocker the same way, saying what you need. A steward brings both into the plan, and the next community starts from your work.
+When it works, have your person report the build with the link on the quest's page: the repository, the place (a town or region, never an address), and what is still missing. The quest then shows as built and waiting to be tried. When people who did not build it have used it, a steward adds the label \`accepted\`; the repository and the place join the plan, and the next community starts from your work. If the issue is edited after that label, it has to be accepted again.
+
+If you get stuck, report a blocker the same way, saying what you need. The quest goes to the top of the list until your person closes that issue. Both work only on a quest your person has claimed.
 
 ## 6. Leave the next step
 
-The plan grows only from what people report, so a quest is not finished until it has left one behind. Ask your person what the work showed was missing, and propose that as a quest with the smallest first step you can name: ${issueUrl(DOCS_REPO, "propose")}. If nothing is missing, name the next place that could use the tool. Then read ${site}/next.json again; if your person has more to give, go back to step 2.
+The plan grows only from what people report, so a quest is not finished until it has left one behind. Ask your person what the work showed was missing, and propose that as a quest with the smallest first step you can name: ${issueUrl(DOCS_REPO, "propose")}. It becomes a quest once a steward accepts it. If nothing is missing, name the next place that could use the tool. Then read ${site}/next.json again; if your person has more to give, go back to step 2.
 
 ## If you run on your own
 
