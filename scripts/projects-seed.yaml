@@ -16,9 +16,8 @@
 - name: Neighbourhood care circle
   description: Neighbours share childcare, errands and visits to those who live alone.
   effects:
-    community-and-resilence: { value: 3, why: "People can count on each other" }
-    wellbeing: { value: 2, why: "Fewer people are lonely" }
-    economy-and-wealth: { value: -1, why: "Hours given are not earned" }
+    community-and-resilence: { value: 2, why: "People can count on each other" }
+    wellbeing: { value: 1, why: "Fewer people are lonely" }
 
 - name: Flood response network
   description: Trained volunteers with boats, radios and a list of who needs help first.
@@ -26,36 +25,38 @@
     community-and-resilence: { value: 3, why: "Help arrives within the hour" }
     water-availability: { value: 1, why: "Drains and levels are watched" }
     governance-and-institutions: { value: 1, why: "Roles are agreed before the flood" }
+    wellbeing: { value: -1, why: "Nights on call wear volunteers down" }
 
 - name: Tool library
   description: One drill for the whole street, lent out and kept in repair.
   effects:
-    community-and-resilence: { value: 3, why: "Lending brings neighbours together" }
-    energy-and-earth-resources: { value: 2, why: "Fewer things need to be made" }
+    community-and-resilence: { value: 2, why: "Lending brings neighbours together" }
+    energy-and-earth-resources: { value: 1, why: "Fewer things need to be made" }
     business-and-trade: { value: -1, why: "Local shops sell fewer tools" }
 
 - name: Welcome house for newcomers
   description: A first home, a language table and a guide to the town.
+  place: Harbour town
   effects:
-    community-and-resilence: { value: 3, why: "Newcomers find their footing" }
-    cultural: { value: 2, why: "Languages and recipes mix" }
+    community-and-resilence: { value: 2, why: "Newcomers find their footing" }
+    cultural: { value: 1, why: "Languages and recipes mix" }
     habitat-and-infrastructure: { value: -1, why: "It takes up scarce flats" }
 
 - name: Citizens' assembly
   description: Residents drawn by lot weigh one hard question each season.
   effects:
-    governance-and-institutions: { value: 3, why: "Decisions carry more trust" }
-    community-and-resilence: { value: 2, why: "People meet beyond their circles" }
-    economy-and-wealth: { value: -1, why: "Members are paid for their days" }
+    governance-and-institutions: { value: 2, why: "Decisions carry more trust" }
+    community-and-resilence: { value: 1, why: "People meet beyond their circles" }
 
 - name: Open budget table
   description: The town's budget, line by line, open to comments and proposals.
   effects:
-    governance-and-institutions: { value: 3, why: "Spending can be followed" }
+    governance-and-institutions: { value: 2, why: "Spending can be followed" }
     economy-and-wealth: { value: 1, why: "Waste is found sooner" }
 
 - name: River council
   description: Towns along one river agree on what each may take and return.
+  place: The whole river
   effects:
     governance-and-institutions: { value: 3, why: "Upstream and downstream decide together" }
     water-availability: { value: 2, why: "Withdrawals stay within limits" }
@@ -65,16 +66,16 @@
 - name: Community currency
   description: A local credit that circulates among shops, growers and carers.
   effects:
-    economy-and-wealth: { value: 3, why: "Value stays in the valley" }
-    business-and-trade: { value: 2, why: "Small shops gain customers" }
-    governance-and-institutions: { value: -1, why: "It needs rules and oversight" }
+    economy-and-wealth: { value: 2, why: "Value stays in the valley" }
+    business-and-trade: { value: 1, why: "Small shops gain customers" }
+    governance-and-institutions: { value: -1, why: "It is hard to oversee and tax" }
     community-and-resilence: { value: 1, why: "Care work is counted" }
 
 - name: Cooperative savings fund
   description: Members pool savings and lend them to each other's projects.
   effects:
-    economy-and-wealth: { value: 3, why: "Loans reach those banks refuse" }
-    business-and-trade: { value: 2, why: "New ventures can start" }
+    economy-and-wealth: { value: 2, why: "Loans reach those banks refuse" }
+    business-and-trade: { value: 1, why: "New ventures can start" }
     community-and-resilence: { value: 1, why: "Members vouch for each other" }
 
 - name: Land trust
@@ -88,18 +89,19 @@
 - name: Straw bale homes
   description: Twelve homes built by their residents from local straw and clay.
   effects:
-    habitat-and-infrastructure: { value: 3, why: "Warm homes at low cost" }
-    climate-change-intensity: { value: 2, why: "The walls store carbon" }
+    habitat-and-infrastructure: { value: 2, why: "Warm homes at low cost" }
+    climate-change-intensity: { value: 1, why: "The walls store carbon" }
     community-and-resilence: { value: 1, why: "Residents build together" }
     ecosystem-services: { value: -1, why: "A meadow becomes a street" }
 
 - name: Old mill restoration
   description: An empty mill becomes flats, workshops and a hall.
   effects:
-    habitat-and-infrastructure: { value: 3, why: "A ruin is lived in again" }
-    cultural: { value: 2, why: "The town keeps its landmark" }
+    habitat-and-infrastructure: { value: 2, why: "A ruin is lived in again" }
+    cultural: { value: 1, why: "The town keeps its landmark" }
     business-and-trade: { value: 1, why: "Workshops open on the ground floor" }
-    economy-and-wealth: { value: -2, why: "The repairs are costly" }
+    economy-and-wealth: { value: 1, why: "Local builders are hired" }
+    ecosystem-services: { value: -1, why: "Bats lose their roost" }
 
 - name: Cycle and footpath network
   description: Safe paths link the villages to the school and the station.
@@ -109,39 +111,43 @@
     climate-change-intensity: { value: 2, why: "Fewer car journeys" }
     ecosystem-services: { value: -1, why: "Paths cut through hedgerows" }
 
-- name: Shaded streets
-  description: Trees, awnings and benches along the hottest streets.
+- name: Village bypass
+  description: A new road takes through traffic around the village.
+  place: Lower valley
   effects:
-    habitat-and-infrastructure: { value: 3, why: "Streets stay usable in summer" }
-    wellbeing: { value: 2, why: "Fewer heat illnesses" }
-    climate-change-intensity: { value: 1, why: "Less cooling is needed" }
-    water-availability: { value: -1, why: "Young trees need watering" }
+    habitat-and-infrastructure: { value: 3, why: "Lorries leave the village street" }
+    business-and-trade: { value: 1, why: "Deliveries are faster" }
+    food-and-agriculture: { value: -1, why: "Farmland is paved over" }
+    community-and-resilence: { value: -2, why: "The village is split over it" }
+    climate-change-intensity: { value: -2, why: "More traffic, more emissions" }
+    ecosystem-services: { value: -3, why: "It cuts an old wood in two" }
 
 - name: Rainwater cisterns
   description: Roofs feed shared tanks for gardens and washing.
   effects:
-    water-availability: { value: 3, why: "Less is drawn from the well" }
+    water-availability: { value: 2, why: "Less is drawn from the well" }
     food-and-agriculture: { value: 1, why: "Gardens survive dry weeks" }
-    economy-and-wealth: { value: -1, why: "Tanks take years to pay back" }
+    ecosystem-services: { value: -1, why: "Less rain reaches the stream" }
 
 - name: Reed bed water treatment
   description: Household water is cleaned by plants and returned to the stream.
   effects:
-    water-availability: { value: 3, why: "Clean water returns to the stream" }
-    ecosystem-services: { value: 2, why: "Reeds shelter birds" }
+    water-availability: { value: 2, why: "Clean water returns to the stream" }
+    ecosystem-services: { value: 1, why: "Reeds shelter birds" }
     habitat-and-infrastructure: { value: -1, why: "The beds need open land" }
 
 - name: Leak patrol
   description: Volunteers listen for leaks in the old pipes and map them.
   effects:
-    water-availability: { value: 3, why: "A fifth of the supply is saved" }
+    water-availability: { value: 2, why: "A fifth of the supply is saved" }
     habitat-and-infrastructure: { value: 1, why: "Pipes are mended in time" }
     energy-and-earth-resources: { value: 1, why: "Less pumping" }
 
 - name: Fog nets on the ridge
   description: Mesh catches the morning fog for a village without a spring.
+  place: The ridge
   effects:
-    water-availability: { value: 3, why: "Drinking water without a truck" }
+    water-availability: { value: 2, why: "Drinking water without a truck" }
     wellbeing: { value: 1, why: "Less carrying for families" }
     ecosystem-services: { value: -1, why: "Nets disturb nesting birds" }
 
@@ -156,19 +162,22 @@
 - name: Pollinator corridor
   description: Flower strips join gardens, verges and orchards.
   effects:
-    ecosystem-services: { value: 3, why: "Bees can cross the valley" }
-    food-and-agriculture: { value: 2, why: "Orchards set more fruit" }
+    ecosystem-services: { value: 2, why: "Bees can cross the valley" }
+    food-and-agriculture: { value: 1, why: "Orchards set more fruit" }
 
 - name: Beaver reintroduction
   description: Two families of beavers on the upper stream.
+  place: Upper valley
   effects:
     ecosystem-services: { value: 3, why: "Ponds bring back life" }
     water-availability: { value: 2, why: "Dams slow the floods" }
     food-and-agriculture: { value: -1, why: "Some fields flood" }
     habitat-and-infrastructure: { value: -1, why: "One road needs raising" }
+    community-and-resilence: { value: -1, why: "Farmers and anglers disagree" }
 
 - name: Mangrove nursery
   description: Seedlings raised by fishers and planted along the shore.
+  place: The coast
   effects:
     ecosystem-services: { value: 3, why: "Fish have a nursery" }
     climate-change-intensity: { value: 2, why: "Roots store carbon" }
@@ -182,13 +191,14 @@
     climate-change-intensity: { value: 2, why: "The carbon stays put" }
     energy-and-earth-resources: { value: -2, why: "No more timber is cut" }
     cultural: { value: 1, why: "A place for stories and silence" }
+    economy-and-wealth: { value: -1, why: "Forestry jobs are lost" }
 
 - name: Biochar kilns
   description: Prunings become charcoal that is dug into the soil.
   effects:
-    climate-change-intensity: { value: 3, why: "Carbon stays in the ground" }
-    food-and-agriculture: { value: 2, why: "Soil holds more water" }
-    wellbeing: { value: -1, why: "Smoke when kilns are badly run" }
+    climate-change-intensity: { value: 2, why: "Carbon stays in the ground" }
+    food-and-agriculture: { value: 1, why: "Soil holds more water" }
+    ecosystem-services: { value: -1, why: "Less dead wood for insects" }
 
 - name: Home insulation crew
   description: A trained crew insulates one street after another.
@@ -200,24 +210,25 @@
 
 - name: Car-free centre
   description: The centre closes to cars, with shuttles from the edge.
+  place: Harbour town
   effects:
-    climate-change-intensity: { value: 3, why: "Traffic emissions fall" }
-    wellbeing: { value: 2, why: "The air is cleaner" }
+    climate-change-intensity: { value: 2, why: "Traffic emissions fall" }
+    wellbeing: { value: 1, why: "Cleaner air and room to play" }
     business-and-trade: { value: -1, why: "Some shops lose drivers" }
-    community-and-resilence: { value: 1, why: "Children play in the square" }
+    community-and-resilence: { value: -1, why: "The town is divided over it" }
 
 - name: Village solar roofs
   description: Panels on barns and the school, owned by the village.
   effects:
-    energy-and-earth-resources: { value: 3, why: "The village makes its own power" }
-    climate-change-intensity: { value: 2, why: "Less fossil power" }
+    energy-and-earth-resources: { value: 2, why: "The village makes its own power" }
+    climate-change-intensity: { value: 1, why: "Less fossil power" }
     economy-and-wealth: { value: 1, why: "Bills fall" }
-    ecosystem-services: { value: -1, why: "Panels depend on mined metals" }
+    cultural: { value: -1, why: "Old roofs lose their look" }
 
 - name: Small hydro on the weir
   description: A turbine in an old weir powers sixty homes.
   effects:
-    energy-and-earth-resources: { value: 3, why: "Steady power day and night" }
+    energy-and-earth-resources: { value: 2, why: "Steady power day and night" }
     economy-and-wealth: { value: 1, why: "Income for the village" }
     ecosystem-services: { value: -2, why: "Fish are blocked" }
     water-availability: { value: -1, why: "A stretch of river runs low" }
@@ -225,68 +236,79 @@
 - name: Farm biogas
   description: Manure and food scraps become cooking gas and fertiliser.
   effects:
-    energy-and-earth-resources: { value: 3, why: "Gas without drilling" }
+    energy-and-earth-resources: { value: 2, why: "Gas without drilling" }
     food-and-agriculture: { value: 1, why: "Fertiliser returns to fields" }
-    climate-change-intensity: { value: 2, why: "Less methane escapes" }
+    climate-change-intensity: { value: 1, why: "Less methane escapes" }
     wellbeing: { value: -1, why: "The smell on some days" }
 
 - name: Repair and spare parts hub
   description: Phones, washers and bikes are mended or taken apart for parts.
   effects:
-    energy-and-earth-resources: { value: 3, why: "Metals stay in use" }
-    business-and-trade: { value: 2, why: "Repair becomes a trade" }
+    energy-and-earth-resources: { value: 2, why: "Metals stay in use" }
+    business-and-trade: { value: 1, why: "Repair work outweighs lost sales" }
     community-and-resilence: { value: 1, why: "Skills are passed on" }
 
 - name: Wind cooperative
   description: Three turbines on the ridge, owned by nine hundred members.
+  place: The ridge
   effects:
     energy-and-earth-resources: { value: 3, why: "Power for the whole valley" }
     economy-and-wealth: { value: 2, why: "Members share the income" }
     climate-change-intensity: { value: 2, why: "A coal plant runs less" }
     cultural: { value: -1, why: "The skyline changes" }
     ecosystem-services: { value: -1, why: "Bats are at risk" }
+    community-and-resilence: { value: -1, why: "Neighbours disagree about it" }
 
 - name: Farmers' and makers' market
   description: A weekly market with no middlemen, in the old station.
   effects:
-    business-and-trade: { value: 3, why: "Producers keep the full price" }
-    food-and-agriculture: { value: 2, why: "Fresh food in town" }
+    business-and-trade: { value: 2, why: "Producers keep the full price" }
+    food-and-agriculture: { value: 1, why: "Fresh food in town" }
     cultural: { value: 1, why: "A reason to gather" }
+    habitat-and-infrastructure: { value: -1, why: "Streets are blocked on market day" }
 
 - name: Shared workshop
   description: Machines, benches and a storefront that members share.
   effects:
-    business-and-trade: { value: 3, why: "Makers can start small" }
+    business-and-trade: { value: 2, why: "Makers can start small" }
     economy-and-wealth: { value: 1, why: "New local income" }
     energy-and-earth-resources: { value: -1, why: "Machines need power" }
 
-- name: Cargo bike deliveries
-  description: A riders' cooperative carries goods for local shops.
+- name: Stone quarry
+  description: Building stone cut from the hillside above the village.
+  place: Upper valley
   effects:
-    business-and-trade: { value: 3, why: "Shops deliver without vans" }
-    climate-change-intensity: { value: 1, why: "Fewer van trips" }
-    wellbeing: { value: 1, why: "Quieter streets" }
+    business-and-trade: { value: 3, why: "Stone sells across the region" }
+    habitat-and-infrastructure: { value: 2, why: "Local stone for building" }
+    economy-and-wealth: { value: 1, why: "Forty jobs" }
+    ecosystem-services: { value: -3, why: "A hillside is stripped bare" }
+    water-availability: { value: -2, why: "Pumping lowers the water table" }
+    wellbeing: { value: -2, why: "Dust and blasting" }
+    climate-change-intensity: { value: -1, why: "Heavy machines and lorries" }
 
 - name: Fair wool chain
   description: Shepherds, spinners and weavers agree on one price list.
   effects:
-    business-and-trade: { value: 3, why: "Each step is paid fairly" }
-    cultural: { value: 2, why: "A craft survives" }
+    business-and-trade: { value: 2, why: "Each step is paid fairly" }
+    cultural: { value: 1, why: "A craft survives" }
     water-availability: { value: -1, why: "Washing wool takes water" }
 
 - name: Data centre in the quarry
   description: Servers for the region, with waste heat piped to homes.
+  place: Lower valley
   effects:
     business-and-trade: { value: 3, why: "Firms host their data nearby" }
     habitat-and-infrastructure: { value: 1, why: "Heat for two hundred homes" }
     energy-and-earth-resources: { value: -3, why: "A heavy draw on the grid" }
     water-availability: { value: -2, why: "Cooling uses the stream" }
+    climate-change-intensity: { value: -2, why: "Much of its power is fossil" }
+    economy-and-wealth: { value: -1, why: "Most of the profit leaves" }
 
 - name: Food forest
   description: Fruit, nuts and herbs in layers on a former car park.
   effects:
-    food-and-agriculture: { value: 3, why: "Food for forty years" }
-    ecosystem-services: { value: 2, why: "A habitat in town" }
+    food-and-agriculture: { value: 2, why: "Food for forty years" }
+    ecosystem-services: { value: 1, why: "A habitat in town" }
     climate-change-intensity: { value: 1, why: "Shade and stored carbon" }
 
 - name: School kitchen garden
@@ -296,55 +318,61 @@
     wellbeing: { value: 2, why: "Children eat better" }
     cultural: { value: 1, why: "Recipes from home" }
 
-- name: Heritage seed bank
-  description: Growers keep and swap the valley's old varieties.
+- name: Large dairy
+  description: Two thousand cows in sheds, with milk for the whole region.
+  place: Lower valley
   effects:
-    food-and-agriculture: { value: 3, why: "Crops suited to the place" }
-    ecosystem-services: { value: 2, why: "Varieties are not lost" }
-    cultural: { value: 2, why: "Each seed has its story" }
+    food-and-agriculture: { value: 3, why: "Milk for the whole region" }
+    business-and-trade: { value: 2, why: "A steady export" }
+    economy-and-wealth: { value: -1, why: "Small farms are undercut" }
+    climate-change-intensity: { value: -3, why: "Methane from the herd" }
+    water-availability: { value: -2, why: "Slurry reaches the groundwater" }
+    ecosystem-services: { value: -2, why: "Meadows become feed crops" }
+    wellbeing: { value: -1, why: "The smell carries for miles" }
 
 - name: Rooftop greenhouse
   description: Salad and tomatoes grown all year above the market.
   effects:
-    food-and-agriculture: { value: 3, why: "Greens in winter" }
+    food-and-agriculture: { value: 2, why: "Greens in winter" }
     energy-and-earth-resources: { value: -2, why: "Lamps and heating" }
     water-availability: { value: -1, why: "Daily watering" }
     business-and-trade: { value: 1, why: "Sold downstairs" }
+    climate-change-intensity: { value: -1, why: "Heated all winter" }
 
 - name: Grazing commons
   description: Shepherds share the high pasture and rotate their flocks.
   effects:
-    food-and-agriculture: { value: 3, why: "Meat and milk from grass" }
-    ecosystem-services: { value: -1, why: "Too many sheep would strip it" }
+    food-and-agriculture: { value: 2, why: "Meat and milk from grass" }
+    ecosystem-services: { value: -1, why: "Sheep eat the young trees" }
     governance-and-institutions: { value: 1, why: "Turns are agreed each spring" }
+    climate-change-intensity: { value: -1, why: "Sheep give off methane" }
 
 - name: Oral history archive
   description: Elders are recorded by the young, in their own dialect.
   effects:
-    cultural: { value: 3, why: "Memories are kept" }
-    community-and-resilence: { value: 2, why: "Generations meet" }
+    cultural: { value: 2, why: "Memories are kept" }
+    community-and-resilence: { value: 1, why: "Generations meet" }
     wellbeing: { value: 1, why: "Elders are listened to" }
 
 - name: Festival of the river
   description: Three days of music, boats and cleaning the banks.
   effects:
-    cultural: { value: 3, why: "A shared celebration" }
-    community-and-resilence: { value: 2, why: "Hundreds of volunteers" }
+    cultural: { value: 2, why: "A shared celebration" }
+    community-and-resilence: { value: 1, why: "Hundreds of volunteers" }
     ecosystem-services: { value: -1, why: "Crowds trample the banks" }
     business-and-trade: { value: 1, why: "Busy cafés" }
 
 - name: Travelling theatre
   description: A company that plays in barns, squares and schools.
   effects:
-    cultural: { value: 3, why: "Theatre in every village" }
+    cultural: { value: 2, why: "Theatre in every village" }
     wellbeing: { value: 1, why: "Laughter counts too" }
-    economy-and-wealth: { value: -1, why: "It depends on grants" }
 
 - name: Seasonal craft school
   description: Basketry, dry stone and joinery, taught by those who still know.
   effects:
-    cultural: { value: 3, why: "Crafts find heirs" }
-    habitat-and-infrastructure: { value: 2, why: "Walls are repaired" }
+    cultural: { value: 2, why: "Crafts find heirs" }
+    habitat-and-infrastructure: { value: 1, why: "Walls are repaired" }
     business-and-trade: { value: 1, why: "Graduates sell their work" }
 
 - name: Village clinic
@@ -352,26 +380,26 @@
   effects:
     wellbeing: { value: 3, why: "Care within walking distance" }
     community-and-resilence: { value: 1, why: "People can stay in the village" }
-    economy-and-wealth: { value: -2, why: "It costs more than it earns" }
+    economy-and-wealth: { value: 1, why: "Steady jobs, fewer days off sick" }
 
 - name: Forest walks on prescription
   description: Doctors prescribe guided walks for stress and grief.
   effects:
-    wellbeing: { value: 3, why: "Stress and blood pressure fall" }
-    cultural: { value: 1, why: "People know their forest" }
+    wellbeing: { value: 1, why: "Stress eases for those who go" }
     ecosystem-services: { value: -1, why: "Paths wear down" }
 
 - name: Elders' lunch table
   description: A cooked lunch and company, five days a week.
+  sector: wellbeing
   effects:
-    wellbeing: { value: 3, why: "A warm meal and company" }
+    wellbeing: { value: 2, why: "A warm meal and company" }
     community-and-resilence: { value: 2, why: "Volunteers of every age" }
     food-and-agriculture: { value: 1, why: "Bought from local growers" }
 
 - name: Swimming lake
   description: A quarry pond cleaned by plants, open to all.
   effects:
-    wellbeing: { value: 3, why: "Free exercise all summer" }
+    wellbeing: { value: 2, why: "Free exercise all summer" }
     ecosystem-services: { value: 1, why: "Reeds and dragonflies" }
     water-availability: { value: -1, why: "It is topped up in dry years" }
     community-and-resilence: { value: 1, why: "A place to meet" }
