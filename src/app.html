@@ -6,7 +6,8 @@
     <link rel="icon" href="%sveltekit.assets%/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" sizes="152x152" href="%sveltekit.assets%/icons/apple-icon-152x152.png" />
     <link rel="icon" sizes="192x192" href="%sveltekit.assets%/icons/android-icon-192x192.png" />
-    <meta name="theme-color" content="#120e22" />
+    <!-- The paper of each theme, as in app.css; lib/theme.svelte.ts reads them from here. -->
+    <meta name="theme-color" content="#120e22" data-dark="#120e22" data-light="#f8f4ea" />
     <script>
       // Set the theme before first paint: the visitor's choice, else the system's.
       (function () {
@@ -17,6 +18,8 @@
         if (t !== "light" && t !== "dark")
           t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
         document.documentElement.dataset.theme = t;
+        var m = document.querySelector('meta[name="theme-color"]');
+        m.content = m.dataset[t];
       })();
     </script>
     %sveltekit.head%

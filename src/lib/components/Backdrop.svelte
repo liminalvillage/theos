@@ -108,7 +108,7 @@
 
     function frame(now: number) {
       raf = requestAnimationFrame(frame);
-      if (document.hidden || !w || !h) return;
+      if (document.hidden || camera.covered || !w || !h) return;
 
       // Reduced motion: no scroll-linked zoom, no glides; the figure rests.
       const scrolled = reduced ? 0 : (window.scrollY / h) * TRAVEL_PER_SCREEN;
@@ -207,5 +207,11 @@
   }
   canvas.failed {
     display: none;
+  }
+  /* Whoever sets their own colours wants text on a plain ground. */
+  @media (forced-colors: active) {
+    .stage {
+      display: none;
+    }
   }
 </style>

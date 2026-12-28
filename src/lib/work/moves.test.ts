@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { normalize, type RawQuest } from "./model";
-import { FIRST_OFFER, kindOf, moves, movesFor, promptFor, prophecy } from "./moves";
+import { entryPrompt, FIRST_OFFER, kindOf, moves, movesFor, needsOf, promptFor, prophecy } from "./moves";
 
 const STATUSES = [
   { key: "open", label: "Open" },
@@ -72,6 +72,62 @@ describe("moves", () => {
       expect(m.person).toBeTruthy();
       expect(m.assistant).toBeTruthy();
     }
+  });
+});
+
+describe("needsOf", () => {
+  const needs = (quest: RawQuest) => {
+    const [q] = plan([{ id: "q", title: "Q", ...quest }]);
+    return needsOf(kindOf(q), q);
+  };
+
+  it("tells what a move takes in the two lists a person's offer is told in", () => {
+    expect(needs({ category: "tool", difficulty: "first", skills: ["forms"] })).toEqual({
+      competences: ["forms"],
+      resources: ["an evening", "a place where people share this need", "three people there to try it"],
+    });
+  });
+
+  it("puts first what the quest itself says it takes", () => {
+    expect(needs({ category: "writing", difficulty: "some", resources: ["a printer"] }).resources).toEqual(["a printer", "a few days"]);
+  });
+
+  it("asks for another place once a tool works in one", () => {
+    expect(needs({ category: "tool", workflowStatus: "done", builds: [build] }).resources).toContain("a place it has not reached yet");
+  });
+
+  it("asks only for neighbours to try what is built", () => {
+    expect(needs({ category: "tool", workflowStatus: "review", skills: ["forms"], difficulty: "deep" })).toEqual({
+      competences: [],
+      resources: ["two neighbours to try it with"],
+    });
+  });
+
+  it("goes with every move", () => {
+    for (const m of moves(plan([{ id: "a", title: "A", skills: ["x"] }, { id: "b", title: "B", workflowStatus: "blocked" }]))) {
+      expect(m.needs).toEqual(needsOf(m.kind, m.quest));
+    }
+  });
+});
+
+describe("entryPrompt", () => {
+  const words = entryPrompt("https://x");
+
+  it("starts from what the assistant knows, and points at what is needed", () => {
+    expect(words).toContain("what you already know about me");
+    expect(words).toContain("competences");
+    expect(words).toContain("resources");
+    for (const file of ["llms.txt", "contribute.md", "next.json"]) expect(words).toContain(`https://x/${file}`);
+  });
+
+  it("keeps the person in charge of what is said about them and sent for them", () => {
+    expect(words).toContain("let me correct them");
+    expect(words).toContain("stay between us");
+    expect(words).toContain("Send nothing in my name before I have read it");
+  });
+
+  it("leads on to creating what is missing", () => {
+    expect(words).toContain("propose the one that is missing");
   });
 });
 

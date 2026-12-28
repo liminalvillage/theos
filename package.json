@@ -14,7 +14,8 @@
     "work": "node scripts/work.mjs",
     "work:seed": "node scripts/seed-work.mjs",
     "theos:found": "node scripts/theos.mjs",
-    "theos:project": "node scripts/project.mjs"
+    "theos:project": "node scripts/project.mjs",
+    "theos:elsewhere": "node scripts/elsewhere.mjs"
   },
   "devDependencies": {
     "@fontsource-variable/eb-garamond": "^5.3.1",
@@ -23,6 +24,8 @@
     "@sveltejs/kit": "^2.70.4",
     "@sveltejs/vite-plugin-svelte": "^5.1.1",
     "@types/node": "^22.20.8",
+    "h3-js": "^4.5.0",
+    "mapbox-gl": "^3.35.0",
     "marked": "^18.4.1",
     "svelte": "^5.60.2",
     "svelte-check": "^4.7.9",

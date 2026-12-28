@@ -9,6 +9,14 @@
   const s = $derived(data.sector);
   const edit = $derived(s.edit);
 
+  // Known projects have not joined, so they are told apart from those this sector already hosts.
+  const hosts = $derived(data.projects.some((p) => !p.example && p.sector.slug === s.slug));
+  const known = $derived(
+    data.drafts === 1
+      ? `${hosts ? "one more" : "the one"} known project in this sector`
+      : `${hosts ? `${data.drafts} more` : `the ${data.drafts}`} known projects in this sector`,
+  );
+
   // Each sector turns the figure one twelfth of a circle.
   $effect(() => {
     camera.base = SECTORS_BASE;
@@ -25,114 +33,114 @@
 </svelte:head>
 
 <article class="column" style:--sector="var(--sector-{s.number})">
-  <p class="where"><a href="/sectors/">12 SECTors</a>, sector {s.number} of {data.sectors.length}</p>
-  <header>
-    <h1>{s.title}</h1>
-    {#if s.summary}<p class="summary">{s.summary}</p>{/if}
-  </header>
+  <p class="crumb"><a href="/sectors/">12 SECTors</a>, sector {s.number} of {data.sectors.length}</p>
+  <h1 class="detail-title">{s.title}</h1>
 
-  {#if s.written}
-    <div class="prose veil">
-      <Prose parts={s.parts} />
-    </div>
-    {#if data.tool}
-      {@const t = data.tool}
-      <aside class="tool veil" aria-label="The tool to build first">
+  <!-- One veil from the summary to the foot of the page: all of it is one run of text. -->
+  <div class="veil">
+    {#if s.summary}<p class="standfirst">{s.summary}</p>{/if}
+
+    {#if s.written}
+      <div class="body prose">
+        <Prose parts={s.parts} />
+      </div>
+      {#if data.tool}
+        {@const t = data.tool}
+        <aside class="tool" aria-label="The tool to build first">
+          <p>
+            <span class="lead">Build this first:</span>
+            <a href="/work/{t.id}/">{t.title}</a>
+            <Status phase={t.phase} label={t.status} />
+          </p>
+          <p class="detail">
+            {#if t.builds.length}
+              Built in {t.builds.length === 1 ? "one place" : `${t.builds.length} places`}{t.builds[0].place
+                ? `, first in ${t.builds[0].place}`
+                : ""}; another place can always build its own.
+            {:else if t.people}
+              {t.people === 1 ? "One person is" : `${t.people} people are`} on it. Not built yet.
+            {:else}
+              Not built yet, and nobody has claimed it.
+            {/if}
+            <a href="/work/{t.id}/">See the quest and take part</a>.
+          </p>
+        </aside>
+      {/if}
+      <p class="aside"><a href={edit}>Suggest a change to this sector on GitHub</a></p>
+    {:else}
+      <div class="body unwritten">
+        <p>This sector has not been written yet.</p>
         <p>
-          <span class="lead">Build this first:</span>
-          <a href="/work/{t.id}/">{t.title}</a>
-          <Status phase={t.phase} label={t.status} />
+          THΞOS is a living, open source proposal. If this is your field, you can
+          <a href={edit}>write its first draft on GitHub</a>.
         </p>
-        <p class="detail">
-          {#if t.builds.length}
-            Built in {t.builds.length === 1 ? "one place" : `${t.builds.length} places`}{t.builds[0].place
-              ? `, first in ${t.builds[0].place}`
-              : ""}; another place can always build its own.
-          {:else if t.people}
-            {t.people === 1 ? "One person is" : `${t.people} people are`} on it. Not built yet.
-          {:else}
-            Not built yet, and nobody has claimed it.
-          {/if}
-          <a href="/work/{t.id}/">See the quest and take part</a>.
-        </p>
-      </aside>
+      </div>
+      <!-- A written sector links to the last chapter from its own text. -->
+      <p class="aside"><a href="/work/">How to build the first piece</a></p>
     {/if}
-    <p class="edit"><a href={edit}>Suggest a change to this sector on GitHub</a></p>
-  {:else}
-    <div class="unwritten veil">
-      <p>This sector has not been written yet.</p>
-      <p>
-        THΞOS is a living, open source proposal. If this is your field, you can
-        <a href={edit}>write its first draft on GitHub</a>.
+
+    {#if data.projects.length}
+      <section class="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">Projects that affect this sector</h2>
+        <ul>
+          {#each data.projects as p (p.id)}
+            <li>
+              <a href="/projects/#{p.id}" style:--sector="var(--sector-{p.sector.number})">{p.name}</a>{#if p.example}<span class="note">, an example</span>{/if}
+              <ProjectEffects effects={p.effects} only={s.slug} />
+              <p class="note">
+                {p.sector.slug === s.slug ? "Hosted by this sector" : `Hosted by ${p.sector.title}`}
+              </p>
+            </li>
+          {/each}
+        </ul>
+      </section>
+    {/if}
+
+    {#if data.drafts}
+      <p class="aside known">
+        See <a href="/projects/drafts/#in-{s.slug}">{known}</a>.
+        {#if data.drafts === 1}
+          It has not joined yet; its effects are a draft.
+        {:else}
+          {hosts ? "These have not joined yet" : "None has joined yet"}; their effects are drafts.
+        {/if}
       </p>
-    </div>
-    <!-- A written sector links to the last chapter from its own text. -->
-    <p class="build"><a href="/work/">How to build the first piece</a></p>
-  {/if}
+    {/if}
 
-  {#if data.projects.length}
-    <section class="projects veil" aria-labelledby="projects-title">
-      <h2 id="projects-title">Projects that affect this sector</h2>
-      <ul>
-        {#each data.projects as p (p.id)}
-          <li>
-            <a href="/projects/#{p.id}" style:--sector="var(--sector-{p.sector.number})">{p.name}</a>{#if p.example}<span class="note">, an example</span>{/if}
-            <ProjectEffects effects={p.effects} only={s.slug} />
-            <p class="note">
-              {p.sector.slug === s.slug ? "Hosted by this sector" : `Hosted by ${p.sector.title}`}
-            </p>
-          </li>
-        {/each}
-      </ul>
-    </section>
-  {/if}
-
-  <nav class="pager" aria-label="Neighbouring sectors">
-    <a rel="prev" href="/sectors/{s.previous.slug}/" style:--sector="var(--sector-{s.previous.number})">
-      <span>Sector {s.previous.number}</span>
-      {s.previous.title}
-    </a>
-    <a rel="next" href="/sectors/{s.next.slug}/" style:--sector="var(--sector-{s.next.number})">
-      <span>Sector {s.next.number}</span>
-      {s.next.title}
-    </a>
-  </nav>
+    <nav class="pager" aria-label="Neighbouring sectors">
+      <a class="quiet-link" rel="prev" href="/sectors/{s.previous.slug}/" style:--sector="var(--sector-{s.previous.number})">
+        <span>Sector {s.previous.number}</span>
+        {s.previous.title}
+      </a>
+      <a class="quiet-link" rel="next" href="/sectors/{s.next.slug}/" style:--sector="var(--sector-{s.next.number})">
+        <span>Sector {s.next.number}</span>
+        {s.next.title}
+      </a>
+    </nav>
+  </div>
 </article>
 
 <style>
-  .where {
-    font-size: 0.95rem;
-    font-style: italic;
-    color: var(--ink-soft);
-  }
-  header {
-    margin: 0.6rem 0 3.2rem;
-  }
+  /* Enlarged text stops growing where "Infrastructure" would leave the screen. */
   h1 {
-    margin: 0;
-    font-size: clamp(2.3rem, 5vw, 3.6rem);
+    font-size: min(var(--title-detail), 15vw);
   }
-  .summary {
-    margin: 1rem 0 0;
-    font-size: 1.2rem;
-    font-style: italic;
-    line-height: 1.4;
-    color: var(--ink-soft);
-    text-wrap: pretty;
+  .body {
+    margin-top: 3.2rem;
   }
   .tool {
     margin-top: 2.6rem;
     padding: 1rem 1.15rem;
     border: 1px solid var(--line);
     border-left: 3px solid var(--sector);
-    border-radius: 0.4rem;
+    border-radius: var(--radius);
   }
   .tool p:first-child {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     gap: 0.3rem 1rem;
-    font-size: 1.1rem;
+    font-size: var(--text-item);
   }
   .tool .lead {
     font-style: italic;
@@ -140,14 +148,17 @@
   }
   .tool .detail {
     margin-top: 0.4rem;
-    font-size: 0.95rem;
+    font-size: var(--text-s);
     color: var(--ink-soft);
+  }
+  .known {
+    margin-top: 2rem;
   }
   .projects {
     margin-top: 2.6rem;
   }
   .projects h2 {
-    font-size: 1.5rem;
+    font-size: var(--text-h2);
   }
   .projects ul {
     margin: 0.8rem 0 0;
@@ -157,23 +168,14 @@
   .projects li + li {
     margin-top: 1.1rem;
   }
-  .note {
-    font-size: 0.9rem;
-    font-style: italic;
-    color: var(--muted);
-  }
   .unwritten p + p {
     margin-top: 1em;
   }
-  .edit,
-  .build {
-    margin-top: 3.5rem;
-    font-size: 0.95rem;
-  }
+  /* Side by side on a phone; one above the other where enlarged text leaves no room. */
   .pager {
     margin-top: 5rem;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(min(7rem, 100%), 1fr));
     gap: 1.5rem;
     padding-top: 1.4rem;
     border-top: 1px solid var(--line);
@@ -183,19 +185,13 @@
   .pager a {
     color: var(--sector);
   }
-  .pager a {
-    text-decoration: none;
-  }
-  .pager a:hover {
-    text-decoration: underline;
-  }
   .pager a[rel="next"] {
     text-align: right;
   }
   .pager span {
     display: block;
     margin-bottom: 0.2rem;
-    font-size: 0.85rem;
+    font-size: var(--text-xs);
     font-style: italic;
     color: var(--muted);
   }

@@ -14,6 +14,8 @@ export const camera = $state({
   base: 0,
   /** Sideways position: 0 on the proposal, 1–12 on the sector pages. */
   days: 0,
+  /** Something lies over the whole figure (the map, on its page), so it need not be drawn. */
+  covered: false,
 });
 
 /** Travel per screen height scrolled (0.4 stage: about 1.55× zoom). */

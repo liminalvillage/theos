@@ -166,3 +166,32 @@ export function join(from: string, target: string): string {
   }
   return parts.join("/");
 }
+
+// What keeps its straight quotes: code, a link that shows its own address, and tags with their attributes.
+const QUOTES = /(<(pre|code)\b[\s\S]*?<\/\2>|<a\b[^>]*>https?:[^<]*|<[^>]*>)|&quot;|&#39;|["']/g;
+const INLINE = /^<\/?(?:a|b|code|del|em|i|img|s|span|strong|sub|sup)\b/;
+
+/**
+ * Curly quotes and apostrophes, in plain text or in rendered HTML. A quote
+ * opens at the start of a block and after a space, a dash or a bracket. The
+ * tags inside a line do not count: in "<em>Yes</em>" the second still closes.
+ */
+export function curly(text: string): string {
+  let end = 0;
+  let before = " ";
+  return text.replace(QUOTES, (found, kept: string | undefined, _tag, offset: number) => {
+    if (offset > end) before = text[offset - 1];
+    end = offset + found.length;
+    if (kept) {
+      if (!INLINE.test(kept)) before = " ";
+      // Code, or an address: a quote after it closes.
+      else if (!kept.endsWith(">") || kept.startsWith("<code")) before = "x";
+      return kept;
+    }
+    const opens = /[\s([{\u2013\u2014\u201c\u2018]/.test(before);
+    if (found === '"' || found === "&quot;") before = opens ? "\u201c" : "\u201d";
+    // Before a number it stands for what is left out, as in the ’60s.
+    else before = opens && !/\d/.test(text[end] ?? "") ? "\u2018" : "\u2019";
+    return before;
+  });
+}

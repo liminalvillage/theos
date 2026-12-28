@@ -4,17 +4,23 @@
   import { theme, toggleTheme } from "$lib/theme.svelte";
 
   // Projects are reached through the sectors that host them.
-  const inSectors = $derived(/^\/(sectors|projects|navigator)/.test(page.url.pathname));
-  const inWork = $derived(page.url.pathname.startsWith("/work"));
+  const inSectors = $derived(/^\/(sectors|projects|navigator)\//.test(page.url.pathname));
+  const inWork = $derived(page.url.pathname.startsWith("/work/"));
+  /** "page" on the page a link opens, "true" elsewhere in its section, nothing on an unknown page. */
+  const mark = (path: string, inSection = false) =>
+    page.url.pathname === path ? "page" : inSection ? "true" : undefined;
 </script>
 
 <header class="head">
   <a class="wordmark" href="/" aria-label="THΞOS, home">THΞOS</a>
   <nav aria-label="Site">
-    <a href="/#introduction" aria-current={inSectors || inWork ? undefined : "page"}>Proposal</a>
-    <a href="/sectors/" aria-current={inSectors ? "page" : undefined}>Sectors</a>
-    <a href="/work/" aria-current={inWork ? "page" : undefined}>Build</a>
-    <a class="repo" href={REPO}>GitHub</a>
+    <div class="links">
+      <a href="/#contents" aria-current={mark("/")}>Proposal</a>
+      <a href="/sectors/" aria-current={mark("/sectors/", inSectors)}>Sectors</a>
+      <a href="/work/" aria-current={mark("/work/", inWork)}>Contribute</a>
+      <a href="/map/" aria-current={mark("/map/")}>Map</a>
+      <a class="repo" href={REPO}>GitHub</a>
+    </div>
     <button
       type="button"
       onclick={toggleTheme}
@@ -41,12 +47,12 @@
     inset: 0 0 auto 0;
     z-index: 5;
     height: var(--head);
-    padding-inline: var(--gutter);
+    padding: env(safe-area-inset-top, 0px) var(--gutter) 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    background: color-mix(in srgb, var(--paper) 93%, transparent);
+    background: var(--paper);
   }
   /* Text scrolling up fades out under the bar instead of meeting a hard edge. */
   .head::after {
@@ -54,7 +60,7 @@
     position: absolute;
     inset: 100% 0 auto 0;
     height: 1.6rem;
-    background: linear-gradient(to bottom, color-mix(in srgb, var(--paper) 93%, transparent), transparent);
+    background: linear-gradient(to bottom, var(--paper), transparent);
     pointer-events: none;
   }
   .wordmark {
@@ -63,13 +69,26 @@
     color: var(--ink);
     text-decoration: none;
   }
-  nav {
+  .wordmark:hover {
+    color: var(--accent);
+  }
+  nav,
+  .links {
     display: flex;
     align-items: center;
-    gap: clamp(0.9rem, 3vw, 2rem);
-    font-size: 0.95rem;
+    column-gap: clamp(0.9rem, 3vw, 2rem);
+  }
+  nav {
+    font-size: var(--text-s);
+    line-height: 1.3;
+  }
+  /* Where enlarged or widely spaced text leaves too little room, the links take two rows in the bar. */
+  .links {
+    flex-wrap: wrap;
+    justify-content: flex-end;
   }
   nav a {
+    position: relative;
     color: var(--ink-soft);
     text-decoration: none;
     padding-block: 0.3rem;
@@ -78,7 +97,7 @@
   nav a:hover {
     color: var(--ink);
   }
-  nav a[aria-current="page"] {
+  nav a[aria-current] {
     color: var(--ink);
     border-bottom-color: var(--accent);
   }
@@ -97,6 +116,32 @@
   button:hover {
     border-color: var(--accent);
   }
+  button:active {
+    transform: translateY(1px);
+  }
+  /* A finger's height for each link, without a taller bar or a lower underline. */
+  @media (pointer: coarse) {
+    nav a::before {
+      content: "";
+      position: absolute;
+      inset: -0.4rem -0.2rem;
+    }
+  }
+  /* The bar is low here, and must still hold two rows. */
+  @media (max-height: 30rem) {
+    nav a {
+      padding-block: 0.1rem;
+    }
+  }
+  /* Forced colours paint a clear border too: without this every link looks current. */
+  @media (forced-colors: active) {
+    nav a {
+      border-bottom-color: Canvas;
+    }
+    nav a[aria-current] {
+      border-bottom: 3px solid CanvasText;
+    }
+  }
   svg {
     fill: none;
     stroke: currentColor;
@@ -104,46 +149,77 @@
     stroke-linecap: round;
     stroke-linejoin: round;
   }
-  /* Narrow screens keep the three ways in; GitHub is also in the footer. */
-  @media (max-width: 34rem) {
+  /* Narrow screens keep the four ways in; GitHub is also in the footer. */
+  @media (max-width: 38rem) {
     .repo {
       display: none;
     }
   }
-  @media (max-width: 28rem) {
+  /* Phones. The button keeps its touch size and loses its ring; its icon ends near the gutter. */
+  @media (max-width: 34rem) {
     .head {
-      gap: 0.75rem;
+      --side: 1rem;
+      padding-inline: max(var(--side), env(safe-area-inset-left, 0px))
+        max(var(--side), env(safe-area-inset-right, 0px));
+      gap: 0.6rem;
     }
     .wordmark {
-      font-size: 1.05rem;
-      letter-spacing: 0.14em;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+    }
+    nav,
+    .links {
+      column-gap: clamp(0.55rem, 3vw, 0.9rem);
     }
     nav {
-      gap: 0.65rem;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
     }
     button {
-      width: 2rem;
-      height: 2rem;
+      width: 2.4rem;
+      height: 2.4rem;
+      margin-inline: -0.6rem;
+      border-color: transparent;
+      background: none;
+    }
+    button:hover {
+      border-color: transparent;
     }
   }
-  /* The narrowest phones, and a desktop window zoomed to 400%. */
-  @media (max-width: 22rem) {
-    .head {
-      padding-inline: 0.9rem;
-      gap: 0.5rem;
-    }
-    .wordmark {
-      font-size: 0.95rem;
-      letter-spacing: 0.08em;
+  /* Most phones: the links are a little smaller and closer, so the four keep to one row. */
+  @media (max-width: 25rem) {
+    nav,
+    .links {
+      column-gap: 2.1vw;
     }
     nav {
-      gap: 0.5rem;
-      font-size: 0.82rem;
+      font-size: min(0.85rem, 4.1vw);
+    }
+  }
+  /*
+    The narrowest phones, a window zoomed to 400%, and phones with the
+    browser's text enlarged. The sizes stop growing at the width of the
+    screen, so the four links and the button always stay on it.
+  */
+  @media (max-width: 22rem) {
+    .head {
+      --side: min(1rem, 6vw);
+      gap: min(0.4rem, 2.4vw);
+    }
+    .wordmark {
+      font-size: min(0.92rem, 5.4vw);
+      letter-spacing: 0.06em;
+    }
+    nav,
+    .links {
+      column-gap: min(0.4rem, 2.1vw);
+    }
+    nav {
+      font-size: min(0.8rem, 4.1vw);
     }
     button {
-      width: 1.8rem;
-      height: 1.8rem;
+      width: min(2.4rem, 14vw);
+      height: min(2.4rem, 14vw);
+      margin-inline: max(-0.6rem, -3.5vw);
     }
   }
 </style>

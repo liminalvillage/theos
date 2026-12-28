@@ -1,4 +1,6 @@
+import { latLngToCell } from "h3-js";
 import { describe, expect, it } from "vitest";
+import { cellOf } from "../place.js";
 import { addressIn, placeIn, plan, type Issue, type RawQuest } from "./bridge.js";
 import { issueUrl } from "./model";
 import { readReport } from "./reports.js";
@@ -33,6 +35,11 @@ describe("readReport", () => {
       expect(readReport(issue(1, "ana", report, WELL))).toMatchObject({ report, subject: "Well Log", quest: "tool-well-log" });
     }
     expect(readReport(issue(1, "ana", "propose", undefined))).toMatchObject({ report: "propose", quest: null });
+    expect(readReport(issue(1, "ana", "project", undefined, { "What it is": "A garden", "Its effect": "Food 3, Water -2" }))).toMatchObject({
+      report: "project",
+      quest: null,
+      fields: { what: "A garden", effects: "Food 3, Water -2" },
+    });
     expect(readReport(issue(1, "ana", "build", WELL, BUILD))?.fields).toMatchObject({ repo: BUILD.Repository, place: "Testville", next: "" });
   });
   it("leaves other issues alone", () => {
@@ -149,6 +156,45 @@ describe("proposals", () => {
     expect(proposed).toEqual([{ id: "proposal-7", title: "Spring map", category: "tool", description: "A list of springs\n\n**Done when**\n\nIt is on paper too", issue: `${repo}/issues/7` }]);
     const again = plan(issues, [...quests(), { ...proposed[0], workflowStatus: "open", participants: [], builds: [] }], options);
     expect([again.proposed, again.changed]).toEqual([[], []]);
+  });
+  it("keep what the quest needs, for whoever holds it against what they bring", () => {
+    const needy = issue(7, "eve", "propose", undefined, { ...said, "It needs": "A printer" }, { title: "Proposal: Spring map", ...accepted("Stew", "tool") });
+    expect(plan([needy], quests(), options).proposed[0].description).toBe("A list of springs\n\n**It needs**\n\nA printer\n\n**Done when**\n\nIt is on paper too");
+  });
+});
+
+describe("projects", () => {
+  const garden = (more: Partial<Issue> = {}, said: Record<string, string> = { "What it is": "A garden for the street" }) =>
+    issue(9, "eve", "project", undefined, said, { title: "Project: Street garden", ...more });
+  it("are answered and never written: a steward founds the holon", () => {
+    for (const issues of [[garden()], [garden(accepted())]]) {
+      const out = plan(issues, quests(), options);
+      expect([out.changed, out.proposed]).toEqual([[], []]);
+      expect(reply(out, 9)).toContain("https://site/projects/");
+    }
+    expect(reply(plan([garden()], quests(), options), 9)).toContain("A steward will read this");
+    expect(reply(plan([garden(accepted())], quests(), options), 9)).toContain("Accepted");
+  });
+  it("ask for a name and what it is, and to be read again once edited", () => {
+    expect(reply(plan([garden({ title: "Project: " })], quests(), options), 9)).toContain("give it a name");
+    expect(reply(plan([garden({}, {})], quests(), options), 9)).toContain("give it a name");
+    expect(reply(plan([garden({ ...accepted(), editedAt: "2027-01-04T10:00:00Z" })], quests(), options), 9)).toContain("edited after");
+    expect(plan([garden({ open: false })], quests(), options).replies).toEqual([]);
+  });
+});
+
+describe("where a build is", () => {
+  const claim = issue(1, "ana", "claim", WELL);
+  const built = (place: string) => plan([claim, issue(2, "ana", "build", WELL, { ...BUILD, Place: place }, accepted())], quests(), options).changed[0].builds?.[0];
+  it("is kept as a town-sized cell when the coordinates follow the name", () => {
+    expect(built("Lisbon (38.7223, -9.1393)")).toMatchObject({ place: "Lisbon", hex: cellOf([38.7223, -9.1393]) });
+    const fine = latLngToCell(38.7223, -9.1393, 11);
+    expect(built(`Lisbon, ${fine}`)).toMatchObject({ place: "Lisbon", hex: cellOf(fine) });
+    expect(cellOf(fine)).not.toBe(fine);
+  });
+  it("stays a name alone when none are given, and says how to add them", () => {
+    expect(built("Testville")).not.toHaveProperty("hex");
+    expect(reply(plan([claim, issue(2, "ana", "build", WELL, BUILD)], quests(), options), 2)).toContain("coordinates");
   });
 });
 

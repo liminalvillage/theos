@@ -2,6 +2,7 @@
 // checked against the GitBook's sectors.
 
 import { affecting, normalizeProjects, type Project, type RawProjects } from "$lib/projects/model";
+import { cellOf } from "$lib/place.js";
 import { sectorKey } from "$lib/projects/profile.js";
 import { sectorRefs } from "./content";
 
@@ -28,7 +29,7 @@ export function projects(): Projects {
     holon: raw.holon,
     fetchedAt: raw.fetchedAt,
     sectors: refs.map((s) => ({ slug: s.slug, title: s.title, number: s.number, holon: raw.sectorHolons[sectorKey(s.path)] ?? null })),
-    projects: normalizeProjects(raw, refs, (id, reason) => console.warn(`Project ${id} is not shown. ${reason}`)),
+    projects: normalizeProjects(raw, refs, (id, reason) => console.warn(`Project ${id} is not shown. ${reason}`), cellOf),
   };
   return cached;
 }

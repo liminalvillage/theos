@@ -140,20 +140,22 @@
         <title>{s.title}</title>
         <circle cx={s.c.x} cy={s.c.y} r={s.c.r} />
         {#if focus.kind !== "project"}
+          {@const hosting = parts.some((x) => x.p.sector.slug === s.slug)}
           {#if focus.kind === "sector"}
-            <text x={s.c.x} y={s.c.y - s.c.r * 0.55} font-size={20 * px}>{s.title}</text>
+            <text x={s.c.x} y={s.c.y - s.c.r * 0.55} font-size={Math.min(20 * px, s.c.r * 0.125)}>{s.title}</text>
           {:else if wide > 42}
             {@const words = lines(s.title)}
-            {@const hosting = parts.some((x) => x.p.sector.slug === s.slug)}
+            <!-- In a small circle the type shrinks with it, so the longest word still fits. -->
+            {@const type = Math.min((hosting ? 13.5 : 16) * px, s.c.r * (hosting ? 0.21 : 0.29))}
             {#each words as w, i (i)}
               <text
                 x={s.c.x}
-                y={s.c.y - (hosting ? s.c.r * 0.56 : 0) + (i - (words.length - 1) / 2) * 12.5 * px}
-                font-size={(hosting ? 11.5 : 13) * px}>{w}</text
+                y={s.c.y - (hosting ? s.c.r * 0.53 : 0) + (i - (words.length - 1) / 2) * 1.1 * type}
+                font-size={type}>{w}</text
               >
             {/each}
           {:else}
-            <text x={s.c.x} y={s.c.y - s.c.r * 0.5} font-size={14 * px}>{s.number}</text>
+            <text x={s.c.x} y={s.c.y - (hosting ? s.c.r * 0.5 : 0)} font-size={14 * px}>{s.number}</text>
           {/if}
         {/if}
       </a>
@@ -256,7 +258,7 @@
   .sector > circle {
     fill: color-mix(in srgb, var(--sector) 15%, var(--paper));
     stroke: color-mix(in srgb, var(--sector) 30%, transparent);
-    transition: fill 0.15s;
+    transition: fill var(--fade);
   }
   .sector:not(.here, .out):hover > circle {
     fill: color-mix(in srgb, var(--sector) 25%, var(--paper));
@@ -264,7 +266,7 @@
   .project > circle {
     fill: var(--card);
     stroke: color-mix(in srgb, var(--sector) 30%, transparent);
-    transition: fill 0.15s;
+    transition: fill var(--fade);
   }
   .project:not(.out):hover > circle {
     fill: var(--paper);
@@ -274,7 +276,7 @@
     stroke: var(--sector);
     stroke-opacity: 0.2;
     pointer-events: none;
-    transition: stroke-opacity 0.15s;
+    transition: stroke-opacity var(--fade);
   }
   .thread.lit {
     stroke-opacity: 0.8;
@@ -324,12 +326,5 @@
   }
   :is(.help, .harm) > text {
     font-weight: 600;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .sector > circle,
-    .project > circle,
-    .thread {
-      transition: none;
-    }
   }
 </style>

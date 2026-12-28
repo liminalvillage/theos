@@ -2,10 +2,11 @@
 // Titles and order come from its SUMMARY.md, each page's text from its file.
 // Server-only, so the markdown parser never ships to the browser.
 
+import { existsSync, readFileSync } from "node:fs";
 import { marked } from "marked";
 import { editUrl, roman } from "$lib/content/manifest";
 import { FIGURE_NAMES, type FigureName, type Part } from "$lib/figures/names";
-import { blocks, join, parsePage, parseSummary, relink, slugify } from "./gitbook";
+import { blocks, curly, join, parsePage, parseSummary, relink, slugify } from "./gitbook";
 
 const ROOT = "/content/protocol/";
 const ASSETS = ".gitbook/assets/";
@@ -70,10 +71,43 @@ function diagram(image: string): FigureName | null {
   return name && FIGURE_NAMES.includes(name) ? name : null;
 }
 
+/** The width and height of an image in pixels, read from its first bytes; null for any other file. */
+function measure(b: Buffer): [number, number] | null {
+  if (b.toString("latin1", 1, 4) === "PNG") return [b.readUInt32BE(16), b.readUInt32BE(20)];
+  if (b.toString("latin1", 8, 12) === "WEBP") {
+    const kind = b.toString("latin1", 12, 16);
+    if (kind === "VP8X") return [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1];
+    if (kind === "VP8 ") return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+    if (kind === "VP8L") return [(b.readUInt32LE(21) & 0x3fff) + 1, ((b.readUInt32LE(21) >> 14) & 0x3fff) + 1];
+  }
+  if (b.length > 4 && b.readUInt16BE(0) === 0xffd8) {
+    // A JPEG is a row of segments; the one that opens the frame holds its size.
+    for (let at = 2; at + 9 < b.length && b[at] === 0xff; at += 2 + b.readUInt16BE(at + 2)) {
+      const marker = b[at + 1];
+      if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
+        return [b.readUInt16BE(at + 7), b.readUInt16BE(at + 5)];
+      }
+    }
+  }
+  return null;
+}
+
+/** The size of an image served from /media/, as attributes, so the page keeps its place while it loads. */
+function dimensions(src: string): string {
+  const name = decoded(src.match(/^\/media\/([^/]+)$/)?.[1] ?? "");
+  const path = `${process.cwd()}${ROOT}${ASSETS}${name}`;
+  if (!name || !existsSync(path)) return "";
+  const size = measure(readFileSync(path));
+  return size ? `width="${size[0]}" height="${size[1]}" ` : "";
+}
+
 function html(markdown: string): string {
   const out = marked.parse(markdown, { async: false });
-  return out
-    .replace(/<p><img /g, '<p class="plate"><img loading="lazy" decoding="async" ')
+  return curly(out)
+    .replace(
+      /<p><img (?=src="([^"]*)")/g,
+      (_, src: string) => `<p class="plate"><img loading="lazy" decoding="async" ${dimensions(src)}`,
+    )
     .replace(/<a href="(https?:)/g, '<a rel="noopener" href="$1');
 }
 
@@ -92,7 +126,7 @@ function render(path: string): Part[] {
     const figure = diagram(block.image);
     if (figure) {
       flush();
-      parts.push(block.caption ? { figure, caption: block.caption } : { figure });
+      parts.push(block.caption ? { figure, caption: curly(block.caption) } : { figure });
     } else {
       running.push(`![${block.alt || block.caption}](<${resolve(path, block.image)}>)`);
     }
@@ -107,7 +141,7 @@ export const chapters = () =>
     slug: c.slug,
     title: c.title,
     numeral: roman(i + 1),
-    summary: parsePage(file(c.path)).description,
+    summary: curly(parsePage(file(c.path)).description),
     parts: render(c.path),
   }));
 
@@ -119,7 +153,7 @@ export const sectors = () =>
       slug: s.slug,
       title: s.title,
       number: i + 1,
-      summary: page.description,
+      summary: curly(page.description),
       written: page.body.length > 0,
     };
   });
@@ -151,7 +185,7 @@ export const sector = (slug: string) => {
 };
 
 export const slicingThePie = () => ({
-  summary: parsePage(file(ESSAY)).description,
+  summary: curly(parsePage(file(ESSAY)).description),
   parts: render(ESSAY),
 });
 

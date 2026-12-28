@@ -16,5 +16,6 @@ export const load = () => {
     site: origin(),
     repo: DOCS_REPO,
     propose: issueUrl(DOCS_REPO, "propose"),
+    proposeProject: issueUrl(DOCS_REPO, "project"),
   };
 };

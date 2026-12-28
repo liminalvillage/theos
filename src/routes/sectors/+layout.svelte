@@ -17,28 +17,36 @@
 </div>
 
 <style>
-  /* Phones: the wheel opens the index, on the figure's centre, and scrolls away with the page. */
+  /*
+    Phones: the wheel opens the index, on the figure's centre, and scrolls away with the page.
+    On a short screen it sits lower than the centre, to stay clear of the header.
+  */
   .shell {
     --size: min(78vw, 46vh, 24rem);
+    --clear: calc(var(--head) + var(--size) / 2 + 1rem);
+    --dock-y: max(calc(var(--dial-y) * 1vh), var(--clear));
+  }
+  @supports (top: 1lvh) {
+    .shell {
+      --dock-y: max(calc(var(--dial-y) * 1lvh), var(--clear));
+    }
   }
   .dock {
     position: absolute;
     z-index: 2;
-    top: calc(var(--dial-y) * 1vh);
-    top: calc(var(--dial-y) * 1lvh);
+    top: var(--dock-y);
     left: calc(var(--dial-x) * 1%);
     width: var(--size);
     transform: translate(-50%, -50%);
   }
   .beside {
-    padding-top: calc(var(--dial-y) * 1vh + var(--size) / 2 + 2.5rem);
-    padding-top: calc(var(--dial-y) * 1lvh + var(--size) / 2 + 2.5rem);
+    padding-top: calc(var(--dock-y) + var(--size) / 2 + 2.5rem);
   }
   .reading .dock {
     display: none;
   }
   .reading .beside {
-    padding-top: calc(var(--head) + 3rem);
+    padding-top: var(--page-top);
   }
 
   /* Wide screens: text on the left, the wheel fixed on the figure at the right. */
@@ -54,7 +62,7 @@
     }
     .beside,
     .reading .beside {
-      padding-top: calc(var(--head) + clamp(2.5rem, 12vh, 7rem));
+      padding-top: var(--page-top);
     }
     /* The text keeps clear of the wheel. */
     .beside :global(.column > *) {

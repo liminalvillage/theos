@@ -32,9 +32,14 @@ export interface Status {
   closed?: boolean;
 }
 
+/** Turns what a record says of its place into an H3 cell: `cellOf` in place.js, which the server passes in. */
+export type ToCell = (given: unknown) => string | null;
+
 export interface Build {
   repo: string;
   place?: string;
+  /** The H3 cell of the place, no finer than a town. */
+  hex?: string;
   by?: string;
   demo?: string;
   reportedAt?: string;
@@ -54,6 +59,10 @@ export interface RawQuest {
   priority?: string;
   difficulty?: string;
   skills?: unknown;
+  resources?: unknown;
+  /** Where it is needed, for a quest that belongs to one place: an H3 cell, or Holons' `where`. */
+  hex?: unknown;
+  where?: unknown;
   dependencies?: unknown;
   feeds?: unknown;
   assignees?: unknown;
@@ -85,6 +94,10 @@ export interface Quest {
   priority: "none" | "low" | "medium" | "high" | "urgent";
   difficulty: "first" | "some" | "deep" | null;
   skills: string[];
+  /** What it takes beyond skills and time: a field, a printer, a van. Most quests name none. */
+  resources: string[];
+  /** The H3 cell where it is needed, no finer than a town; null when it is needed anywhere. */
+  hex: string | null;
   dependencies: string[];
   feeds: string[];
   /** Dependencies not done yet. */
@@ -134,9 +147,14 @@ const person = (p: unknown): string | null => {
   return null;
 };
 
-const builds = (v: unknown): Build[] =>
+const builds = (v: unknown, toCell: ToCell): Build[] =>
   Array.isArray(v)
-    ? v.filter((b): b is Build => !!b && typeof b === "object" && typeof (b as Build).repo === "string")
+    ? v
+        .filter((b): b is Build => !!b && typeof b === "object" && typeof (b as Build).repo === "string")
+        .map(({ hex, ...b }) => {
+          const cell = toCell(hex);
+          return cell ? { ...b, hex: cell } : b;
+        })
     : [];
 
 function phaseOf(raw: RawQuest, status: Status, statuses: Status[]): Phase {
@@ -150,8 +168,11 @@ function phaseOf(raw: RawQuest, status: Status, statuses: Status[]): Phase {
 const RANK: Record<Quest["priority"], number> = { urgent: 0, high: 1, medium: 2, low: 3, none: 4 };
 const TRACK_ORDER = TRACKS.map((t) => t.key) as string[];
 
-/** Turns the holon's quests into the site's: checked, linked and sorted. */
-export function normalize(raw: RawWork, sectors: SectorRef[]): Work {
+/**
+ * Turns the holon's quests into the site's: checked, linked and sorted.
+ * Without `toCell` no place is kept, so a cell is never passed on unchecked.
+ */
+export function normalize(raw: RawWork, sectors: SectorRef[], toCell: ToCell = () => null): Work {
   const statuses = raw.statuses?.length ? raw.statuses : DEFAULT_STATUSES;
   const byPath = new Map(sectors.map((s) => [s.path.replace(/^sectors\//, ""), s]));
 
@@ -177,6 +198,8 @@ export function normalize(raw: RawWork, sectors: SectorRef[]): Work {
         ? (q.difficulty as Quest["difficulty"])
         : null,
       skills: strings(q.skills),
+      resources: strings(q.resources),
+      hex: toCell(q.hex) ?? toCell(q.where),
       dependencies: strings(q.dependencies),
       feeds: strings(q.feeds),
       waitingOn: [],
@@ -184,7 +207,7 @@ export function normalize(raw: RawWork, sectors: SectorRef[]): Work {
       people: [
         ...new Set([...strings(q.assignees), ...(Array.isArray(q.participants) ? q.participants : []).map(person)]),
       ].filter((p): p is string => !!p),
-      builds: builds(q.builds),
+      builds: builds(q.builds, toCell),
       issue: typeof q.issue === "string" && /^https:\/\//.test(q.issue) ? q.issue : null,
     });
   }

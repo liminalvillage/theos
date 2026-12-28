@@ -73,14 +73,13 @@ the GitBook's repository. In GitBook, insert the image where it belongs.
 
 `/work/` shows everything THΞOS still needs as **quests**: the twelve tools,
 the open protocol questions, writing, and this site. The same plan is
-published for AI assistants, so that telling one "read <site>/llms.txt and
-help me contribute" is enough for it to find a quest with its person, claim
-it, build it and report back:
+published for AI assistants, so that one prompt, shown on `/work/`, is enough
+for any person to take part with theirs:
 
 - `/llms.txt` is the way in, in the [llmstxt.org](https://llmstxt.org) format.
 - `/contribute.md` holds the steps an assistant follows, and the five rules.
-- `/next.json` lists what can be done now, best first, with the person's half
-  and the assistant's half of each.
+- `/next.json` lists what can be done now, best first, with what each move
+  needs, the person's half and the assistant's half.
 - `/work.json` lists every quest, and `/work/<id>.md` gives each one in
   Markdown with its claim links and a prompt to paste.
 - `/llms-full.txt` is the whole proposal in one Markdown file.
@@ -117,6 +116,113 @@ a title and a `Quest: <id>` line, and the bridge carries it into the holon. Set
 `SITE_URL` when building anywhere other than Netlify (Netlify provides `URL`), so that the files for LLMs
 carry absolute links.
 
+### One prompt for whatever a person has
+
+The prompt on `/work/` (`entryPrompt` in `src/lib/work/moves.ts`) names no
+quest. The assistant starts from what it already knows of its person and
+makes two lists: **competences**, what they can do, and **resources**, what
+they have or can reach. It shows them both lists, which stay in the
+conversation. Then it holds them against what is needed:
+
+- Every move in `/next.json` has `needs`, in the same two lists (`needsOf`).
+  The competences are the quest's `skills`. The resources are the quest's own
+  `resources`, when it names any (a field, a printer, a van), then the time
+  and, for a tool, a place with people to try it.
+- `/next.json` also gives the `purpose` and, for each of the twelve lines,
+  how far it has come and how many projects its sector hosts.
+- Where nothing needs what the person brings, the assistant helps them
+  propose what is missing (`create` in `/next.json`): a quest, which is work
+  with an end, or a project, which goes on in a place.
+
+Whatever is found, the answer is one of the issues below, sent by the person
+under their own name. So anything someone has reaches anything that is needed
+by the same road: two lists in, one issue out.
+
+### Where things are
+
+A place is an [H3](https://h3geo.org) cell, the hexagons Holons places holons
+on, so a quest, a build and a project are found on the same ground as any
+holon. `src/lib/place.js` holds the rules, and every file for assistants
+tells a place the same way, as `where`: the cell (`hex`), the wider cells it
+lies in (`within`), and its centre (`at`).
+
+- No cell finer than a town is published: resolution 6, about 7 km across. A
+  finer one is replaced by its ancestor at that size, so a place never points
+  at a household. The wider cells are resolutions 4 and 2. All three are rungs
+  of Holons' scale ladder.
+- A **project** is where its holon's home cell is, `settings.hex`, as for any
+  holon. `pnpm theos:project` sets it from `hex` or `at: [latitude, longitude]`
+  in the project's file; a Holons app can set it too.
+- A **build** gets its cell from the bridge, when the town's coordinates follow
+  its name in the issue (`Lamu, -2.27, 40.90`).
+- A **quest** needed in one place carries `hex`, or Holons' own `where`. Most
+  have neither: a tool is needed everywhere.
+
+On the pages a place is a link to a map; the cell itself is in the JSON files.
+An assistant compares `at` with where its person lives, to start from what is near.
+
+### The map
+
+`/map/` shows the places on a tilted globe, drawn with Mapbox GL as the Holons
+kiosk draws its dock map (`src/lib/map/EarthMap.svelte`). Each town-sized cell
+stands up as a hexagonal column in its sector's colour, higher the more there
+is in it, with the wider cells it lies in outlined round it.
+
+The map stands on THΞOS's roots: the places it grows from, in the valley of
+the Tronto. They are listed in `scripts/roots.yaml`, each a holon of its own.
+The build reads each root's home cell from its holon (`settings.hex`); the
+cell in the file is used in the preview, and when a holon cannot be read.
+
+The lines between places are worked out, never stored (`src/lib/map/model.ts`):
+
+- The roots are one ground: each is joined to the nearest other.
+- The same tool in two places: each is joined to the nearest that has it,
+  however far.
+- The same sector in two places within 100 km. The line is broken where one
+  takes from the sector what the other gives, as a garden that draws on the
+  well beside the cisterns that fill it.
+
+The map needs a Mapbox public token at build time, in `VITE_MAPBOX_TOKEN`, the
+name the kiosk uses; set it in Netlify and in `.env.local`. Without a token,
+without WebGL, or when the token is refused, the page shows only its list of
+places, which says the same in words. A few examples in
+`scripts/projects-seed.yaml` carry coordinates in the same valley, beside the
+roots but never in a root's own cell, so the preview has a map.
+
+The small lights are works of regeneration elsewhere, each with a film about
+it: the map Spherical keeps at [regen.earth](https://regen.earth).
+`scripts/elsewhere.yaml` holds each one's name, its town-sized cell, its films
+and one link, not its text. To bring it up to date, export that map as KML and
+run `pnpm theos:elsewhere <file.kml>`.
+
+### Drafts: projects that have not joined
+
+The roots and the works elsewhere are projects like any other: each has its
+own effect, from -3 to 3, on the twelve sectors. None has joined yet, so each
+one's effects are a **draft**: read from outside, from what the project says
+of itself in public, and kept modest where little is said. The roots' drafts
+are in `scripts/roots.yaml`, the works' in `scripts/elsewhere.yaml`, both in
+the shape `pnpm theos:project --file` takes. A correction made there is kept
+when the regen.earth map is brought in again; a new work gets a draft from a
+file passed as `pnpm theos:elsewhere <file.kml> <drafts.json>`.
+
+The build gathers them in `generated/drafts.json`, and the site shows them as
+drafts wherever it shows them (`src/lib/server/drafts.ts`):
+
+- `/projects/drafts/` lists each with its effects and the reason for each.
+- On the map a root stands as a column and a work elsewhere as a light, each
+  in the colour of the sector it helps most. Roots are tied to their
+  neighbours by sector, as hosted projects are; works elsewhere are tied to
+  nothing until they join.
+- `/projects.json` carries them as `drafts`, apart from `projects`.
+- A sector's page counts the works that would belong to it.
+
+The navigator and the count of projects in `/next.json` hold only what the
+sectors host. A draft gives way when its people speak: a root the sectors host
+(`pnpm theos:project --file <entry> --holon <its holon> --write`) shows the
+profile in its own holon, and a work elsewhere that joins under its name
+leaves the drafts and stands among the projects.
+
 ### The bridge from GitHub
 
 `scripts/bridge.mjs` reads the issues of `theosdocs`, works out what each quest
@@ -129,9 +235,10 @@ day. Without `--write` it prints what it would do.
 |---|---|
 | Claim | The person's GitHub name goes on the quest, one quest at a time. Closing the issue lets it go. |
 | Blocked | The quest shows as stuck until the issue is closed. Only for someone on it, or a steward. |
-| Build | The quest shows as ready to be tried. The repository and place join the plan once accepted. |
+| Build | The quest shows as ready to be tried. The repository and place, with its cell, join the plan once accepted. |
 | Tried, Offer | Whoever holds the quest is told. Nothing is written. |
 | Proposal | Becomes a quest once accepted and labelled `tool`, `protocol`, `writing` or `site`. |
+| Project | A steward is told. Nothing is written: the steward founds its holon with `pnpm theos:project`, as below. |
 
 A steward accepts by adding the label `accepted`. It counts only from the GitHub
 names in the variable `STEWARDS`, and only for the text as it stood then. This is

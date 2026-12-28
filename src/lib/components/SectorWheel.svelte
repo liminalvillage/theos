@@ -85,7 +85,7 @@
     stroke: color-mix(in srgb, var(--sector) 75%, transparent);
     stroke-width: 1px;
     vector-effect: non-scaling-stroke;
-    transition: fill 0.15s;
+    transition: fill var(--fade);
   }
   text {
     fill: var(--ink-soft);
