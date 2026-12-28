@@ -14,6 +14,8 @@ export const SITE = {
   // Shown under the name on the home page.
   description:
     "THΞOS is an open source proposal for a fractal operating system for the planet we share: a small set of rules by which people could make together everything we will ever need, within what the Earth can renew. You are invited to bring your piece.",
+  // What every quest and project is held against, as it is told to assistants.
+  purpose: "People make together everything they need, within what the Earth can renew.",
   // For search results and link previews, which cut a long text short.
   meta: "An open source proposal for a fractal operating system for the planet: a small set of rules by which people could make together everything we need, within what the Earth can renew.",
 };

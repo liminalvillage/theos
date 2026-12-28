@@ -1,7 +1,7 @@
 <!--
   The twelve tools on the pie of sectors, each wedge marked by its tool's
   phase, with the lists each tool passes on drawn as chords. A picture of the
-  list below it, so it is hidden from assistive technology.
+  list above it on the page, so it is hidden from assistive technology.
 -->
 <script lang="ts">
   import type { Phase } from "./model";
@@ -58,7 +58,7 @@
 </script>
 
 <div class="wheel" aria-hidden="true">
-  <svg viewBox="-100 -100 200 200">
+  <svg viewBox="-96.5 -96.5 193 193">
     {#each chords as c (c.key)}
       <path class="chord" d={c.d} />
     {/each}
@@ -75,7 +75,7 @@
 <style>
   .wheel {
     width: min(22rem, 100%);
-    margin-inline: auto;
+    margin-inline: 0;
   }
   svg {
     display: block;
@@ -85,11 +85,12 @@
   a path {
     fill: color-mix(in srgb, var(--card) 70%, transparent);
     stroke: var(--line);
-    stroke-width: 0.8;
-    transition: fill 0.2s;
+    stroke-width: 1px;
+    vector-effect: non-scaling-stroke;
+    transition: fill var(--fade);
   }
   a.open path {
-    stroke: var(--accent);
+    stroke: color-mix(in srgb, var(--accent) 60%, transparent);
   }
   a.active path {
     fill: color-mix(in srgb, var(--second) 30%, transparent);
@@ -97,7 +98,7 @@
   }
   a.blocked path {
     stroke: var(--muted);
-    stroke-dasharray: 3 2;
+    stroke-dasharray: 5 3;
   }
   a.done path {
     fill: color-mix(in srgb, var(--accent) 55%, transparent);
@@ -117,11 +118,7 @@
     fill: none;
     stroke: var(--accent);
     stroke-opacity: 0.35;
-    stroke-width: 0.7;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    a path {
-      transition: none;
-    }
+    stroke-width: 1px;
+    vector-effect: non-scaling-stroke;
   }
 </style>

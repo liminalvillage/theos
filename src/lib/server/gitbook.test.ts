@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { blocks, join, parsePage, parseSummary, relink, slugify } from "./gitbook";
+import { blocks, curly, join, parsePage, parseSummary, relink, slugify } from "./gitbook";
 
 describe("parseSummary", () => {
   it("reads groups and their pages in order", () => {
@@ -116,6 +116,37 @@ describe("relink and join", () => {
     );
     expect(out).toBe(
       "See [water](</x/sectors/water-availability.md>), [the web](</x/the-food-web.md>), [a site](https://example.org) and [below](#below).",
+    );
+  });
+});
+
+describe("curly", () => {
+  it("turns straight quotes and apostrophes in running text", () => {
+    expect(curly(`Fuller wrote that "no instruction book came with it".`)).toBe(
+      "Fuller wrote that \u201cno instruction book came with it\u201d.",
+    );
+    expect(curly("the project's own people, and the producers' share")).toBe(
+      "the project\u2019s own people, and the producers\u2019 share",
+    );
+    expect(curly("'Yes,' she said")).toBe("\u2018Yes,\u2019 she said");
+    expect(curly("back in the '60s")).toBe("back in the \u201960s");
+  });
+
+  it("reads quotes across the tags inside a line, and escaped ones", () => {
+    expect(curly('<p>"<em>Yes</em>" and &quot;no&quot;</p>')).toBe(
+      "<p>\u201c<em>Yes</em>\u201d and \u201cno\u201d</p>",
+    );
+    expect(curly("<p>one</p>\n<p>\"two\"</p>")).toBe("<p>one</p>\n<p>\u201ctwo\u201d</p>");
+  });
+
+  it("leaves code, attributes and printed addresses alone", () => {
+    expect(curly(`<p>Run <code>echo "it's"</code> now</p>`)).toBe(`<p>Run <code>echo "it's"</code> now</p>`);
+    expect(curly(`<pre><code class="x">say 'hi'</code></pre>`)).toBe(`<pre><code class="x">say 'hi'</code></pre>`);
+    expect(curly(`<a href="/a?q='b'" title="it's">it's here</a>`)).toBe(
+      `<a href="/a?q='b'" title="it's">it\u2019s here</a>`,
+    );
+    expect(curly(`<a href="https://x.org/'a'">https://x.org/'a'</a>`)).toBe(
+      `<a href="https://x.org/'a'">https://x.org/'a'</a>`,
     );
   });
 });

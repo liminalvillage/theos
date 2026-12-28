@@ -1,8 +1,14 @@
 // What to do next: the plan turned into moves, for people and their assistants.
 //
 // A quest says what is missing. A move says what someone can do about it now,
-// and which half is a person's and which an assistant's. Every surface reads
-// the same moves: the finder on /work/, /next.json, and each quest's page.
+// which half is a person's and which an assistant's, and what it needs. Every
+// surface reads the same moves: the finder on /work/, /next.json, and each
+// quest's page.
+//
+// What a move needs and what a person brings are told in the same two lists,
+// competences and resources (Means), so anything someone has can be held
+// against anything that is needed. Where nothing needs it, the way on is to
+// create: propose a quest or a project.
 //
 // The list renews itself. A tool that works in one place becomes a move for
 // every other place, so finishing work never empties it.
@@ -43,7 +49,27 @@ export interface Move {
   person: string;
   /** The half an assistant can carry. */
   assistant: string;
+  /** What it takes, in the two lists a person's offer is told in. */
+  needs: Means;
 }
+
+/**
+ * The two lists everything is matched on. A person brings them and a move
+ * needs them: competences are what someone can do, resources what they have
+ * or can reach. A move needs its competences from the person and their
+ * assistant together, and its resources from the person alone.
+ */
+export interface Means {
+  competences: string[];
+  resources: string[];
+}
+
+/** What to look for in each list, as it is told to assistants. */
+export const MEANS: Record<keyof Means, string> = {
+  competences: "What your person can do: a trade, a language, a field they know, what they have built, grown, run or taught.",
+  resources:
+    "What they have or can reach: time, a place and the people in it, land, water, buildings, tools, materials, money, computing, and the groups that trust them.",
+};
 
 /** What can be done about a quest now; null when it waits on others or is in good hands. */
 export function kindOf(q: Omit<Quest, "description">): MoveKind | null {
@@ -139,7 +165,7 @@ export function moves(quests: Quest[]): Move[] {
       if (!kind) return [];
       const opens = opensOf(quest.id);
       const feeds = quests.filter((q) => quest.feeds.includes(q.id)).map(ref);
-      return [{ kind, quest, opens, why: whyOf(kind, quest, opens, feeds), ...halves(kind, quest.track) }];
+      return [{ kind, quest, opens, why: whyOf(kind, quest, opens, feeds), ...halves(kind, quest.track), needs: needsOf(kind, quest) }];
     })
     .sort(
       (a, b) =>
@@ -176,6 +202,25 @@ export const TIMES = [
   { key: "deep", label: "as long as it takes" },
 ] as const;
 
+/**
+ * What a move takes. The competences are the quest's skills. The resources are
+ * those the quest names itself, then what every move of its kind takes: the
+ * time, and for a tool a place with people to try it.
+ */
+export function needsOf(kind: MoveKind | null, q: Omit<Quest, "description">): Means {
+  // What someone stuck is missing is said in their own words, on the quest's issue.
+  if (kind === "unblock") return { competences: q.skills, resources: q.resources };
+  if (kind === "try") return { competences: [], resources: ["two neighbours to try it with"] };
+  const time = TIMES.find((t) => t.key === q.difficulty)?.label;
+  const place =
+    q.track === "tool"
+      ? [kind === "spread" ? "a place it has not reached yet" : "a place where people share this need", "three people there to try it"]
+      : q.track === "protocol"
+        ? ["a community whose choices you know"]
+        : [];
+  return { competences: q.skills, resources: [...new Set([...q.resources, ...(time ? [time] : []), ...place])] };
+}
+
 export interface Offer {
   gift: (typeof GIFTS)[number]["key"];
   need: (typeof NEEDS)[number]["key"];
@@ -208,7 +253,7 @@ export function movesFor(all: Move[], offer: Offer): { move: Move; exact: boolea
 const FIRST_WORDS: Record<MoveKind, string> = {
   unblock: "Someone is stuck on it. Read what they need, and help me see what I could offer.",
   try: "It is built and needs trying. Help me try it with two neighbours and report where we stopped.",
-  start: "Help me do it. Ask me what I know and what I can give before you start.",
+  start: "Help me do it. Start from what you already know about me, and ask me the rest before you begin.",
   spread: "It already works somewhere. Start from the builds listed there, and help me make it fit where I live.",
 };
 
@@ -228,6 +273,25 @@ export function promptFor(quest: Omit<Quest, "description">, site: string, offer
   ]
     .filter(Boolean)
     .join(" ");
+}
+
+/**
+ * The words to paste when no quest is chosen yet, and the one way in for
+ * anything a person has. The assistant starts from what it remembers of them,
+ * holds it against what is needed, and where nothing needs it helps them
+ * propose what is missing. The steps are in /contribute.md; the prompt says
+ * the two things that must not depend on a page being read: the person sees
+ * the lists first, and nothing is sent without them.
+ */
+export function entryPrompt(site: string): string {
+  return [
+    "I want to bring what I can to THΞOS, an open source proposal for meeting basic needs within what the Earth can renew.",
+    `Read ${site}/llms.txt and ${site}/contribute.md.`,
+    "Then, from what you already know about me, list my competences (what I can do) and my resources (what I have or can reach: time, a place, land, tools, materials, money, people). If you know little about me, ask.",
+    "Show me both lists and let me correct them before you go on. They stay between us.",
+    `Then read ${site}/next.json and find the quest or project that most needs what I bring. If none does, help me propose the one that is missing.`,
+    "Send nothing in my name before I have read it.",
+  ].join(" ");
 }
 
 // ── The prophecy ─────────────────────────────────────────────────────────

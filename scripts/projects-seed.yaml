@@ -6,15 +6,23 @@
 #            from -3 to 3, or { value, why }. Leave out what is not affected.
 #   sector   optional: the label, when it should not be the highest effect
 #   place    optional: a town or region, never an address
+#   at       optional: the town's [latitude, longitude], never a house's; or
+#            `hex`, an H3 cell. Either becomes the project's home cell, no
+#            finer than a town (about 7 km across).
+#            Here a few examples are set in the valley of the Tronto, beside
+#            THΞOS's roots (scripts/roots.yaml) but never in a root's own
+#            cell, only so that the preview has a map to show.
 
 - name: Irrigated market garden
   description: Vegetables for the neighbourhood, watered from a shared well.
+  at: [42.864, 13.68]
   effects:
     food-and-agriculture: { value: 3, why: Fresh food for the neighbourhood }
     water-availability: { value: -2, why: Irrigation draws on the shared well }
 
 - name: Neighbourhood care circle
   description: Neighbours share childcare, errands and visits to those who live alone.
+  at: [42.853, 13.585]
   effects:
     community-and-resilence: { value: 2, why: "People can count on each other" }
     wellbeing: { value: 1, why: "Fewer people are lonely" }
@@ -56,6 +64,7 @@
 
 - name: River council
   description: Towns along one river agree on what each may take and return.
+  at: [42.853, 13.585]
   place: The whole river
   effects:
     governance-and-institutions: { value: 3, why: "Upstream and downstream decide together" }
@@ -113,6 +122,7 @@
 
 - name: Village bypass
   description: A new road takes through traffic around the village.
+  at: [42.88, 13.815]
   place: Lower valley
   effects:
     habitat-and-infrastructure: { value: 3, why: "Lorries leave the village street" }
@@ -124,6 +134,7 @@
 
 - name: Rainwater cisterns
   description: Roofs feed shared tanks for gardens and washing.
+  at: [42.832, 13.688]
   effects:
     water-availability: { value: 2, why: "Less is drawn from the well" }
     food-and-agriculture: { value: 1, why: "Gardens survive dry weeks" }
@@ -145,6 +156,7 @@
 
 - name: Fog nets on the ridge
   description: Mesh catches the morning fog for a village without a spring.
+  at: [42.772, 13.296]
   place: The ridge
   effects:
     water-availability: { value: 2, why: "Drinking water without a truck" }
@@ -153,6 +165,7 @@
 
 - name: Wetland return
   description: Drains are blocked and an old marsh fills again.
+  at: [42.895, 13.913]
   effects:
     ecosystem-services: { value: 3, why: "Birds and frogs come back" }
     water-availability: { value: 2, why: "The marsh holds winter rain" }
@@ -167,6 +180,7 @@
 
 - name: Beaver reintroduction
   description: Two families of beavers on the upper stream.
+  at: [42.769, 13.41]
   place: Upper valley
   effects:
     ecosystem-services: { value: 3, why: "Ponds bring back life" }

@@ -3,8 +3,6 @@
 
 export type Theme = "light" | "dark";
 
-const GROUND: Record<Theme, string> = { dark: "#120e22", light: "#f8f4ea" };
-
 export const theme = $state<{ current: Theme }>({ current: "dark" });
 
 /** Read what app.html decided. Call once in the browser. */
@@ -15,9 +13,9 @@ export function syncTheme(): void {
 export function toggleTheme(): void {
   theme.current = theme.current === "dark" ? "light" : "dark";
   document.documentElement.dataset.theme = theme.current;
-  document
-    .querySelector('meta[name="theme-color"]')
-    ?.setAttribute("content", GROUND[theme.current]);
+  // The colour of the browser's own bar; app.html names it for each theme.
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  if (meta) meta.content = meta.dataset[theme.current] ?? meta.content;
   try {
     localStorage.setItem("theos-theme", theme.current);
   } catch {

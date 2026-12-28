@@ -19,6 +19,29 @@ const work = (quests: RawWork["quests"], statuses = STATUSES): RawWork => ({
   quests,
 });
 
+describe("places", () => {
+  // Stands in for cellOf (place.js), which needs the H3 library.
+  const toCell = (given: unknown) =>
+    typeof given === "string" && given ? `cell:${given}` : given && typeof given === "object" && (given as { latitude?: unknown }).latitude ? "cell:where" : null;
+  const raw = work([
+    { id: "a", title: "A", hex: "x", builds: [{ repo: "https://r", place: "Lamu", hex: "y" }, { repo: "https://s" }] },
+    { id: "b", title: "B", where: { latitude: "1.5", longitude: "2.5" } },
+    { id: "c", title: "C", where: { latitude: "", longitude: "" } },
+  ]);
+
+  it("keeps where a quest is needed and where it was built, through the one check", () => {
+    const { quests } = normalize(raw, SECTORS, toCell);
+    expect(quests.map((q) => q.hex)).toEqual(["cell:x", "cell:where", null]);
+    expect(quests[0].builds).toEqual([{ repo: "https://r", place: "Lamu", hex: "cell:y" }, { repo: "https://s" }]);
+  });
+
+  it("keeps no cell at all where nothing checks it", () => {
+    const { quests } = normalize(raw, SECTORS);
+    expect(quests.map((q) => q.hex)).toEqual([null, null, null]);
+    expect(quests[0].builds[0]).not.toHaveProperty("hex");
+  });
+});
+
 describe("normalize", () => {
   it("maps each status to a phase", () => {
     const { quests } = normalize(

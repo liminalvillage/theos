@@ -9,10 +9,12 @@
 // the only things that pass by themselves are a person's GitHub name and a
 // status, and both go when the issue is closed. What people write (a
 // repository, a place, a proposal) passes only once a steward has added the
-// label "accepted", and only as it stood when they did.
+// label "accepted", and only as it stood when they did. A proposed project is
+// never written from here: a holon is founded with a key, so a steward does it.
 //
 // Pure: scripts/bridge.mjs does the reading and writing.
 
+import { cellIn, withoutCell } from "../place.js";
 import { readReport } from "./reports.js";
 
 export const ACCEPTED = "accepted";
@@ -27,7 +29,7 @@ export const TRACK_LABELS = ["tool", "protocol", "writing", "site"];
  *   editedAt: string | null,
  *   accepted: { at: string, by: string } | null,
  * }} Issue `editedAt` is the last change to the title or the text; `accepted` the last time that label was added.
- * @typedef {{ repo: string, place?: string, by?: string, reportedAt?: string, issue?: string }} Build
+ * @typedef {{ repo: string, place?: string, hex?: string, by?: string, reportedAt?: string, issue?: string }} Build `hex` is the place's H3 cell, no finer than a town.
  * @typedef {{
  *   id: string, title: string, workflowStatus?: string, dependencies?: string[],
  *   participants?: { id?: string, username?: string }[], builds?: Build[], issue?: string | null,
@@ -51,9 +53,9 @@ export function addressIn(text) {
   }
 }
 
-/** @param {string | undefined} text a place name on one short line, or null */
+/** @param {string | undefined} text a place name on one short line, without any coordinates given after it, or null */
 export function placeIn(text) {
-  const line = text?.split("\n")[0].trim() ?? "";
+  const line = withoutCell(text?.split("\n")[0] ?? "");
   return line && line.length <= 60 && /^[\p{L}\p{M}\p{N} ,.'’()/-]+$/u.test(line) ? line : null;
 }
 
@@ -129,6 +131,15 @@ export function plan(issues, quests, { repo: repository, stewards, site, repoPro
   for (const r of reports) {
     const quest = r.quest ? byId.get(r.quest) : undefined;
     const { number, open, url, createdAt } = r.issue;
+    if (r.report === "project") {
+      const said = verdict(r.issue);
+      if (!open) continue;
+      if (!r.subject || !r.fields.what) replies.set(number, "Please give it a name after “Project:” in the title, and say what it is and who it serves.");
+      else if (said === "changed") replies.set(number, CHANGED);
+      else if (said === "yes") replies.set(number, `Accepted. A steward will give the project a holon of its own, and the sector it helps most will host it. It then shows at ${site}/projects/.`);
+      else replies.set(number, `Thank you. A steward will read this. If it fits, the project gets a holon of its own and shows at ${site}/projects/ with its effect on each sector. Nothing is copied from here before that.`);
+      continue;
+    }
     if (r.report !== "propose" && !quest) {
       if (open) replies.set(number, `I could not find the quest this is about. The text needs a line such as \`Quest: tool-well-log\`; every quest's page at ${site}/work/ has links that fill it in.`);
       continue;
@@ -148,6 +159,7 @@ export function plan(issues, quests, { repo: repository, stewards, site, repoPro
       const kept = (quest.builds ?? []).find((b) => b.issue === url);
       const repo = addressIn(r.fields.repo);
       const place = placeIn(r.fields.place);
+      const hex = cellIn(r.fields.place);
       const problem = !repo
         ? "I could not find the address of a repository. Please edit the issue and put it under “Repository”, starting with `https://`."
         : (repoProblems[number] ?? null);
@@ -157,7 +169,7 @@ export function plan(issues, quests, { repo: repository, stewards, site, repoPro
         at(quest.id).builds.push(kept);
         replies.set(number, `This build is part of ${link(quest)}. Thank you: the next place can start from your work.`);
       } else if (said === "yes" && repo && !problem) {
-        at(quest.id).builds.push({ repo, ...(place ? { place } : {}), by: r.author.login, reportedAt: createdAt.slice(0, 10), issue: url });
+        at(quest.id).builds.push({ repo, ...(place ? { place } : {}), ...(hex ? { hex } : {}), by: r.author.login, reportedAt: createdAt.slice(0, 10), issue: url });
         replies.set(number, `This build is part of ${link(quest)}. Thank you: the next place can start from your work.`);
       } else if (!open) {
         replies.set(number, "Closed before it was accepted, so it is not in the plan.");
@@ -167,7 +179,9 @@ export function plan(issues, quests, { repo: repository, stewards, site, repoPro
         replies.set(number, problem);
       } else {
         if (trusted) at(quest.id).review.push(r);
-        const noPlace = place ? "" : " I could not read a place; add a town or region if you want the site to name it.";
+        const noPlace =
+          (place ? "" : " I could not read a place; add a town or region if you want the site to name it.") +
+          (hex ? "" : " To put it on the map, add the town's coordinates after its name, such as `45.07, 7.69`: never those of a house.");
         replies.set(
           number,
           (trusted
@@ -209,7 +223,10 @@ export function plan(issues, quests, { repo: repository, stewards, site, repoPro
         id,
         title,
         category: track[0],
-        description: `${fields.missing.slice(0, 2000)}${fields.done ? `\n\n**Done when**\n\n${fields.done.slice(0, 1000)}` : ""}`,
+        description:
+          fields.missing.slice(0, 2000) +
+          (fields.needs ? `\n\n**It needs**\n\n${fields.needs.slice(0, 1000)}` : "") +
+          (fields.done ? `\n\n**Done when**\n\n${fields.done.slice(0, 1000)}` : ""),
         issue: issue.url,
       });
       replies.set(issue.number, `This is now a quest: ${link({ id, title })}. Changes to it are made in the holon, not here.`);

@@ -1,0 +1,3850 @@
+# Works of regeneration around the world, from the map Spherical keeps at
+# https://regen.earth. Written by scripts/elsewhere.mjs: see there.
+#
+# Each is a project like any other, in the shape `pnpm theos:project --file`
+# takes, so one whose people confirm it can be hosted from its entry here.
+# Until then its `effects` are a draft: read from outside, from what the work
+# says of itself in public, and shown as such. Correct one here and the
+# correction is kept when the map is brought in again.
+
+source: https://regen.earth
+by: Spherical
+
+works:
+  - name: Common Unity Project Aotearoa Remakery
+    land: Aotearoa (NZ)
+    hex: 86bb2941fffffff
+    films: ["VtBGQUSj37s"]
+    site: "https://www.commonunityproject.org.nz"
+    effects:
+      community-and-resilence: { value: 3, why: "Neighbours, schools and groups meet children's needs together" }
+      wellbeing: { value: 2, why: "Care for local children is shared across the community" }
+
+  - name: Food Forest
+    land: Aotearoa (NZ)
+    hex: 86daaa627ffffff
+    films: ["6GJFL0MD9fc"]
+    effects:
+      food-and-agriculture: { value: 2, why: "A two-acre food forest grown over many years" }
+      ecosystem-services: { value: 2, why: "Neglected land became a thriving ecosystem" }
+
+  - name: Hinewai Reserve
+    land: Aotearoa (NZ)
+    hex: 86dab3557ffffff
+    films: ["3VZSJKbzyMc"]
+    site: "https://www.hinewai.org.nz"
+    effects:
+      ecosystem-services: { value: 3, why: "Farmland has returned to native forest with abundant birdlife" }
+      water-availability: { value: 2, why: "Regrown catchments keep many waterfalls flowing" }
+      climate-change-intensity: { value: 2, why: "Regrowing forest draws carbon from the air" }
+      cultural: { value: 1, why: "Shows sceptics that patient natural regeneration can work" }
+
+  - name: "Mangarara Farm & Eco Lodge"
+    land: Aotearoa (NZ)
+    hex: 86bb0c287ffffff
+    films: ["ob_asuZ6OtE", "qaYIe-PyaTQ"]
+    site: "http://www.mangarara.co.nz"
+    effects:
+      food-and-agriculture: { value: 2, why: "Farms meat with holistic, organic and biodynamic methods" }
+      ecosystem-services: { value: 2, why: "Restoring long-farmed land to healthier condition" }
+      climate-change-intensity: { value: 1, why: "Aims to store carbon in farm soils" }
+      business-and-trade: { value: 1, why: "A family farm with an eco lodge" }
+
+  - name: Project Whirinaki
+    land: Aotearoa (NZ)
+    hex: 86bb082d7ffffff
+    films: ["C5dhH_4Agyc"]
+    site: "https://www.whirinaki.org.nz/site/assets/files/1058/whirinaki_plan_final_20-2-15.pdf"
+    effects:
+      ecosystem-services: { value: 2, why: "Indigenous forest is replacing exotic plantation after harvest" }
+      climate-change-intensity: { value: 1, why: "Permanent native forest holds carbon as it grows" }
+      cultural: { value: 1, why: "A formal ceremony marks the return of native forest" }
+
+  - name: The Regenerators
+    land: Aotearoa (NZ)
+    hex: 86bb50027ffffff
+    films: ["OKMM2b6srIg"]
+    site: "https://www.greenpeace.org/new-zealand/act/"
+    effects:
+      water-availability: { value: 2, why: "Farmers work to keep pollution out of rivers" }
+      food-and-agriculture: { value: 2, why: "Farming practices that restore soils" }
+      ecosystem-services: { value: 1, why: "Healthier soils and waterways support living systems" }
+      cultural: { value: 1, why: "A short film shares what pioneering farmers do" }
+
+  - name: Ovis 21 Holistic Management
+    land: Argentina
+    hex: 86cea0657ffffff
+    films: ["PkklZRkatS4", "CAb9_CHuDns"]
+    site: "http://en.ovis21.com"
+    effects:
+      food-and-agriculture: { value: 2, why: "Trains sheep farmers in more sustainable grazing and husbandry" }
+      business-and-trade: { value: 2, why: "Quality protocols across a regional sheep value chain" }
+      ecosystem-services: { value: 1, why: "Seeks better ecological results on grazed land" }
+      economy-and-wealth: { value: 1, why: "Seeks a more durable living from sheep farming" }
+
+  - name: "Rewilding Iberá"
+    land: Argentina
+    hex: 86a963597ffffff
+    films: ["bn4W5Ntoa78"]
+    site: "http://tompkinsconservation.org/wildlife_recovery.htm"
+    effects:
+      ecosystem-services: { value: 3, why: "Locally extinct animals are being brought back to Iberá" }
+      cultural: { value: 1, why: "Documents what it takes to bring lost species home" }
+
+  - name: Shamballa Permaculture Project
+    land: Argentina
+    hex: 86b242aafffffff
+    films: ["GCQEDiHmCB8"]
+    site: "http://www.shamballapermaculture.com"
+    effects:
+      food-and-agriculture: { value: 1, why: "Organic gardening on a permaculture homestead" }
+      habitat-and-infrastructure: { value: 1, why: "Experiments with natural building" }
+      cultural: { value: 1, why: "Explores permaculture ethics, art and natural living" }
+
+  - name: ARK Armenia
+    land: Armenia
+    hex: 862c1d817ffffff
+    films: ["MINC1rhtDGw", "r1DHjDW4gVk"]
+    site: "https://www.arkarmenia.com"
+    effects:
+      economy-and-wealth: { value: 2, why: "Develops ecotourism as a source of rural livelihoods" }
+      habitat-and-infrastructure: { value: 1, why: "Building facilities to welcome ecotourists and volunteers" }
+      ecosystem-services: { value: 1, why: "Fosters care for the surrounding natural landscape" }
+
+  - name: Aboriginal Wetland Burning
+    land: Australia
+    hex: 86945c6e7ffffff
+    films: ["AXG_2JSW0FA"]
+    effects:
+      ecosystem-services: { value: 2, why: "Traditional burning helps wetland biodiversity in Kakadu" }
+      cultural: { value: 2, why: "Traditional knowledge is used alongside Western science" }
+
+  - name: Biraban Traditional Burning
+    land: Australia
+    hex: 86be0ad17ffffff
+    films: ["qYlF4SHXsAg"]
+    effects:
+      cultural: { value: 2, why: "A cultural burn returns to Hunter country" }
+      ecosystem-services: { value: 1, why: "Cultural fire is a way of tending the land" }
+
+  - name: Birdwood Downs Station
+    land: Australia
+    hex: 86948c937ffffff
+    films: ["SFxDwpbE4kw"]
+    site: "http://www.birdwooddowns.com"
+    effects:
+      ecosystem-services: { value: 2, why: "Degraded savannah improved through stock and weed management" }
+      food-and-agriculture: { value: 2, why: "Models sustainable grazing for horses and cattle" }
+
+  - name: Bush Tucker on Mount Archer
+    land: Australia
+    hex: 86be8d62fffffff
+    films: ["PK5GQjB4LhI"]
+    effects:
+      cultural: { value: 2, why: "Passes on Indigenous knowledge of local plants" }
+      food-and-agriculture: { value: 1, why: "Describes traditional uses of plants, including bush foods" }
+
+  - name: Carbon8
+    land: Australia
+    hex: 86be0e34fffffff
+    films: ["6qAhnc6LR2Y"]
+    site: "https://www.carbon8.org.au"
+    effects:
+      food-and-agriculture: { value: 2, why: "Helps farmers move to regenerative practice" }
+      climate-change-intensity: { value: 2, why: "Works to raise the carbon held in farm soils" }
+      ecosystem-services: { value: 1, why: "Richer soils help counter desertification" }
+      community-and-resilence: { value: 1, why: "Farmers support farmers through droughts and floods" }
+
+  - name: Carnarvon Gorge
+    land: Australia
+    hex: 86bede527ffffff
+    films: ["RbOP60JOfYo"]
+    effects:
+      cultural: { value: 2, why: "Shares reverence for Indigenous heritage, rock art and plants" }
+
+  - name: Connecting to Country Near Springsure
+    land: Australia
+    hex: 869d2d057ffffff
+    films: ["o2waAV2IRz4"]
+    effects:
+      cultural: { value: 2, why: "Records how Country and cultural identity are linked" }
+
+  - name: Cultural Burning
+    land: Australia
+    hex: 86be769afffffff
+    films: ["RM72NtXxyLs"]
+    site: "https://www.abc.net.au/news/2020-01-09/indigenous-cultural-fire-burning-method-has-benefits-experts-say/11853096"
+    effects:
+      cultural: { value: 2, why: "Explains Indigenous fire practices to a wider public" }
+      ecosystem-services: { value: 1, why: "Looks at how cultural fire can care for land" }
+      governance-and-institutions: { value: 1, why: "Informs debate on fire authorities using cultural burning" }
+
+  - name: Gawula
+    land: Australia
+    hex: 869d21787ffffff
+    films: ["nxzXuFuall0"]
+    site: "https://en.wikipedia.org/wiki/Mount_Wheeler"
+    effects:
+      cultural: { value: 2, why: "Shares what a sacred place means to its people" }
+
+  - name: Greening Australia
+    land: Australia
+    hex: 86be63567ffffff
+    films: ["9SsI37AG2Uc"]
+    site: "http://www.greeningaustralia.org.au"
+    effects:
+      ecosystem-services: { value: 3, why: "Restoring landscapes and wildlife habitat across Australia since 1982" }
+      climate-change-intensity: { value: 1, why: "Restored vegetation stores carbon" }
+
+  - name: How Aboriginals Made Australia
+    land: Australia
+    hex: 86b8a3a17ffffff
+    films: ["Ska2fpueDLA", "fqgrSSz7Htw", "zGO2GbLRWcQ"]
+    effects:
+      cultural: { value: 2, why: "Revisits the history of Aboriginal land management" }
+      food-and-agriculture: { value: 1, why: "Explores evidence of early Aboriginal agriculture" }
+
+  - name: Kachana Land Restoration
+    land: Australia
+    hex: 8694e3537ffffff
+    films: ["i__W5-6Ko5Y"]
+    site: "http://www.kachana.com"
+    effects:
+      ecosystem-services: { value: 2, why: "Works to heal eroded, burnt and worn-out land" }
+      water-availability: { value: 2, why: "Works to revive silted waterways and eroded catchments" }
+      food-and-agriculture: { value: 1, why: "Raises cattle on the land being restored" }
+
+  - name: Mulloon Creek Natural Farms
+    land: Australia
+    hex: 86be0d377ffffff
+    films: ["1_YVx2DeZyw", "tj4nwzscuZ0", "d7abgyVMMHA", "080cKF3gq0k", "-4OBcRHX1Bc"]
+    site: "http://www.mcnf.com.au"
+    effects:
+      water-availability: { value: 3, why: "Rebuilds ponds and raises water levels in the floodplain" }
+      ecosystem-services: { value: 2, why: "Addresses soil damage and biodiversity loss" }
+      food-and-agriculture: { value: 2, why: "Regenerative farming that follows natural water patterns" }
+
+  - name: One Acre Small Scale Permaculture Farm
+    land: Australia
+    hex: 86be1d75fffffff
+    films: ["jSNc13cmknE"]
+    site: "http://www.limestonepermaculture.com"
+    effects:
+      food-and-agriculture: { value: 2, why: "One acre helps feed around 50 families" }
+      economy-and-wealth: { value: 1, why: "The farm supports a family's chosen way of life" }
+      community-and-resilence: { value: 1, why: "Local families get food from a nearby farm gate" }
+
+  - name: Permaculture Research Institute
+    land: Australia
+    hex: 86bea969fffffff
+    films: ["YZDnKwHQBp8", "dcgHvYWLs-Q", "VUoZUI9z2kI", "gytyQS6cyjA", "EDYId1alzLs"]
+    site: "https://zaytunafarm.com"
+    effects:
+      cultural: { value: 2, why: "Teaches permaculture and shares it through film" }
+      food-and-agriculture: { value: 2, why: "Demonstrates practical growing methods at Zaytuna Farm" }
+      ecosystem-services: { value: 2, why: "Shows ways to restore natural ecosystem function" }
+      wellbeing: { value: 1, why: "Links permaculture to health and happiness" }
+
+  - name: Plants and culture on Great Keppel Island
+    land: Australia
+    hex: 869d2148fffffff
+    films: ["p7GLl2SZF3E"]
+    effects:
+      cultural: { value: 2, why: "Shares how Woppaburra people understood and used nature" }
+
+  - name: Plants Uses and Medicines Near Woorabinda
+    land: Australia
+    hex: 869d2c8dfffffff
+    films: ["pQ8QiqZ3k8E"]
+    effects:
+      cultural: { value: 2, why: "Passes on Indigenous knowledge of local plants" }
+      wellbeing: { value: 1, why: "Describes medicinal uses of plants" }
+
+  - name: Purple Pear Farm
+    land: Australia
+    hex: 86be1d26fffffff
+    films: ["f8i_2VRNwrg"]
+    site: "http://www.purplepearfarm.com.au"
+    effects:
+      food-and-agriculture: { value: 2, why: "Permaculture and biodynamic beds supply vegetable boxes" }
+      community-and-resilence: { value: 2, why: "Supports other local growers so neighbours eat well" }
+      business-and-trade: { value: 1, why: "A small community supported agriculture scheme" }
+
+  - name: Regenerate Australia
+    land: Australia
+    hex: 86bee5007ffffff
+    films: ["o7FsP3qw2so", "muZtJrVQTdM", "kEydPLh1la0", "aX2jBypzSyQ", "lwX3OnpAJ-A"]
+    site: "http://www.futuredirections.org.au/publication/regenerate-australia-our-greatest-challenge-and-opportunity-a-conceptual-paper/"
+    effects:
+      community-and-resilence: { value: 1, why: "Shares how lead farmers build resilience to climate extremes" }
+      food-and-agriculture: { value: 1, why: "Briefs on regenerative practice in the rangelands" }
+      ecosystem-services: { value: 1, why: "Highlights work against desertification" }
+
+  - name: Regenerative Agriculture
+    land: Australia
+    hex: 86beec5a7ffffff
+    films: ["6vQW8Tl_KLc", "Et8YKBivhaE"]
+    site: "https://www.theguardian.com/environment/2017/sep/23/farmer-wants-a-revolution-how-is-this-not-genocide"
+    effects:
+      cultural: { value: 2, why: "A film on farmers who changed how they see land" }
+      food-and-agriculture: { value: 2, why: "Shows regenerative techniques on dry country farms" }
+      ecosystem-services: { value: 1, why: "Shows farming that brings new life to land" }
+
+  - name: Rehydrating the Landscape
+    land: Australia
+    hex: 86be0d327ffffff
+    films: ["jFV9J9pwjgc", "d7abgyVMMHA", "VvR1pIZpjsk"]
+    site: "https://www.abc.net.au/news/2018-10-29/soaking-up-australias-drought-natural-sequence-farming/10312844"
+    effects:
+      water-availability: { value: 3, why: "Leaky weirs slow water and rehydrate a run-down farm" }
+      food-and-agriculture: { value: 2, why: "Pasture grew through drought and fed more cattle" }
+      ecosystem-services: { value: 2, why: "Slower water helps a degraded landscape recover" }
+
+  - name: Sundrop Farms
+    land: Australia
+    hex: 86b916667ffffff
+    films: ["46Vzc8flmaQ", "Yad94y_INgY"]
+    site: "http://www.sundropfarms.com/"
+    effects:
+      food-and-agriculture: { value: 2, why: "Grows crops in high tech greenhouses" }
+      energy-and-earth-resources: { value: 2, why: "Relies less on finite resources than conventional greenhouses" }
+      business-and-trade: { value: 1, why: "A commercial developer and operator of greenhouses" }
+
+  - name: Tarwyn Park
+    land: Australia
+    hex: 86bee481fffffff
+    films: ["H4WYfTPBP8U"]
+    site: "https://tarwynpark.com"
+    effects:
+      water-availability: { value: 2, why: "Natural Sequence Farming was shaped on this land" }
+      food-and-agriculture: { value: 2, why: "A noted example of regenerative farming" }
+      cultural: { value: 1, why: "Records a farming pioneer's knowledge and stand" }
+
+  - name: The Land Owns Us
+    land: Australia
+    hex: 86b8a9c17ffffff
+    films: ["w0sWIVR1hXw"]
+    site: "https://www.globalonenessproject.org"
+    effects:
+      cultural: { value: 3, why: "An elder shares a way of living as kin with all beings" }
+      ecosystem-services: { value: 1, why: "Calls people to care for the land and its life" }
+
+  - name: The Plummery
+    land: Australia
+    hex: 86be63577ffffff
+    films: ["Y9ZukMyejLk", "CSN5OAr1Iqk"]
+    site: "https://retrosuburbia.com/case-studies/the-plummery/"
+    effects:
+      food-and-agriculture: { value: 2, why: "A small backyard grows over 400 kg of food a year" }
+      community-and-resilence: { value: 1, why: "Shows city dwellers how to be more food resilient" }
+
+  - name: Tree Elbow University
+    land: Australia
+    hex: 86be4599fffffff
+    films: ["FskLWmiyMHY", "uanvGwGzdlk"]
+    site: "https://theartistasfamily.blogspot.com/"
+    effects:
+      cultural: { value: 2, why: "Teaches and makes art about regenerative living" }
+      food-and-agriculture: { value: 1, why: "Grows food on a household permaculture plot" }
+      community-and-resilence: { value: 1, why: "Teaches community economy skills to volunteers" }
+
+  - name: Urunga Wetlands
+    land: Australia
+    hex: 86be1a157ffffff
+    films: ["V1D3XL5XAj0"]
+    site: "https://www.scs.nsw.gov.au/soil-conservation-services-projects/urunga-wetlands-rehabilitation#!"
+    effects:
+      ecosystem-services: { value: 2, why: "A former antimony plant site is now wetland" }
+      water-availability: { value: 1, why: "Remediation cleans up a contaminated wetland site" }
+      habitat-and-infrastructure: { value: 1, why: "Old industrial land became a public park" }
+
+  - name: Western Australia Wheatbelt
+    land: Australia
+    hex: 86b8416b7ffffff
+    films: ["FkuPUioXo6o", "tag6XW2tkpc"]
+    site: "http://www.commonland.com/en/projects/188/western-australian-wheatbelt"
+    effects:
+      ecosystem-services: { value: 2, why: "Aims to restore biodiversity and soil on cleared land" }
+      food-and-agriculture: { value: 2, why: "Promotes ecologically based farming across the Wheatbelt" }
+      economy-and-wealth: { value: 1, why: "Seeks new jobs for a depopulating farm region" }
+      business-and-trade: { value: 1, why: "Develops business cases to draw investment into restoration" }
+      water-availability: { value: 1, why: "Aims to improve water quality" }
+
+  - name: Yandoit Farm
+    land: Australia
+    hex: 86be45897ffffff
+    films: ["AmAMDKNksok"]
+    site: "https://www.facebook.com/deeplivingproject"
+    effects:
+      food-and-agriculture: { value: 1, why: "Redesigning the farm with food forests and holistic management" }
+      water-availability: { value: 1, why: "Keyline design plans how water moves across the farm" }
+
+  - name: Yarra Yarra Biodiversity Corridor
+    land: Australia
+    hex: 86a700d9fffffff
+    films: ["qO_kISP7h9Y", "_Jnitl-Gtgs", "eTf6YF2F2S4", "XQ6lQKSvDFU"]
+    site: "http://www.goldstandard.org/projects/indigenous-reforestation-global-biodiversity-hotspot"
+    effects:
+      ecosystem-services: { value: 2, why: "Aims to reconnect native habitat between nature reserves" }
+      climate-change-intensity: { value: 1, why: "Replanted native vegetation stores carbon" }
+
+  - name: Yubulyawan Dreaming Project
+    land: Australia
+    hex: 8694ed607ffffff
+    films: ["yiOKfEKGb-I", "AGY0__ReIVk", "6WncaIUBKN0"]
+    site: "http://www.ydproject.com"
+    effects:
+      cultural: { value: 3, why: "Records and shares Wardaman heritage under an elder's direction" }
+
+  - name: Subak
+    land: Bali
+    hex: 868db591fffffff
+    films: ["wYxCn4a_i7k", "FWWazjfTi44"]
+    site: "https://en.wikipedia.org/wiki/Subak_(irrigation"
+    effects:
+      water-availability: { value: 3, why: "Irrigation water has been shared cooperatively for centuries" }
+      governance-and-institutions: { value: 3, why: "Water temples anchor cooperative management of irrigation" }
+      food-and-agriculture: { value: 3, why: "Sustains terraced rice fields over a large area" }
+      cultural: { value: 2, why: "Temple practice and farming are woven together" }
+
+  - name: Bacalar Chico Dive Camp
+    land: Belize
+    hex: 8645019afffffff
+    films: ["NJqHXfZloFE"]
+    site: "https://blueventures.org/volunteer/belize/"
+    effects:
+      ecosystem-services: { value: 2, why: "Reef research informs care of a marine reserve" }
+      governance-and-institutions: { value: 1, why: "Findings are used by the Fisheries Department" }
+
+  - name: Coral Reef Restoration
+    land: Belize
+    hex: 86452306fffffff
+    films: ["3DwtFJLdxLw"]
+    site: "http://fragmentsofhope.org"
+    effects:
+      ecosystem-services: { value: 3, why: "Restores coral reef habitats" }
+      community-and-resilence: { value: 2, why: "Local fishers and tour guides do the restoration" }
+      governance-and-institutions: { value: 1, why: "Advocates for managed habitats and works with regulators" }
+      economy-and-wealth: { value: 1, why: "Adds restoration skills for fishers and guides" }
+
+  - name: Inga Alley Cropping
+    land: Belize
+    hex: 86452141fffffff
+    films: ["ezxeE_p_vYk"]
+    site: "http://yaaxche.org/"
+    effects:
+      food-and-agriculture: { value: 2, why: "Annual crops grow between inga rows without bought fertiliser" }
+      ecosystem-services: { value: 2, why: "Feeds the soil and reduces burning of forest" }
+      energy-and-earth-resources: { value: 1, why: "Prunings give firewood to use or sell" }
+      economy-and-wealth: { value: 1, why: "Low labour plots with firewood that can be sold" }
+
+  - name: Maya Mountain Research Farm
+    land: Belize
+    hex: 8645217a7ffffff
+    films: ["xKZX8AGZLso"]
+    site: "http://www.mmrfbz.org"
+    effects:
+      food-and-agriculture: { value: 3, why: "Long-running demonstration food forest working for food security" }
+      ecosystem-services: { value: 2, why: "Agroforestry holds soil and water and shelters wildlife" }
+      cultural: { value: 1, why: "A working farm that shows permaculture in practice" }
+      climate-change-intensity: { value: 1, why: "The tree system stores carbon" }
+
+  - name: "Songhaï Center"
+    land: Benin
+    hex: 86589180fffffff
+    films: ["Z4K68WYtqXg", "X-688_xX51s"]
+    site: "http://www.songhai.org"
+    effects:
+      economy-and-wealth: { value: 3, why: "Employs hundreds and trains young people who start enterprises" }
+      business-and-trade: { value: 3, why: "Trainees have founded many small enterprises" }
+      food-and-agriculture: { value: 2, why: "Trains and links local farmers to share knowledge" }
+      cultural: { value: 2, why: "Teaches many young Africans and welcomes many visitors" }
+      community-and-resilence: { value: 1, why: "A farmer network shares training and know-how" }
+
+  - name: Food Security
+    land: Bolivia
+    hex: 86b362987ffffff
+    films: ["oG54pO7kRmU"]
+    site: "http://undergroundreporter.org/bolivia-food-independent-2020/"
+    effects:
+      governance-and-institutions: { value: 3, why: "Food is treated as a right in policy and funding" }
+      food-and-agriculture: { value: 2, why: "Changes how food production is funded and regulated" }
+      wellbeing: { value: 2, why: "Recognised by the UN for work against food insecurity" }
+
+  - name: How to Restore a Rainforest
+    land: Borneo
+    hex: 86688a507ffffff
+    films: ["3vfuCPFb8wk"]
+    site: "https://www.ted.com/talks/willie_smits_restores_a_rainforest"
+    effects:
+      ecosystem-services: { value: 2, why: "Works to regrow cleared rainforest and give orangutans habitat" }
+      climate-change-intensity: { value: 1, why: "Regrowing forest takes carbon back from the air" }
+
+  - name: Centro de Experimentos Florestais
+    land: Brazil
+    hex: 86a811ccfffffff
+    films: ["u1kqMu_l9Q4"]
+    site: "https://www.sosma.org.br/projeto/centro-de-experimentos-florestais/"
+    effects:
+      ecosystem-services: { value: 3, why: "Grows native seedlings and restores Atlantic Forest" }
+      cultural: { value: 2, why: "Trains people and teaches about caring for forests" }
+      climate-change-intensity: { value: 1, why: "Restored forest draws down carbon" }
+
+  - name: "Ecológico de Guapi Açu"
+    land: Brazil
+    hex: 86a8a2277ffffff
+    films: ["jiSr1UFzJ6E"]
+    site: "http://www.regua.co.uk"
+    effects:
+      ecosystem-services: { value: 2, why: "A landowner has regrown rainforest on their land" }
+      climate-change-intensity: { value: 1, why: "Young forest draws down carbon" }
+
+  - name: Fazenda da Toca
+    land: Brazil
+    hex: 86a81e12fffffff
+    films: ["4jrWCFCRwyA"]
+    site: "http://fazendadatoca.com"
+    effects:
+      food-and-agriculture: { value: 2, why: "Farms using organic and agroecological methods" }
+      cultural: { value: 1, why: "Hosts visits and experiments in living organically" }
+      ecosystem-services: { value: 1, why: "Organic practice is gentler on soil and living things" }
+
+  - name: Guandu Water Fund
+    land: Brazil
+    hex: 86a8868a7ffffff
+    films: ["IwUqEuneUOE"]
+    site: "https://www.nature.org/en-us/what-we-do/our-insights/perspectives/a-natural-solution-to-water-security/"
+    effects:
+      water-availability: { value: 3, why: "Water user fees protect the watershed and improve water quality" }
+      ecosystem-services: { value: 2, why: "Farmers are paid to replant and keep riverside forests" }
+      economy-and-wealth: { value: 2, why: "Farmers and ranchers earn payments for keeping forest" }
+      governance-and-institutions: { value: 2, why: "A fund links downstream users to upstream land stewards" }
+      climate-change-intensity: { value: 1, why: "Reforested land holds more carbon" }
+
+  - name: Instituto Oikos de Agroecologia
+    land: Brazil
+    hex: 86a8a1a6fffffff
+    films: ["nIgpe1cmxhA"]
+    site: "https://www.institutooikos.org.br/o-instituto.html"
+    effects:
+      water-availability: { value: 2, why: "Watershed planning and sanitation work to protect a river tributary" }
+      ecosystem-services: { value: 2, why: "Restores forest in the watershed" }
+      community-and-resilence: { value: 2, why: "Plans with residents and supports a rural producers' association" }
+      cultural: { value: 1, why: "Domestic sanitation work supports household health" }
+
+  - name: Instituto Terra
+    land: Brazil
+    hex: 86a8826dfffffff
+    films: ["p0Aw3JEtQoU", "OivMlWXtWpY"]
+    site: "https://mymodernmet.com/sebastiao-salgado-forest/"
+    effects:
+      ecosystem-services: { value: 3, why: "Replanted a degraded ranch and valley land with native forest" }
+      climate-change-intensity: { value: 2, why: "Millions of seedlings grow into carbon-holding forest" }
+      water-availability: { value: 1, why: "Restored cover helps eroded land hold water" }
+      cultural: { value: 1, why: "An organisation dedicated to the valley's sustainable development" }
+
+  - name: Pouso do Rochedo
+    land: Brazil
+    hex: 86a81220fffffff
+    films: ["ndWyBU9mWlM"]
+    site: "https://www.theguardian.com/global-development-professionals-network/2017/mar/21/the-man-who-planted-a-tree-and-grew-a-whole-family-of-forests"
+    effects:
+      water-availability: { value: 3, why: "Decades of reforesting are bringing the water back" }
+      ecosystem-services: { value: 2, why: "Regrown rainforest gives life a place to return" }
+
+  - name: SELVAGEM - ciclo de estudos sobre a vida
+    land: Brazil
+    hex: 86a8a0637ffffff
+    films: ["Cfroy5JTcy4"]
+    site: "http://selvagemciclo.com.br/sobre/"
+    effects:
+      cultural: { value: 2, why: "A study cycle about life, guided by an Indigenous thinker" }
+
+  - name: Syntropic Farming
+    land: Brazil
+    hex: 8681352c7ffffff
+    films: ["gSPNRu4ZPvE"]
+    site: "http://agendagotsch.com"
+    effects:
+      food-and-agriculture: { value: 3, why: "Developed forest-like planting that grows food and rebuilds soil" }
+      ecosystem-services: { value: 3, why: "Restored hundreds of hectares of degraded land" }
+      climate-change-intensity: { value: 1, why: "Recovering forest and soil store carbon" }
+
+  - name: Reforesting with ancient African farming practices
+    land: Burkina Faso
+    hex: 8659a3cf7ffffff
+    films: ["QUAXBgYm1Ko"]
+    effects:
+      food-and-agriculture: { value: 3, why: "Zai planting pits bring hard, dry land back into use" }
+      ecosystem-services: { value: 3, why: "Regrew forest and improved soil against desertification" }
+      cultural: { value: 2, why: "Revived an ancient African farming practice" }
+      water-availability: { value: 1, why: "Planting pits help rain soak into the ground" }
+
+  - name: The forests of Lilengo
+    land: Burkina Faso
+    hex: 8659852efffffff
+    films: ["siIW0LG5Du0"]
+    site: "http://www.ozg.be/homeen"
+    effects:
+      ecosystem-services: { value: 2, why: "Reforestation within the Great Green Wall in the Sahel" }
+      economy-and-wealth: { value: 1, why: "Aims for enterprise that brings local returns" }
+      community-and-resilence: { value: 1, why: "Aims for local autonomy that respects identity and culture" }
+
+  - name: Bafut Ecovillage
+    land: Cameroon
+    hex: 8658d130fffffff
+    films: ["LaMndegBFlY"]
+    site: "http://betterworld-cameroon.com"
+    effects:
+      habitat-and-infrastructure: { value: 2, why: "Demonstrates natural building with local traditional methods" }
+      food-and-agriculture: { value: 1, why: "Demonstration site for African permaculture" }
+      community-and-resilence: { value: 1, why: "Works with the local palace and council on a shared vision" }
+      cultural: { value: 1, why: "Joins local tradition with international learning" }
+
+  - name: Bkejwanong Traditional Knowledge
+    land: Canada
+    hex: 862ab2907ffffff
+    films: ["N5eSAOoj7p8"]
+    effects:
+      cultural: { value: 2, why: "Shares a First Nation's knowledge of the environment" }
+
+  - name: Black Duck, Wild Rice
+    land: Canada
+    hex: 862b98af7ffffff
+    films: ["_rKv2ikzxOU"]
+    site: "http://nourishingontario.ca/black-duck-wild-rice-a-case-study/"
+    effects:
+      food-and-agriculture: { value: 2, why: "Seeds, harvests and processes wild rice, a traditional food" }
+      cultural: { value: 3, why: "Teaches about manoomin and renews Anishinaabe food ways" }
+      business-and-trade: { value: 1, why: "A social enterprise built around wild rice" }
+      ecosystem-services: { value: 1, why: "Reseeding helps wild rice return to the waters" }
+      governance-and-institutions: { value: 1, why: "Puts Indigenous rights into practice on contested waters" }
+
+  - name: First Nations' Emergency Services Society of BC
+    land: Canada
+    hex: 8612d0a9fffffff
+    films: ["1csx0RZQ4wo"]
+    site: "https://www.fness.bc.ca/core-programs/forest-fuel-management"
+    effects:
+      community-and-resilence: { value: 2, why: "Helps First Nations communities prepare against wildfire" }
+      cultural: { value: 1, why: "Wildfire prevention lowers risk to communities" }
+      habitat-and-infrastructure: { value: 1, why: "Threat reduction helps protect community buildings" }
+      ecosystem-services: { value: 1, why: "Fuel management lowers the risk of severe forest fire" }
+
+  - name: Grazing Days Farm
+    land: Canada
+    hex: 862b81cc7ffffff
+    films: ["lc6Od4ueN7M"]
+    site: "https://grazingdays.ca"
+    effects:
+      food-and-agriculture: { value: 2, why: "Mob grazing moves cattle often to restore pasture soil" }
+      ecosystem-services: { value: 1, why: "Managed grazing aims to bring soil life back" }
+
+  - name: Great Bear Rainforest
+    land: Canada
+    hex: 861282177ffffff
+    films: ["it_lYEnrpHA", "1QRpnHoGivk", "mqwvGWS8OBs", "-apetrZgn3c", "Sp2oQaTVmyc", "FeB3WkuAd1w", "nWtvgIUaerY", "OgN2PFAEtGM"]
+    site: "https://www.biographic.com/posts/sto/how-to-save-a-rainforest"
+    effects:
+      governance-and-institutions: { value: 3, why: "A negotiated plan to protect the region, endorsed by many parties" }
+      ecosystem-services: { value: 3, why: "Protection for a globally significant temperate rainforest" }
+      community-and-resilence: { value: 1, why: "Coastal communities took part in settling a long conflict" }
+
+  - name: "How We Walk with the Land & Water"
+    land: Canada
+    hex: 861386707ffffff
+    films: ["HRd_pNwZUAM"]
+    site: "https://www.howwewalk.org"
+    effects:
+      governance-and-institutions: { value: 2, why: "Three First Nations are building a shared land plan" }
+      cultural: { value: 2, why: "Roots planning in Indigenous story, law and knowledge" }
+
+  - name: Jardins d'Ambroisie
+    land: Canada
+    hex: 862baa6d7ffffff
+    films: ["j9Xw8E9GZZM"]
+    site: "http://lesjardinsdambroisie.com"
+    effects:
+      food-and-agriculture: { value: 2, why: "Grows healthy organic vegetables with soil-regenerating practices" }
+      cultural: { value: 1, why: "Offers food grown free from chemicals" }
+
+  - name: Miracle Farms
+    land: Canada
+    hex: 862b81347ffffff
+    films: ["3riW_yiCN5E"]
+    effects:
+      food-and-agriculture: { value: 3, why: "A diverse permaculture orchard growing many fruits and vegetables" }
+      ecosystem-services: { value: 2, why: "Replaced monoculture with plantings rich in species" }
+      business-and-trade: { value: 1, why: "A commercial orchard rebuilt to yield with less upkeep" }
+
+  - name: Riparian Restoration
+    land: Canada
+    hex: 86121b00fffffff
+    films: ["O8NC-XV1-ZU"]
+    effects:
+      ecosystem-services: { value: 2, why: "Landowners and partners care for riverside habitat" }
+      water-availability: { value: 2, why: "Riparian stewardship looks after streams and rivers" }
+      community-and-resilence: { value: 1, why: "Brings landowners, user groups and partners into shared action" }
+
+  - name: Taking Root
+    land: Canada
+    hex: 8628de8dfffffff
+    films: ["HFON9QPVA5E"]
+    site: "https://takingroot.org"
+    effects:
+      economy-and-wealth: { value: 3, why: "Farmers earn income from reforesting their own land" }
+      ecosystem-services: { value: 2, why: "Trains and pays farmers to grow healthy trees" }
+      climate-change-intensity: { value: 2, why: "Tree growth is sold as carbon sequestration" }
+      business-and-trade: { value: 1, why: "Opens markets for goods and services from trees" }
+
+  - name: Treaty Land Sharing Network
+    land: Canada
+    hex: 8627a6bb7ffffff
+    films: ["trXWgkBSFaI"]
+    site: "https://treatylandsharingnetwork.ca"
+    effects:
+      governance-and-institutions: { value: 2, why: "A network honouring Treaties through agreed access to land" }
+      cultural: { value: 2, why: "Helps Indigenous land users practise their way of life" }
+      community-and-resilence: { value: 2, why: "Connects landholders with Indigenous land users" }
+
+  - name: Water for the Future
+    land: Canada
+    hex: 8628d1247ffffff
+    films: ["omIDlrhR7MI", "Kl4KSoBRQ4M"]
+    site: "http://www.elementalecosystems.com"
+    effects:
+      water-availability: { value: 3, why: "Ponds and terraces hold winter rain for the dry season" }
+      ecosystem-services: { value: 2, why: "Retained water enriches the surrounding ecology" }
+
+  - name: "Xwísten Indigenous Cultural Burning"
+    land: Canada
+    hex: 8612d6287ffffff
+    films: ["2njz-wBmDnU"]
+    effects:
+      cultural: { value: 2, why: "Practises Indigenous cultural burning with band members" }
+      ecosystem-services: { value: 1, why: "Spring burning tends the land" }
+      community-and-resilence: { value: 1, why: "Fuel management helps lower local wildfire risk" }
+
+  - name: A Man Plants a Forest
+    land: China
+    hex: 8624ceb67ffffff
+    films: ["6uNWM9EBhfg"]
+    effects:
+      ecosystem-services: { value: 2, why: "Decades of tree planting hold back advancing sand" }
+
+  - name: Eco-Civilization
+    land: China
+    hex: 8631aa42fffffff
+    films: ["RJQc4VAn5Y0"]
+    site: "http://www.ecosnippets.com/environmental/china-will-cover-a-quarter-of-country-in-forest/"
+    effects:
+      governance-and-institutions: { value: 1, why: "A national blueprint sets goals for forest cover" }
+      ecosystem-services: { value: 1, why: "The blueprint aims to widen forest cover" }
+
+  - name: Greening China's Desert
+    land: China
+    hex: 86159c48fffffff
+    films: ["V0ZaJlLE1vY"]
+    site: "http://www.unccd.int/en/media-center/Feature-Stories/Pages/Heroes-Fighting-relentlessly.aspx"
+    effects:
+      ecosystem-services: { value: 3, why: "Planted many trees that turned desert into green land" }
+      food-and-agriculture: { value: 1, why: "Vegetables now grow where there was desert" }
+      climate-change-intensity: { value: 1, why: "New trees draw down carbon" }
+      economy-and-wealth: { value: 1, why: "Work in the community was repaid in saplings" }
+
+  - name: Horqin Desert Reforestation
+    land: China
+    hex: 86311145fffffff
+    films: ["hPS1rdluEXU"]
+    site: "http://www.timberland.com.sg/horqin/"
+    effects:
+      ecosystem-services: { value: 1, why: "Work on reforesting land lost to desert" }
+
+  - name: Karamay Ecological District
+    land: China
+    hex: 86205aa97ffffff
+    films: ["sZawo_iL2pM"]
+    site: "http://www.geogsci.com/EN/10.1007/s11442-012-0930-5"
+    effects:
+      habitat-and-infrastructure: { value: 2, why: "A city design for compact neighbourhoods and walkable streets" }
+      energy-and-earth-resources: { value: 1, why: "Plans solar and wind power alongside oil" }
+      water-availability: { value: 1, why: "Designed drainage corridors carry stormwater to people and farms" }
+
+  - name: Kubuqi Desert, Greening the Silk Road
+    land: China
+    hex: 8624e86cfffffff
+    films: ["lF3x1IK8vAI"]
+    site: "https://wedocs.unep.org/rest/bitstreams/14738/retrieve"
+    effects:
+      ecosystem-services: { value: 2, why: "Restores degraded desert land" }
+      economy-and-wealth: { value: 1, why: "Aims for a business that pays and restores" }
+      business-and-trade: { value: 1, why: "A company-led effort to build green economy options" }
+
+  - name: Loess Plateau Watershed Restoration Project
+    land: China
+    hex: 8624dd74fffffff
+    films: ["YBLZmwlPa8A"]
+    site: "http://eempc.org/loess-plateau-watershed-rehabilitation-project/"
+    effects:
+      ecosystem-services: { value: 3, why: "Restoration of a badly eroded plateau and its watershed" }
+      water-availability: { value: 2, why: "Restored cover helps the land absorb rain" }
+      food-and-agriculture: { value: 2, why: "Recovering natural fertility supports farming on the plateau" }
+      economy-and-wealth: { value: 1, why: "Reverses conditions tied to social and economic decline" }
+
+  - name: Transforming Deserts to Cropland
+    land: China
+    hex: 8624e2acfffffff
+    films: ["cazVrq9v1mE"]
+    site: "http://www.sciencedirect.com/science/article/pii/S2095809916311560"
+    effects:
+      food-and-agriculture: { value: 2, why: "A paste helps sand hold water and grow crops" }
+
+  - name: World's largest man-made forest
+    land: China
+    hex: 863113457ffffff
+    films: ["3RqsUD6fyGk"]
+    site: "http://news.xinhuanet.com/english/2017-08/05/c_136502252.htm"
+    effects:
+      ecosystem-services: { value: 3, why: "A planted forest of millions of trees on barren land" }
+      water-availability: { value: 2, why: "The forest purifies water for the Beijing-Tianjin area" }
+      climate-change-intensity: { value: 2, why: "A large, long-grown forest stores carbon" }
+
+  - name: Zhejiang Green Rural Revival Program
+    land: China
+    hex: 8641944dfffffff
+    films: ["__6uX4tmdws"]
+    site: "https://www.unenvironment.org/news-and-stories/story/green-gold-chinas-remarkable-revival-project"
+    effects:
+      water-availability: { value: 3, why: "River chiefs and clean-up work revive polluted waters" }
+      ecosystem-services: { value: 2, why: "A province-wide programme restores the environment" }
+      governance-and-institutions: { value: 2, why: "Named river chiefs take charge of the waters" }
+
+  - name: Bonobo Conservation
+    land: Congo
+    hex: 8696d8247ffffff
+    films: ["yYxf6EP613U"]
+    site: "http://www.bonobo.org"
+    effects:
+      ecosystem-services: { value: 3, why: "Protects bonobos and their rainforest habitat" }
+      community-and-resilence: { value: 2, why: "Works with and empowers Congo Basin communities" }
+
+  - name: Participatory Mapping
+    land: Congo
+    hex: 86838e36fffffff
+    films: ["Fk7s2GN7YEs"]
+    site: "http://www.mappingforrights.org/participatory_mapping"
+    effects:
+      governance-and-institutions: { value: 3, why: "Maps show forest peoples' presence to support land claims" }
+      community-and-resilence: { value: 2, why: "Helps forest communities gain more control of their lives" }
+      cultural: { value: 1, why: "Records the traditional knowledge of forest dwellers" }
+      ecosystem-services: { value: 1, why: "Communities get a means to protect their environment" }
+
+  - name: Virunga National Park
+    land: Congo
+    hex: 866ac2ad7ffffff
+    films: ["L_kY03aK2TI", "4W2sdl6A7ys", "OhnGzaEOE34"]
+    site: "http://virungamovie.com"
+    effects:
+      community-and-resilence: { value: 2, why: "Gives local people a voice on oil plans near the park" }
+      ecosystem-services: { value: 1, why: "Draws attention to threats facing the park" }
+      governance-and-institutions: { value: 1, why: "Brings community concerns into the debate over oil" }
+
+  - name: Te Ipukarea Society
+    land: Cook Islands
+    hex: 86b4c5847ffffff
+    films: ["cN-5Qu6CCp4"]
+    site: "http://tiscookislands.org"
+    effects:
+      ecosystem-services: { value: 2, why: "Conservation and ecological restoration on Pacific islands" }
+      cultural: { value: 2, why: "Keeps ancestral teachings about island heritage alive" }
+
+  - name: "Hacienda Barú Lodge"
+    land: Costa Rica
+    hex: 8666b47a7ffffff
+    films: ["3RUaG9cXxOM", "LrQm8IOF_J8"]
+    site: "http://www.haciendabaru.com"
+    effects:
+      ecosystem-services: { value: 3, why: "A former cattle ranch now protects wildlife habitats" }
+      cultural: { value: 2, why: "Teaches visitors about the richness of living things" }
+      economy-and-wealth: { value: 1, why: "A lodge offers a livelihood alongside protection" }
+
+  - name: "Orange Peel Experiment in Área de Conservación Guanacaste"
+    land: Costa Rica
+    hex: 866d68567ffffff
+    films: ["UhljWOuQA-o"]
+    site: "https://whc.unesco.org/en/list/928"
+    effects:
+      ecosystem-services: { value: 2, why: "Dumped orange waste helped bare pasture regrow as forest" }
+      energy-and-earth-resources: { value: 1, why: "Food industry waste was put to use on the land" }
+      climate-change-intensity: { value: 1, why: "Regrown forest draws down carbon" }
+
+  - name: Punta Mona
+    land: Costa Rica
+    hex: 86679b757ffffff
+    films: ["uADdHn_73cA"]
+    site: "http://www.puntamona.org"
+    effects:
+      food-and-agriculture: { value: 3, why: "An off-grid permaculture farm with a great variety of crops" }
+      cultural: { value: 2, why: "Teaches a simpler, regenerative way of living" }
+      ecosystem-services: { value: 1, why: "Diverse perennial planting gives many species a place" }
+      energy-and-earth-resources: { value: 1, why: "Runs off the grid" }
+      community-and-resilence: { value: 1, why: "Lives and works as an intentional community" }
+
+  - name: Vida Verde Water Retention Landscapes
+    land: Costa Rica
+    hex: 866d690cfffffff
+    films: ["Q-NuXHslihI"]
+    site: "http://vidaverde.info/water-works/"
+    effects:
+      water-availability: { value: 3, why: "Captures, filters and spreads rainwater so it soaks in" }
+      ecosystem-services: { value: 1, why: "Water held in soil and pond supports living things" }
+
+  - name: Sustainable Agriculture Revolution
+    land: Cuba
+    hex: 86459e91fffffff
+    films: ["TZ0tovrhf5Y", "KVEx2D7yC08", "KyLU9CP7iRE", "jpK4_4VKMZg", "8MsnXTMC1-E"]
+    site: "https://scholarsbank.uoregon.edu/xmlui/bitstream/handle/1794/10648/Peters.pdf?sequence=1"
+    effects:
+      food-and-agriculture: { value: 2, why: "Explains Cuba's urban farms and organic market gardens" }
+      cultural: { value: 1, why: "Offers lessons for building local food systems" }
+
+  - name: "Vitsøhus Permakultur"
+    land: Denmark
+    hex: 861f04587ffffff
+    films: ["nVFMO2SfuYY"]
+    site: "http://www.vitsoehus.dk"
+    effects:
+      cultural: { value: 1, why: "Works in education around living with nature" }
+
+  - name: Cloudforest Agroforestry
+    land: Ecuador
+    hex: 8666d308fffffff
+    films: ["x5ALAhIIvW4", "lNPz0Z29vgY"]
+    site: "http://www.elementalecosystems.com"
+    effects:
+      water-availability: { value: 2, why: "Built a pond and developed springs on the land" }
+      food-and-agriculture: { value: 2, why: "Terraces and paddies are starting to yield food" }
+      ecosystem-services: { value: 1, why: "Early signs of an agroecological landscape taking hold" }
+      habitat-and-infrastructure: { value: 1, why: "Built homestead infrastructure" }
+
+  - name: "Jardín Botánico \"Las Orquídeas\""
+    land: Ecuador
+    hex: 8666dac57ffffff
+    films: ["prRGx1vE5D0"]
+    site: "https://vimeo.com/297884747"
+    effects:
+      ecosystem-services: { value: 2, why: "Forty years spent rehabilitating forest on cleared land" }
+
+  - name: Creating a Forest in the Desert
+    land: Egypt
+    hex: 863e603a7ffffff
+    films: ["EOSFKGay5Hg"]
+    site: "http://www.dw.com/en/egypt-the-amazing-forest-in-the-desert/av-17233507"
+    effects:
+      ecosystem-services: { value: 2, why: "Tree plantations on desert sand hold back desertification" }
+      water-availability: { value: 1, why: "Sewage effluent is reused to water trees" }
+      climate-change-intensity: { value: 1, why: "New tree cover stores some carbon" }
+      energy-and-earth-resources: { value: 1, why: "Wastewater is put to use as a resource" }
+
+  - name: Habiba Organic Farm
+    land: Egypt
+    hex: 863e6858fffffff
+    films: ["HuZqQZGsfIM"]
+    site: "https://habibacommunity.com/"
+    effects:
+      food-and-agriculture: { value: 2, why: "Grows organic produce and tests regenerative methods in the desert" }
+      community-and-resilence: { value: 1, why: "Brings locals, volunteers and scientists to work together" }
+      cultural: { value: 1, why: "Gathers and shares ecological knowledge" }
+      economy-and-wealth: { value: 1, why: "Works towards economically sustainable livelihoods" }
+
+  - name: Sekem
+    land: Egypt
+    hex: 863e6042fffffff
+    films: ["5zzRtFCvI0I"]
+    site: "https://www.sekem.com/en/index/"
+    effects:
+      food-and-agriculture: { value: 3, why: "Long-running organic and biodynamic farming on reclaimed desert land" }
+      business-and-trade: { value: 2, why: "Runs companies held to ecological and ethical principles" }
+      cultural: { value: 2, why: "Schooling and shared values support people's development" }
+      community-and-resilence: { value: 2, why: "Gives back to the community around its farms" }
+      wellbeing: { value: 1, why: "Health care and human dignity are part of its work" }
+      ecosystem-services: { value: 2, why: "Desert ground is brought back into living soil" }
+
+  - name: Agroforestry Research Trust
+    land: England
+    hex: 86195b687ffffff
+    films: ["8owF5E4FaWY", "Q_m_0UPOzuI"]
+    site: "https://www.agroforestry.co.uk"
+    effects:
+      food-and-agriculture: { value: 2, why: "A forest garden yields fruit, nuts and medicinal plants" }
+      ecosystem-services: { value: 2, why: "A flat field became a layered woodland ecosystem" }
+      cultural: { value: 1, why: "Shows and teaches a low intervention way of growing" }
+
+  - name: Avon River Restoration
+    land: England
+    hex: 861959c17ffffff
+    films: ["H5MW9aB2Av0"]
+    site: "https://www.therrc.co.uk/projects/river-avon-restoration-project"
+    effects:
+      ecosystem-services: { value: 2, why: "Restored wetlands let native species return" }
+      water-availability: { value: 1, why: "The river flows and floods more naturally again" }
+
+  - name: Beaver Trust
+    land: England
+    hex: 861958397ffffff
+    films: ["q4Mmjm22GiY"]
+    site: "https://beavertrust.org"
+    effects:
+      ecosystem-services: { value: 2, why: "Makes room for beavers and the wetlands they create" }
+      water-availability: { value: 1, why: "Beaver wetlands help hold water in the landscape" }
+      community-and-resilence: { value: 1, why: "Helps neighbours and landholders learn to live with beavers" }
+      cultural: { value: 1, why: "Encourages a new relationship with returning wildlife" }
+
+  - name: Eden Project
+    land: England
+    hex: 861874767ffffff
+    films: ["f8unx8-pZxg"]
+    site: "https://en.wikipedia.org/wiki/Eden_Project"
+    effects:
+      cultural: { value: 2, why: "Visitors learn about plants and their place in human life" }
+      ecosystem-services: { value: 1, why: "A worked-out clay pit now holds gardens and wildlife" }
+      economy-and-wealth: { value: 1, why: "A visitor attraction brings activity to the local area" }
+      habitat-and-infrastructure: { value: 1, why: "Reclaims a disused pit with large plant biomes" }
+
+  - name: Knepp Estate Rewilding
+    land: England
+    hex: 86194a477ffffff
+    films: ["pcN-Vduas68", "ikNVLbRKI_8"]
+    site: "https://knepp.co.uk/home"
+    effects:
+      ecosystem-services: { value: 3, why: "Rare species breed again and wildlife has increased greatly" }
+      water-availability: { value: 1, why: "Natural watercourses are being restored" }
+      cultural: { value: 1, why: "Shows a process-led way of restoring nature" }
+      food-and-agriculture: { value: -1, why: "Former intensive farmland largely left food cropping for rewilding" }
+
+  - name: Rewilding Britain
+    land: England
+    hex: 86195da4fffffff
+    films: ["_75WJhDIut0"]
+    site: "https://www.theguardian.com/environment/2019/may/21/rewild-quarter-uk-fight-climate-crisis-campaigners-urge"
+    effects:
+      ecosystem-services: { value: 2, why: "Campaigns to restore woodland, meadow, peat bog and salt marsh" }
+      governance-and-institutions: { value: 1, why: "Proposes redirecting farm subsidies towards restoring nature" }
+      climate-change-intensity: { value: 1, why: "Proposes restoration that would cut net carbon emissions" }
+
+  - name: Swindale Beck River Restoration
+    land: England
+    hex: 86195519fffffff
+    films: ["fmzjRJUi9UY"]
+    site: "https://mobile.twitter.com/leeinthelakes/status/1219602943789367297"
+    effects:
+      ecosystem-services: { value: 2, why: "A straightened beck gets its bends back for wildlife" }
+      water-availability: { value: 1, why: "Supports better water quality and slower flows downstream" }
+      community-and-resilence: { value: 1, why: "Restoring the bends aims to lower downstream flood risk" }
+      food-and-agriculture: { value: 1, why: "Shows conservation can work alongside farming" }
+
+  - name: Defending the Intag Valley
+    land: Equador
+    hex: 8666d38d7ffffff
+    films: ["0-R7JCs_6j0"]
+    site: "https://news.mongabay.com/2023/01/in-ecuador-communities-protecting-a-terrestrial-coral-reef-face-a-mining-giant/"
+    effects:
+      ecosystem-services: { value: 3, why: "Decades of conserving and defending biodiverse cloud forest" }
+      community-and-resilence: { value: 3, why: "Communities have organised together for nearly thirty years" }
+      governance-and-institutions: { value: 2, why: "Challenges a mine using the constitutional rights of nature" }
+      cultural: { value: 1, why: "Upholds the view that ecosystems have rights" }
+
+  - name: Manazares Mango Regeneration
+    land: Eritrea
+    hex: 8652a16cfffffff
+    films: ["W9JVVMd27ic"]
+    site: "http://www.tamu.edu/faculty/ccbn/dewitt/manzanar/default.htm"
+    effects:
+      food-and-agriculture: { value: 2, why: "Seawater-grown mangroves feed animals and support fisheries" }
+      ecosystem-services: { value: 2, why: "Mangroves give fish and shellfish a habitat" }
+      economy-and-wealth: { value: 1, why: "Helps very poor people build their own livelihoods" }
+      climate-change-intensity: { value: 1, why: "Growing mangroves store some carbon" }
+
+  - name: Ethiopia Rising
+    land: Ethiopia
+    hex: 86528564fffffff
+    films: ["Kp4BbO6_4DU"]
+    site: "http://ethiopiarising.com"
+    effects:
+      community-and-resilence: { value: 2, why: "Villagers stay and rebuild together through drought and war" }
+      ecosystem-services: { value: 2, why: "A remote village works to bring its land back to life" }
+      food-and-agriculture: { value: 1, why: "Restored land helps the village survive drought" }
+
+  - name: Regreening Ethiopia's Highlands
+    land: Ethiopia
+    hex: 867ad9d8fffffff
+    films: ["nak-UUZnvPI"]
+    effects:
+      ecosystem-services: { value: 2, why: "Degraded land and forests are managed back to health" }
+      water-availability: { value: 2, why: "Land and water are managed together across landscapes" }
+      food-and-agriculture: { value: 2, why: "Sustainable land management supports food security" }
+      economy-and-wealth: { value: 1, why: "Aims at inclusive green growth for rural areas" }
+      climate-change-intensity: { value: 1, why: "Restored land helps address climate change" }
+
+  - name: Restoring Ecosystems
+    land: Ethiopia
+    hex: 86529b4efffffff
+    films: ["8f8Yqgj-TXg"]
+    site: "http://www.open.edu/openlearn/nature-environment/the-environment/hope-changing-climate"
+    effects:
+      water-availability: { value: 3, why: "Clear streams sprang up as the mountain regained cover" }
+      ecosystem-services: { value: 2, why: "Indigenous shrubs and trees are replanted with local people" }
+      community-and-resilence: { value: 1, why: "Local people take part in restoring their uplands" }
+
+  - name: The Miracle of Merere
+    land: Ethiopia
+    hex: 86529bc17ffffff
+    films: ["RLwVTCWZROY"]
+    effects:
+      ecosystem-services: { value: 2, why: "Barren land was turned green and fertile" }
+      community-and-resilence: { value: 2, why: "Local people did the restoration with their own labour" }
+      food-and-agriculture: { value: 1, why: "Land has become fertile again" }
+
+  - name: The Watershed Movement in Tigray
+    land: Ethiopia
+    hex: 865284047ffffff
+    films: ["J0EbeLpeaoQ"]
+    effects:
+      water-availability: { value: 3, why: "Watershed restoration has increased available water across the region" }
+      ecosystem-services: { value: 3, why: "Soils improved and vegetation cover grew several-fold" }
+      food-and-agriculture: { value: 3, why: "Farmland became more productive and grows more food" }
+      economy-and-wealth: { value: 2, why: "Poverty has fallen substantially" }
+      wellbeing: { value: 2, why: "Nutrition has improved" }
+      governance-and-institutions: { value: 1, why: "Regional and federal government chose watershed restoration" }
+
+  - name: High Nature Value Farmland
+    land: Europe
+    hex: 86396c597ffffff
+    films: ["iQuNhNVoFCI"]
+    site: "http://www.hnvlink.eu/innovations/"
+    effects:
+      ecosystem-services: { value: 2, why: "Low-intensity farming supports very high biodiversity" }
+      food-and-agriculture: { value: 2, why: "Keeps quality food coming from hard-to-farm land" }
+      cultural: { value: 1, why: "Carries farming heritage forward" }
+      economy-and-wealth: { value: 1, why: "Supports rural employment" }
+
+  - name: Farm Du Bec Hellouin
+    land: France
+    hex: 8618658dfffffff
+    films: ["10uIpeeLJ80", "HfNYyNNlBfc"]
+    site: "https://www.fermedubec.com"
+    effects:
+      food-and-agriculture: { value: 3, why: "Grows high yields on very small plots with regenerative methods" }
+      ecosystem-services: { value: 2, why: "Spare land is planted with trees, adding diverse habitat" }
+
+  - name: Pur Projet Agroforestry
+    land: France
+    hex: 861fb4667ffffff
+    films: ["aHD3G4fXm5o"]
+    site: "http://www.purprojet.com"
+    effects:
+      business-and-trade: { value: 2, why: "Helps companies invest in agroforestry within their supply chains" }
+      ecosystem-services: { value: 2, why: "Agroforestry projects help regenerate ecosystems" }
+      climate-change-intensity: { value: 1, why: "Tree projects support climate mitigation" }
+      economy-and-wealth: { value: 1, why: "Aims to support local livelihoods" }
+      food-and-agriculture: { value: 1, why: "Brings trees into farming" }
+
+  - name: A Growing Culture
+    land: Global
+    hex: 8644d9807ffffff
+    films: ["hvoYW3tLz6w", "TQ9pwdRCMQM", "NL6cc5raCbg"]
+    site: "http://www.agrowingculture.org"
+    effects:
+      food-and-agriculture: { value: 2, why: "Backs farmers in shaping their own food system" }
+      cultural: { value: 2, why: "Reframes how the world sees farmers" }
+      community-and-resilence: { value: 1, why: "Farmers learn and innovate from one another" }
+      governance-and-institutions: { value: 1, why: "Works to protect farmers' right to decide" }
+
+  - name: Decade of Ecosystem Restoration
+    land: Global
+    hex: 862a100d7ffffff
+    films: ["YnAeqzffr4w"]
+    site: "https://news.globallandscapesforum.org/32909/un-declares-2021-to-2030-decade-on-ecosystem-restoration/"
+    effects:
+      governance-and-institutions: { value: 2, why: "A UN mandate calls nations to back restoration" }
+      ecosystem-services: { value: 2, why: "Calls for restoring degraded forests, wetlands and waters" }
+      cultural: { value: 1, why: "Builds public demand for restoring nature" }
+      climate-change-intensity: { value: 1, why: "Restoration is promoted partly to address climate change" }
+
+  - name: Eden Reforestation Projects
+    land: Global
+    hex: 8629a1d97ffffff
+    films: ["0jySF5pmDJ0"]
+    site: "https://edenprojects.org/"
+    effects:
+      ecosystem-services: { value: 3, why: "Villagers plant over a million trees each month" }
+      economy-and-wealth: { value: 3, why: "Planting work gives villagers a fair and dependable income" }
+      wellbeing: { value: 2, why: "Families can afford food, schooling and medical care" }
+      climate-change-intensity: { value: 2, why: "Large-scale tree planting stores carbon" }
+      food-and-agriculture: { value: 1, why: "Restored land supports sustainable farming and fishing" }
+
+  - name: Facing Fire - Building Resiliency to Wildfire
+    land: Global
+    hex: 861299a87ffffff
+    films: ["9Wh8NWgV7Kc"]
+    site: "http://www.facingfirefilm.com"
+    effects:
+      community-and-resilence: { value: 1, why: "Explores how to live better with wildfire" }
+      ecosystem-services: { value: 1, why: "Explores managing fire-prone landscapes with fire" }
+      cultural: { value: 1, why: "Invites a shift from only fighting fire" }
+
+  - name: Global Fishing Watch
+    land: Global
+    hex: 862aae6f7ffffff
+    films: ["jgXOZG1DEck", "XvM3y1fpv3E"]
+    site: "http://globalfishingwatch.org"
+    effects:
+      ecosystem-services: { value: 2, why: "Public vessel tracking helps curb exploitation of sea life" }
+      governance-and-institutions: { value: 2, why: "Makes fishing activity visible near protected and national waters" }
+      food-and-agriculture: { value: 1, why: "Brings more openness to how the seas are fished" }
+
+  - name: Global Restoration Initiative
+    land: Global
+    hex: 862aa845fffffff
+    films: ["J7077absZfg"]
+    site: "http://www.wri.org/restoration"
+    effects:
+      governance-and-institutions: { value: 2, why: "Works with governments to mobilise restoration action" }
+      ecosystem-services: { value: 2, why: "Promotes restoring degraded forests and landscapes" }
+
+  - name: Green Up to Cool Down
+    land: Global
+    hex: 8629a1807ffffff
+    films: ["xVs1ULvsXKM"]
+    site: "https://news.mongabay.com/2019/10/85-million-initiative-to-scale-up-agroforestry-in-africa-announced/"
+    effects:
+      climate-change-intensity: { value: 2, why: "Pushes to scale up nature-based carbon capture" }
+      ecosystem-services: { value: 1, why: "Calls for greening landscapes, including through agroforestry" }
+      cultural: { value: 1, why: "Invites everyone to share knowledge and take part" }
+
+  - name: Groasis
+    land: Global
+    hex: 861fa49a7ffffff
+    films: ["rTQqLKFKd3c"]
+    site: "http://www.groasis.com/en"
+    effects:
+      water-availability: { value: 2, why: "Planting boxes grow trees and vegetables with much less water" }
+      food-and-agriculture: { value: 2, why: "Helps start orchards and vegetables in dry conditions" }
+      ecosystem-services: { value: 1, why: "Used to replant for ecosystem restoration" }
+
+  - name: Groundswell International
+    land: Global
+    hex: 862aa84efffffff
+    films: ["-W-fc2GpkhQ"]
+    site: "http://groundswellinternational.org"
+    effects:
+      food-and-agriculture: { value: 3, why: "Spreads agroecology so family farmers grow plentiful healthy food" }
+      community-and-resilence: { value: 2, why: "Strengthens rural communities and grassroots organisations" }
+      economy-and-wealth: { value: 2, why: "Helps family farmers raise household income" }
+      ecosystem-services: { value: 2, why: "Ecological farming regenerates soil and biodiversity" }
+      water-availability: { value: 1, why: "Farming practices help restore local water" }
+
+  - name: Healing Forest
+    land: Global
+    hex: 863da116fffffff
+    films: ["ISPQC1U73QE", "MOf4_nCHfgY", "Ldb9bkd0z-Y", "5a2Bk-852Z8", "C_232bxRQzE", "94Swm13p4bA"]
+    site: "https://filmkaar.com"
+    effects:
+      wellbeing: { value: 1, why: "Invites people to find restoration in wild places" }
+
+  - name: Holistic Management International
+    land: Global
+    hex: 8648d8847ffffff
+    films: ["yGLCb9Z6y7w", "mtQBoMoqc9U"]
+    site: "https://holisticmanagement.org"
+    effects:
+      food-and-agriculture: { value: 2, why: "Teaches grazing practices that build healthy soil" }
+      ecosystem-services: { value: 2, why: "Managed grazing aims to build biodiversity and land health" }
+      cultural: { value: 1, why: "Educates land users in a whole-system way of deciding" }
+      economy-and-wealth: { value: 1, why: "Aims to improve land users' financial sustainability" }
+
+  - name: Indigenous Rights and Knowledge in Conservation
+    land: Global
+    hex: 86194ec9fffffff
+    films: ["agQDKkueT-c"]
+    effects:
+      cultural: { value: 2, why: "Gives voice to Indigenous knowledge and leadership" }
+      governance-and-institutions: { value: 1, why: "Raises Indigenous rights within world conservation talks" }
+      ecosystem-services: { value: 1, why: "Links Indigenous leadership with caring for nature" }
+
+  - name: Inga Tree Alley Cropping
+    land: Global
+    hex: 862a88c5fffffff
+    films: ["LfhJhv7EV1c"]
+    site: "http://www.ingatree.org"
+    effects:
+      food-and-agriculture: { value: 3, why: "Keeps soil fertile so families harvest the same plot yearly" }
+      ecosystem-services: { value: 2, why: "Offers an alternative to clearing and burning rainforest" }
+      climate-change-intensity: { value: 2, why: "Avoids burning and stores carbon in trees and soil" }
+      economy-and-wealth: { value: 1, why: "Families can sell cash crops" }
+      energy-and-earth-resources: { value: 1, why: "Inga prunings supply firewood" }
+
+  - name: Justdiggit
+    land: Global
+    hex: 861969c9fffffff
+    films: ["F4Dj630AX3k", "x_WlcRyxsts", "H9zSiJHuWVs", "8pWGmHS7ONY"]
+    site: "https://justdiggit.org"
+    effects:
+      water-availability: { value: 2, why: "Captures rainwater to green dry land" }
+      ecosystem-services: { value: 2, why: "Restores vegetation and healthy ecosystems on dry ground" }
+      food-and-agriculture: { value: 2, why: "Introduces sustainable farming on restored land" }
+      climate-change-intensity: { value: 1, why: "Regreened land stores some carbon" }
+
+  - name: Living Building Challenge
+    land: Global
+    hex: 8628d542fffffff
+    films: ["urNPqusW3cs", "gSMecC6pcGo", "svg59BlEpVA"]
+    site: "https://living-future.org/lbc/"
+    effects:
+      habitat-and-infrastructure: { value: 3, why: "A demanding standard for regenerative buildings, used worldwide" }
+      energy-and-earth-resources: { value: 2, why: "Asks buildings to give more than they take" }
+      water-availability: { value: 1, why: "The standard asks buildings to care for water" }
+      wellbeing: { value: 1, why: "The standard covers healthy spaces for people" }
+
+  - name: Living Water Cities
+    land: Global
+    hex: 86192b3a7ffffff
+    films: ["_fnddBFc-5c"]
+    site: "http://www.biomatrixwater.com"
+    effects:
+      ecosystem-services: { value: 2, why: "Floating ecosystems bring biodiversity to urban waterways" }
+      habitat-and-infrastructure: { value: 1, why: "Adds green space to city waterfronts" }
+      wellbeing: { value: 1, why: "Brings health and beauty into city life" }
+
+  - name: Natural Farming
+    land: Global
+    hex: 864b6566fffffff
+    films: ["mEC_qqn6epg"]
+    site: "https://finalstraw.org/en/"
+    effects:
+      cultural: { value: 2, why: "Shares stories of living in harmony with the earth" }
+      food-and-agriculture: { value: 1, why: "Passes on insights from natural farmers" }
+
+  - name: OpenForests' explorer.land
+    land: Global
+    hex: 861fa50efffffff
+    films: ["s7PLn2pJjOc"]
+    site: "https://explorer.openforests.com"
+    effects:
+      cultural: { value: 1, why: "Maps help landscape projects tell their story" }
+      ecosystem-services: { value: 1, why: "Gives visibility to sustainable landscape projects" }
+
+  - name: "Planting Trees or Rewilding?"
+    land: Global
+    hex: 861f8ed97ffffff
+    films: ["WRgv4V1ZxN4", "EXkbdELr4EQ", "1MyHto5cwjI", "UnCc4Ny-E10"]
+    site: "https://www.economist.com/films/2019/09/18/climate-change-the-trouble-with-trees"
+    effects:
+      cultural: { value: 1, why: "Questions common assumptions about trees and climate" }
+
+  - name: Rain for Climate
+    land: Global
+    hex: 861e004dfffffff
+    films: ["OVW9IBvyXUc", "ZMeynYhzJr0"]
+    site: "https://www.rainforclimate.com"
+    effects:
+      water-availability: { value: 2, why: "Builds measures that keep rainwater in the land" }
+      climate-change-intensity: { value: 1, why: "Aims to cool local temperatures and steady weather" }
+      ecosystem-services: { value: 1, why: "Retained water supports living landscapes" }
+
+  - name: Regeneration International
+    land: Global
+    hex: 862709a6fffffff
+    films: ["ZyIIDYoA0jo"]
+    site: "https://regenerationinternational.org"
+    effects:
+      food-and-agriculture: { value: 2, why: "Promotes the shift to regenerative farming through partners" }
+      community-and-resilence: { value: 1, why: "Links partners and regional alliances to work together" }
+      climate-change-intensity: { value: 1, why: "Advocates land practices meant to restore climate stability" }
+      cultural: { value: 1, why: "Spreads a shared vision of regeneration" }
+
+  - name: Regenerative Cities
+    land: Global
+    hex: 8619420cfffffff
+    films: ["0kFxzQJaeME"]
+    site: "https://www.worldfuturecouncil.org/regenerative-cities/"
+    effects:
+      cultural: { value: 1, why: "Explains a regenerative way of thinking about cities" }
+      habitat-and-infrastructure: { value: 1, why: "Introduces ideas for how cities could be designed" }
+
+  - name: Regreening the Planet
+    land: Global
+    hex: 861969197ffffff
+    films: ["OC_Y1ZTZXQ4"]
+    effects:
+      ecosystem-services: { value: 2, why: "Shows degraded and desert land recovering" }
+      economy-and-wealth: { value: 1, why: "Shows how ecological recovery can bring economic growth" }
+      cultural: { value: 2, why: "Inspires people elsewhere to restore their land" }
+
+  - name: reNature Agroforestry
+    land: Global
+    hex: 861969537ffffff
+    films: ["mZ5n7IdtwOg"]
+    site: "https://renaturefoundation.nl"
+    effects:
+      food-and-agriculture: { value: 2, why: "Model farms grow many crops together and improve soil" }
+      ecosystem-services: { value: 2, why: "Aims to restore depleted land and biodiversity" }
+      business-and-trade: { value: 1, why: "Partners across sectors on mixed commodity production" }
+      economy-and-wealth: { value: 1, why: "Mixed production is meant to support local livelihoods" }
+
+  - name: Savory Institute
+    land: Global
+    hex: 862681a37ffffff
+    films: ["q7pI7IYaJLI", "yVxLQtSqvbQ", "vpTHi7O66pI", "xv588n0IXrc", "759mNb-KNoE", "NFAejg1PP8U", "EuvrA8ohSKw", "0zEnoTEom9U"]
+    site: "https://www.savory.global"
+    effects:
+      food-and-agriculture: { value: 2, why: "Promotes Holistic Management of grazed grasslands" }
+      ecosystem-services: { value: 2, why: "Aims to regenerate grassland soil and biodiversity" }
+      economy-and-wealth: { value: 1, why: "Seeks better economic wellbeing for grassland communities" }
+      climate-change-intensity: { value: 1, why: "Healthier grassland soils may hold more carbon" }
+
+  - name: Soil Carbon Restoration
+    land: Global
+    hex: 862a3231fffffff
+    films: ["S3rhjqzVrRc"]
+    site: "https://www.nofamass.org/carbon"
+    effects:
+      climate-change-intensity: { value: 2, why: "Shares ways to return carbon to soil and keep it there" }
+      food-and-agriculture: { value: 2, why: "Methods for healthier crops and more resilient farms" }
+      ecosystem-services: { value: 1, why: "Promotes living, healthier soil" }
+
+  - name: Soil Food Web
+    land: Global
+    hex: 8628f002fffffff
+    films: ["uAMniWJm2vo"]
+    site: "https://www.soilfoodweb.com"
+    effects:
+      ecosystem-services: { value: 3, why: "Restores living soil functions on farmland across six continents" }
+      food-and-agriculture: { value: 2, why: "Helps farmland grow from biologically healthy soil" }
+      cultural: { value: 1, why: "Courses teach ordinary people soil biology" }
+      economy-and-wealth: { value: 1, why: "Training opens a path to soil-based careers" }
+
+  - name: The Cultural Conservancy
+    land: Global
+    hex: 862830877ffffff
+    films: ["5d8FGQkEzBc"]
+    site: "http://www.nativeland.org"
+    effects:
+      cultural: { value: 2, why: "A native-led organisation working with communities on cultural heritage" }
+      community-and-resilence: { value: 1, why: "Collaborates with native and non-native communities" }
+
+  - name: Tree Communities
+    land: Global
+    hex: 862993427ffffff
+    films: ["N1RWBBcb5H8", "kjvBBWsNIgY", "s8V0IJ11CoE", "pwHyEz0qSnA", "2Zf6LE0HcFo", "Un2yBgIAxYs", "7kHZ0a_6TxY"]
+    site: "https://en.wikipedia.org/wiki/Pando_%28tree%29"
+    effects:
+      ecosystem-services: { value: 1, why: "Draws attention to trees" }
+
+  - name: Treesisters' Journey to a Billion Trees
+    land: Global
+    hex: 861958397ffffff
+    films: ["Q6TwEgWJl6w"]
+    site: "https://billiontrees.me"
+    effects:
+      ecosystem-services: { value: 2, why: "Campaign funds tree planting that rebuilds forests" }
+      climate-change-intensity: { value: 1, why: "New trees are meant to draw down carbon" }
+      community-and-resilence: { value: 1, why: "Gathers women around a shared planting aim" }
+      cultural: { value: 1, why: "Invites women to see themselves as a force for nature" }
+
+  - name: Unifying Fields
+    land: Global
+    hex: 86196ba37ffffff
+    films: ["KYyyaolTjpo", "90x_ez0OMdE", "VobdP-9OIzY"]
+    site: "https://unifyingfields.org"
+    effects:
+      cultural: { value: 1, why: "Joins science and older wisdom to renew ties with nature" }
+
+  - name: Vetiver Network
+    land: Global
+    hex: 86489c037ffffff
+    films: ["Cy9jz1zzkrs", "FzzB0G2_Aoc"]
+    site: "http://www.vetiver.org"
+    effects:
+      ecosystem-services: { value: 2, why: "Spreads vetiver grass planting, known for holding soil" }
+      habitat-and-infrastructure: { value: 2, why: "Promotes living grass hedges to protect slopes and built works" }
+      food-and-agriculture: { value: 2, why: "Promotes a grass system that supports farm productivity" }
+      water-availability: { value: 1, why: "Grass hedges slow runoff so more rain soaks in" }
+
+  - name: "Voices & Visions of Indigenous Terra Madre"
+    land: Global
+    hex: 863ce3a17ffffff
+    films: ["3V0FNtVCTWc"]
+    site: "http://www.nativeland.org"
+    effects:
+      cultural: { value: 2, why: "Shares Indigenous voices on food and biocultural knowledge" }
+      food-and-agriculture: { value: 1, why: "Peoples exchange strategies and resources on Indigenous food" }
+      community-and-resilence: { value: 1, why: "Connects Indigenous communities and their supporters" }
+
+  - name: "Asociación de Comunidades Forestales de Petén"
+    land: Guatemala
+    hex: 86452c707ffffff
+    site: "https://events.globallandscapesforum.org/bonn-2018/landscape-heroes/entry/668/"
+    effects:
+      governance-and-institutions: { value: 3, why: "Forest communities manage half a million hectares together" }
+      economy-and-wealth: { value: 3, why: "Timber, other forest products and tourism support members" }
+      ecosystem-services: { value: 3, why: "Community management keeps a large tropical forest standing" }
+      community-and-resilence: { value: 2, why: "Thirty organisations act together for their communities" }
+      climate-change-intensity: { value: 1, why: "Developed a climate mitigation project for the forest" }
+
+  - name: "Reserva de Biósfera Maya"
+    land: Guatemala
+    hex: 864528d4fffffff
+    films: ["QkLWkI4BYZA"]
+    site: "https://en.wikipedia.org/wiki/Maya_Biosphere_Reserve"
+    effects:
+      ecosystem-services: { value: 2, why: "Community concessions help conserve the forest" }
+      economy-and-wealth: { value: 2, why: "Forest products bring lasting income to communities" }
+      business-and-trade: { value: 2, why: "Timber, xate, ramón, gum and pepper are produced and traded" }
+      governance-and-institutions: { value: 2, why: "Forest is held through community concessions" }
+
+  - name: Reforesting Haiti
+    land: Haiti
+    hex: 864c8b79fffffff
+    films: ["b9yTVu8Iv3Y"]
+    effects:
+      ecosystem-services: { value: 2, why: "Replanting trees to counter deforestation and erosion" }
+      food-and-agriculture: { value: 1, why: "Reforestation aims to reverse falling farm yields" }
+      water-availability: { value: 1, why: "Tree cover is meant to reduce flooding and runoff" }
+
+  - name: Democracy
+    land: Haudenosaunee Confederacy
+    hex: 862ab4a67ffffff
+    films: ["QRzxFULuTz4", "D0elAQYLdfc", "Gs0EK1z9xhc", "2DofTnRhm5o", "V3gF7ULVrl4", "abafi0q74d0", "9iVziGHPhVw"]
+    site: "https://www.haudenosauneeconfederacy.com"
+    effects:
+      governance-and-institutions: { value: 3, why: "A long-standing confederacy with shared rules for decisions" }
+      cultural: { value: 2, why: "Wampum carries the founding story and its values" }
+      community-and-resilence: { value: 2, why: "The founding ended war and bound nations together" }
+
+  - name: Land Life Company
+    land: Holland
+    hex: 861969527ffffff
+    films: ["O870fmoc6pQ"]
+    site: "http://www.landlifecompany.com"
+    effects:
+      ecosystem-services: { value: 2, why: "Plants trees to restore degraded land" }
+      climate-change-intensity: { value: 1, why: "Restored tree cover can store carbon" }
+      business-and-trade: { value: 1, why: "A company offering restoration technology with global partners" }
+
+  - name: Tiny Forest
+    land: Holland
+    hex: 861969c97ffffff
+    films: ["MDSlft037gk"]
+    site: "https://www.nextnature.net/2017/11/eco-coin-award-shubhendu-sharma/"
+    effects:
+      ecosystem-services: { value: 2, why: "Creates small native forests that need little upkeep" }
+      climate-change-intensity: { value: 1, why: "Young native forests take up some carbon" }
+
+  - name: Inga Foundation
+    land: Honduras
+    hex: 86452250fffffff
+    films: ["ECHOLpVEcro", "LfhJhv7EV1c"]
+    site: "https://ingatree.org"
+    effects:
+      food-and-agriculture: { value: 3, why: "Inga alleys brought food security to 275 and more families" }
+      ecosystem-services: { value: 2, why: "Over three million trees planted, degraded land regenerated" }
+      climate-change-intensity: { value: 2, why: "Reports over 180,000 tons of carbon stored or avoided" }
+      economy-and-wealth: { value: 2, why: "Families farm without debt or bought chemicals" }
+      wellbeing: { value: 2, why: "Families who struggled to eat now have enough food" }
+
+  - name: Roots of Migration
+    land: Honduras
+    hex: 86452680fffffff
+    films: ["9YKNMOtv6fU"]
+    site: "https://www.treeswaterpeople.org/roots.html"
+    effects:
+      economy-and-wealth: { value: 2, why: "Ties conservation work to local livelihoods" }
+      community-and-resilence: { value: 2, why: "Helps families adapt to a changing climate" }
+      food-and-agriculture: { value: 1, why: "Offers farmer training" }
+      water-availability: { value: 1, why: "Adds water storage for families" }
+      ecosystem-services: { value: 1, why: "Tree nurseries near a biological reserve" }
+      wellbeing: { value: 1, why: "Clean cookstoves reduce smoke at home" }
+
+  - name: Hopi Raincatchers
+    land: Hopi Nation
+    hex: 8648c9417ffffff
+    films: ["2W-kg3IjQ58"]
+    site: "http://waterockl3c.com"
+    effects:
+      water-availability: { value: 3, why: "Stone structures guide rain into ponds, aquifers and wetlands" }
+      cultural: { value: 2, why: "Revives an Indigenous tradition of harvesting rain" }
+      food-and-agriculture: { value: 2, why: "Caught water irrigates farming and ranching" }
+      ecosystem-services: { value: 2, why: "Wetlands help wildlife return" }
+
+  - name: Afforesting Iceland
+    land: Iceland
+    hex: 8607405afffffff
+    films: ["-hgAf8awLmQ"]
+    site: "http://www.efi.int/portal/"
+    effects:
+      ecosystem-services: { value: 2, why: "Attends to seed genetics so new forests are resilient" }
+      cultural: { value: 1, why: "Tells the story of forestry on the island" }
+
+  - name: Regenerating Forests
+    land: Iceland
+    hex: 860742b07ffffff
+    films: ["pnRNdbqXu1I"]
+    site: "http://www.euforgen.org"
+    effects:
+      ecosystem-services: { value: 3, why: "Around 3 million seedlings planted a year to regrow forest" }
+      climate-change-intensity: { value: 1, why: "Growing forest takes up carbon" }
+
+  - name: A Commons Sense
+    land: India
+    hex: 863c814c7ffffff
+    films: ["c5Jxa2_mNP4"]
+    site: "http://www.agrowingculture.org"
+    effects:
+      food-and-agriculture: { value: 3, why: "Grows 920 rice varieties to keep and improve them" }
+      ecosystem-services: { value: 2, why: "Keeps crop diversity alive in the field" }
+      cultural: { value: 2, why: "Preserves knowledge of how local rice is grown" }
+
+  - name: Aanandaa Permaculture Farm
+    land: India
+    hex: 863d10d0fffffff
+    films: ["oCZ-t30aCeQ"]
+    site: "https://www.aanandaa.com"
+    effects:
+      food-and-agriculture: { value: 2, why: "A permaculture food forest grows healthy food" }
+      ecosystem-services: { value: 2, why: "Barren land now carries more than 4,500 trees" }
+      wellbeing: { value: 1, why: "Healthy food for the family" }
+
+  - name: Agroforestry in Araku
+    land: India
+    hex: 863c9028fffffff
+    films: ["qTTAljvFhzU"]
+    site: "http://www.livelihoods.eu/projects/naandi-india/"
+    effects:
+      ecosystem-services: { value: 3, why: "Over 10 million trees planted on degraded land" }
+      economy-and-wealth: { value: 3, why: "Adivasi farmers earn from shade-grown coffee sold abroad" }
+      food-and-agriculture: { value: 2, why: "Fruit and coffee trees, with a move to sustainable farming" }
+      climate-change-intensity: { value: 2, why: "Carbon-funded planting of millions of trees" }
+      business-and-trade: { value: 2, why: "Araku Coffee is sold in many countries" }
+
+  - name: Aranya Permaculture Farm
+    land: India
+    hex: 866084c17ffffff
+    films: ["XnTqhayGWrw"]
+    site: "https://permacultureindia.org/"
+    effects:
+      food-and-agriculture: { value: 2, why: "Forest farming as an alternative to chemical agriculture" }
+      ecosystem-services: { value: 2, why: "Barren land turned into a food forest" }
+      community-and-resilence: { value: 1, why: "Engages the surrounding community" }
+      cultural: { value: 1, why: "Teaches taking only what is needed from nature" }
+
+  - name: Aravali Institute of Management
+    land: India
+    hex: 863db48d7ffffff
+    films: ["NK4L2jrCFZ4"]
+    site: "http://www.thebetterindia.com/8030/aravali-institute-of-management-the-story-of-breathing-life-into-a-barren-land/"
+    effects:
+      water-availability: { value: 2, why: "Water harvesting fills lakes on a dry, salty campus" }
+      ecosystem-services: { value: 2, why: "Diverse plantations green saline land" }
+      habitat-and-infrastructure: { value: 2, why: "Tested building materials made construction possible on salty soil" }
+
+  - name: Aravalli Bio Diversity Park
+    land: India
+    hex: 863da1037ffffff
+    films: ["N5OuMbbT04Q"]
+    site: "https://healingforest.org"
+    effects:
+      ecosystem-services: { value: 3, why: "Abandoned quarries became a 380 acre biodiversity park" }
+      wellbeing: { value: 1, why: "A peaceful green place for city visitors" }
+      community-and-resilence: { value: 1, why: "A small citizen group carried the work for years" }
+
+  - name: Auroville
+    land: India
+    hex: 86618cb47ffffff
+    films: ["wcYL5Uya5MU"]
+    effects:
+      ecosystem-services: { value: 3, why: "Region-wide reforestation over fifty years" }
+      water-availability: { value: 3, why: "Check dams and replanting restore groundwater" }
+      habitat-and-infrastructure: { value: 2, why: "An eco-township with biological water treatment" }
+      economy-and-wealth: { value: 1, why: "Restoration has improved the local economy" }
+      community-and-resilence: { value: 2, why: "A settlement made more stable by its shared work" }
+
+  - name: Barren Land Into Luscious Forest
+    land: India
+    hex: 866093837ffffff
+    films: ["4qT9U0najU0"]
+    effects:
+      ecosystem-services: { value: 2, why: "Villagers revived 192 hectares and wildlife returned" }
+      economy-and-wealth: { value: 2, why: "The forest now brings villagers earnings" }
+      community-and-resilence: { value: 1, why: "Villagers restored the land themselves" }
+
+  - name: Cooperative, Sustainable Agriculture
+    land: India
+    hex: 863c85c5fffffff
+    films: ["z4Ws9emhVe4"]
+    site: "https://www.actionaidindia.org/india"
+    effects:
+      food-and-agriculture: { value: 2, why: "Women farm with organic fertiliser and pest control" }
+      economy-and-wealth: { value: 2, why: "Sustainable methods raise farmers' income" }
+      community-and-resilence: { value: 2, why: "A large women's collective works together" }
+      ecosystem-services: { value: 1, why: "Organic methods care for local ecology" }
+
+  - name: Creating a Forest in a Cold Desert
+    land: India
+    hex: 863d02597ffffff
+    films: ["-foEwcAu_zw"]
+    effects:
+      ecosystem-services: { value: 2, why: "A 65 hectare forest planted and tended in a cold desert" }
+
+  - name: Crowd Foresting
+    land: India
+    hex: 86602631fffffff
+    films: ["FfA2namCs7Y"]
+    site: "https://www.crowdforesting.org"
+    effects:
+      ecosystem-services: { value: 1, why: "Promotes micro-forests that people can plant anywhere" }
+      climate-change-intensity: { value: 1, why: "Small forests are meant to take up greenhouse gases" }
+      community-and-resilence: { value: 1, why: "A people-based planting movement" }
+
+  - name: Fishing Cat Conservancy's Mangrove Restoration
+    land: India
+    hex: 866198097ffffff
+    films: ["o2mflSgzxDU"]
+    site: "https://www.fishcat.org"
+    effects:
+      ecosystem-services: { value: 2, why: "Protects wildlife and restores mangrove habitat" }
+      cultural: { value: 2, why: "Teaches adults and children to take pride in local wildlife" }
+      economy-and-wealth: { value: 1, why: "Opens conservation as a way to earn a living" }
+      community-and-resilence: { value: 1, why: "Empowers locals as custodians of their ecosystem" }
+
+  - name: Food Sovereignty
+    land: India
+    hex: 8660a5157ffffff
+    films: ["a0Wp-5Mjs7Y"]
+    site: "http://www.timbaktu.org"
+    effects:
+      food-and-agriculture: { value: 2, why: "A village moved from chemical to organic farming" }
+      ecosystem-services: { value: 1, why: "Soil is coming back to life" }
+      cultural: { value: 1, why: "Explores farmers' bond with land and seed" }
+      community-and-resilence: { value: 1, why: "Farmers made the change together for food sovereignty" }
+
+  - name: Forest Man of Majuli
+    land: India
+    hex: 863cedc4fffffff
+    films: ["HkZDSqyE1do"]
+    effects:
+      ecosystem-services: { value: 3, why: "Decades of planting turned barren land into a large forest" }
+      climate-change-intensity: { value: 1, why: "The grown forest holds carbon" }
+      cultural: { value: 1, why: "His story shows what one person's care can do" }
+
+  - name: Foundation for Ecological Security
+    land: India
+    hex: 8642ce2cfffffff
+    films: ["mF4x6HTIYlM", "jyV9NQLqPhQ"]
+    site: "http://skoll.org/organization/foundation-for-ecological-security/"
+    effects:
+      governance-and-institutions: { value: 3, why: "Secured community rights to nearly 4 million acres" }
+      ecosystem-services: { value: 3, why: "Shared rules improve soil, water and biodiversity" }
+      economy-and-wealth: { value: 2, why: "Common land supports rural livelihoods" }
+      water-availability: { value: 2, why: "Managed commons have better water" }
+      food-and-agriculture: { value: 2, why: "Farm productivity has risen" }
+
+  - name: From Poverty to Permaculture
+    land: India
+    hex: 863cf2c47ffffff
+    films: ["KtHuIlfyJao"]
+    effects:
+      water-availability: { value: 3, why: "Water storage and groundwater restored across villages" }
+      food-and-agriculture: { value: 2, why: "Better food security for very poor households" }
+      economy-and-wealth: { value: 2, why: "Families can stay and earn instead of migrating" }
+      ecosystem-services: { value: 2, why: "Ecosystem restoration in tribal villages" }
+      community-and-resilence: { value: 2, why: "Villages can hold together on their own land" }
+
+  - name: Gurukula Botanical Sanctuary
+    land: India
+    hex: 866015a77ffffff
+    films: ["0eDLjzUNbrQ"]
+    site: "https://www.gbsanctuary.org"
+    effects:
+      ecosystem-services: { value: 3, why: "Some forty years of replanting brought forest diversity back" }
+      cultural: { value: 1, why: "Passes on the story of how the forest returned" }
+
+  - name: Hand-Planting a 300 Acre Forest
+    land: India
+    hex: 863cea62fffffff
+    films: ["yc31oNbLT20"]
+    site: "https://www.tripoto.com/trip/lone-man-plants-a-300-acre-forest-near-imphal-5d67930592b07"
+    effects:
+      ecosystem-services: { value: 3, why: "Eighteen years of replanting restored Punshilok forest" }
+      climate-change-intensity: { value: 1, why: "Regrown forest holds carbon" }
+
+  - name: Kareem Forest Park
+    land: India
+    hex: 8660024d7ffffff
+    films: ["KQ2V6E7ff-Q"]
+    site: "https://www.keralatourism.org/bekal/kareem-forest-kasargod.php"
+    effects:
+      ecosystem-services: { value: 2, why: "A 32 acre planted forest shelters birds and animals" }
+      cultural: { value: 1, why: "Students and visitors come to learn from it" }
+      wellbeing: { value: 1, why: "Grows and shares medicinal plants" }
+
+  - name: Lapodiya Water Harvesting
+    land: India
+    hex: 863db5237ffffff
+    films: ["I1Vt8oPCZiE"]
+    effects:
+      water-availability: { value: 3, why: "Revived rain harvesting keeps the village drought-proof" }
+      economy-and-wealth: { value: 2, why: "Harvested rain revived the village economy" }
+      community-and-resilence: { value: 2, why: "The village can better withstand drought" }
+      cultural: { value: 1, why: "Brings traditional water structures back into use" }
+
+  - name: Mangrove Restoration in the Sundarbans
+    land: India
+    hex: 863c89367ffffff
+    films: ["uA6j_-aEz7Q"]
+    site: "http://www.livelihoods.eu/projects/news-india/"
+    effects:
+      ecosystem-services: { value: 2, why: "Planting mangroves that shelter fish and shellfish" }
+      habitat-and-infrastructure: { value: 2, why: "Mangroves strengthen embankments protecting homes and farms" }
+      community-and-resilence: { value: 2, why: "Local communities restore their own flood defence" }
+      climate-change-intensity: { value: 1, why: "Growing mangroves store carbon" }
+      economy-and-wealth: { value: 1, why: "Returning fisheries are expected to add income" }
+
+  - name: Miracle Water Village
+    land: India
+    hex: 86608e7b7ffffff
+    films: ["9hmkgn0nBgk", "H53Od0tvoXI"]
+    effects:
+      water-availability: { value: 3, why: "Village-wide rain harvesting over twenty years" }
+      food-and-agriculture: { value: 3, why: "Harvests went from failing to plentiful" }
+      economy-and-wealth: { value: 3, why: "Dairy cooperatives and farming raised village incomes" }
+      community-and-resilence: { value: 2, why: "The whole village acted together against drought" }
+      governance-and-institutions: { value: 1, why: "Villagers designed shared management of their water" }
+
+  - name: Miyawaki Afforestation Program
+    land: India
+    hex: 86602631fffffff
+    films: ["10THrUUIwZ0"]
+    site: "https://siruthuli.com/miyawaki-method-of-creating-forest/"
+    effects:
+      ecosystem-services: { value: 1, why: "Planted a dense Miyawaki forest in the city" }
+
+  - name: Natural Farming
+    land: India
+    hex: 8642495afffffff
+    films: ["7sLChf05_JI"]
+    site: "https://www.facebook.com/thesourceproject"
+    effects:
+      food-and-agriculture: { value: 2, why: "A lifeless plot became a productive organic farm" }
+      economy-and-wealth: { value: 2, why: "A debt-ridden farm became profitable" }
+      cultural: { value: 1, why: "Farms by principles rooted in Sikh teaching" }
+      ecosystem-services: { value: 1, why: "Works with insects, plants and animals" }
+      wellbeing: { value: 1, why: "Provides healthy food in a healthier setting" }
+
+  - name: Navadarshanam Community
+    land: India
+    hex: 866014d8fffffff
+    films: ["WCBkzuT_H1I"]
+    site: "http://navadarshanam.org/"
+    effects:
+      ecosystem-services: { value: 2, why: "Decades of reforestation around the community" }
+      water-availability: { value: 2, why: "Regrown forest has affected the water table" }
+
+  - name: Navdanya Biodiversity Farm
+    land: India
+    hex: 863d10677ffffff
+    films: ["KKanFBrlhrs", "ws-nbQnFmPs"]
+    site: "http://www.navdanya.org"
+    effects:
+      food-and-agriculture: { value: 3, why: "Community seed banks and farmer training across India" }
+      ecosystem-services: { value: 2, why: "Seed saving protects biological diversity" }
+      cultural: { value: 2, why: "Keeps seed knowledge and treats seed as a commons" }
+      business-and-trade: { value: 2, why: "Helped set up a fair trade organic marketing network" }
+      economy-and-wealth: { value: 1, why: "Direct marketing supports organic producers" }
+
+  - name: Planting 50 Million Trees in One Day
+    land: India
+    hex: 863d8b127ffffff
+    films: ["uS438Tu4NvE"]
+    site: "http://news.nationalgeographic.com/2016/07/india-plants-50-million-trees-uttar-pradesh-reforestation/"
+    effects:
+      ecosystem-services: { value: 2, why: "49 million saplings planted at thousands of sites" }
+      climate-change-intensity: { value: 1, why: "Part of a forest pledge made for climate goals" }
+      community-and-resilence: { value: 1, why: "Hundreds of thousands of residents planted together" }
+
+  - name: Planting 66 Million Trees in 12 hours
+    land: India
+    hex: 863d9b0cfffffff
+    films: ["psX3-Z5H_IU", "jqdOkXQngw8"]
+    site: "http://www.independent.co.uk/news/world/asia/india-plant-66-million-trees-12-hours-environment-campaign-madhya-pradesh-global-warming-climate-a7820416.html"
+    effects:
+      ecosystem-services: { value: 2, why: "Volunteers planted saplings along the Narmada river" }
+      climate-change-intensity: { value: 1, why: "Surviving saplings will take up carbon" }
+      community-and-resilence: { value: 1, why: "About 1.5 million people joined in" }
+
+  - name: Protecting Rice Biodiversity
+    land: India
+    hex: 863c814c7ffffff
+    films: ["c5Jxa2_mNP4", "Gl7uKiWgiDc", "Guoe32mtAnk"]
+    site: "http://cintdis.org"
+    effects:
+      food-and-agriculture: { value: 2, why: "A seed bank keeps rare rice varieties available" }
+      ecosystem-services: { value: 2, why: "Guards genetic variety in rice" }
+      cultural: { value: 1, why: "Protects village heritage tied to local rice" }
+
+  - name: Rejuvenated Lakes in Bangalore
+    land: India
+    hex: 8661892d7ffffff
+    films: ["XjEERqAE7-4", "Ri8OFdE83qs"]
+    site: "http://www.vikalpsangam.org/article/saving-doddagubbi-kere/"
+    effects:
+      water-availability: { value: 2, why: "A resident revived a small rain-fed lake" }
+      ecosystem-services: { value: 2, why: "Native species returned after invasive trees were cut" }
+
+  - name: Sadhana Forest
+    land: India
+    hex: 86618cb6fffffff
+    films: ["wwI7xj31Mto"]
+    site: "https://en.wikipedia.org/wiki/Sadhana_Forest"
+    effects:
+      ecosystem-services: { value: 2, why: "Reforestation at sites in India, Haiti and Kenya" }
+      water-availability: { value: 2, why: "Water conservation alongside tree planting" }
+      cultural: { value: 2, why: "Teaches volunteers and locals sustainable living" }
+      community-and-resilence: { value: 1, why: "Volunteers and local people work together" }
+
+  - name: Sai Sanctuary - Nursing a Forest Back to Life
+    land: India
+    hex: 866015327ffffff
+    films: ["Lk9fpESv3Iw"]
+    site: "http://saisanctuary.com"
+    effects:
+      ecosystem-services: { value: 3, why: "300 acres of old plantations now native forest and sanctuary" }
+      climate-change-intensity: { value: 1, why: "Regrown forest holds carbon" }
+
+  - name: Sambhav Food Forest
+    land: India
+    hex: 863c8344fffffff
+    films: ["C08FAa-Vlj0"]
+    site: "https://www.facebook.com/sambhavorissa"
+    effects:
+      ecosystem-services: { value: 2, why: "Degraded land has grown back into lush forest" }
+      food-and-agriculture: { value: 3, why: "Grows organically and keeps nearly 800 traditional seed varieties" }
+      cultural: { value: 1, why: "Keeps traditional varieties in living use" }
+
+  - name: Seeds of Life
+    land: India
+    hex: 863c82427ffffff
+    films: ["rK4-s-_eLVg"]
+    site: "https://www.videovolunteers.org/seeds-of-life-a-quiet-revolution-is-underway-at-the-foothills-of-niyamgiri/"
+    effects:
+      food-and-agriculture: { value: 2, why: "Mixed organic farming from traditional seeds has returned" }
+      cultural: { value: 2, why: "An Indigenous community takes up its own farming ways again" }
+      ecosystem-services: { value: 1, why: "Nearby forests benefit from the way of farming" }
+      economy-and-wealth: { value: 1, why: "Farming at home answers the pressure to migrate for work" }
+
+  - name: Sikkim, The First Organic State
+    land: India
+    hex: 863c0ac27ffffff
+    films: ["Qpz0bR0Sn6s", "AVi8aSPypZs", "hAd7EPiL3f0"]
+    site: "https://www.healthyfoodhouse.com/indian-state-banishes-all-pesticides-watches-both-wildlife-and-tourism-flourish/"
+    effects:
+      food-and-agriculture: { value: 3, why: "All farmland in the state is certified organic" }
+      governance-and-institutions: { value: 2, why: "Organic farming adopted across a whole state" }
+      ecosystem-services: { value: 1, why: "Farming without synthetic inputs is easier on soil life" }
+
+  - name: Water Fields
+    land: India
+    hex: 863d9624fffffff
+    films: ["3LHe9I6QPu8"]
+    effects:
+      water-availability: { value: 1, why: "Shows rainwater harvesting as a way to hold water" }
+
+  - name: Water Harvesting and River Restoration
+    land: India
+    hex: 863da2acfffffff
+    films: ["unsKMjdvVOs", "PPSilRi0G50", "N-qlyXE8KFc"]
+    site: "http://www.theflowpartnership.org"
+    effects:
+      water-availability: { value: 3, why: "Village water harvesting recharges groundwater and revives rivers" }
+      community-and-resilence: { value: 2, why: "Villagers gain local means to secure their own water" }
+      ecosystem-services: { value: 1, why: "Ecological research and land work restore the landscape" }
+      wellbeing: { value: 1, why: "Works to bring people clean water" }
+
+  - name: Water Harvesting in Velu
+    land: India
+    hex: 866088cc7ffffff
+    films: ["jDMnbeW3F8A"]
+    effects:
+      water-availability: { value: 3, why: "Village-built structures divert water and recharge groundwater" }
+      community-and-resilence: { value: 3, why: "Villagers built water works together in a 45 day competition" }
+      economy-and-wealth: { value: 2, why: "Village livelihoods and economy improved" }
+      ecosystem-services: { value: 1, why: "Watershed ecology and stability improved" }
+
+  - name: Biorock coral reef restoration
+    land: Indonesia
+    hex: 8668c8b37ffffff
+    films: ["QbVhrX2zBQs"]
+    site: "http://www.biorock-indonesia.com"
+    effects:
+      ecosystem-services: { value: 2, why: "Helps community groups restore coral reefs" }
+      community-and-resilence: { value: 1, why: "Trains and mentors local organisations to do the work" }
+      economy-and-wealth: { value: 1, why: "Helps areas develop around healthier reefs" }
+
+  - name: Coral Survival On Biorock Reefs
+    land: Indonesia
+    hex: 8695a5d17ffffff
+    films: ["OpqS5nBeAc0"]
+    site: "http://www.globalcoral.org"
+    effects:
+      ecosystem-services: { value: 3, why: "Helps corals and other marine life survive and recover" }
+      habitat-and-infrastructure: { value: 1, why: "Grows marine structures that help regrow eroded beaches" }
+
+  - name: Mangrove Action Project
+    land: Indonesia
+    hex: 86950081fffffff
+    films: ["UcUwYZ9CI0A"]
+    site: "http://mangroveactionproject.org"
+    effects:
+      ecosystem-services: { value: 3, why: "Works worldwide to protect and restore mangrove forests" }
+      community-and-resilence: { value: 1, why: "Supports coastal communities in managing their own shores" }
+      climate-change-intensity: { value: 1, why: "Protects coastal forests that store carbon" }
+      cultural: { value: 1, why: "Teaches why mangrove forests matter" }
+
+  - name: Mangrove Restoration
+    land: Indonesia
+    hex: 866509cb7ffffff
+    films: ["YzzwGS0BijY"]
+    site: "http://www.livelihoods.eu/projects/yagasu-indonesia/"
+    effects:
+      ecosystem-services: { value: 3, why: "Coastal mangroves replanted across thousands of hectares" }
+      economy-and-wealth: { value: 2, why: "Mangroves support new sources of village income" }
+      food-and-agriculture: { value: 1, why: "Mangroves and aquaculture help feed coastal villages" }
+      community-and-resilence: { value: 2, why: "Coastal villages restore the shelter that protects them" }
+      climate-change-intensity: { value: 1, why: "New mangroves take up carbon" }
+
+  - name: Manta Reef Restoration Project
+    land: Indonesia
+    hex: 868db4977ffffff
+    films: ["i7iauqax8mI", "7tYfvp7nXSE"]
+    effects:
+      ecosystem-services: { value: 2, why: "Coral reef restoration installed off the island" }
+      cultural: { value: 2, why: "A self-guided snorkel trail teaches marine conservation" }
+
+  - name: Saving the Reef with Biorock
+    land: Indonesia
+    hex: 868db5327ffffff
+    films: ["MhlyNM74nF8", "Rx8TV9Kd0ns"]
+    effects:
+      ecosystem-services: { value: 2, why: "Corals grow again on low-current reef structures" }
+      economy-and-wealth: { value: 1, why: "Divers are drawn to the restored reef" }
+      community-and-resilence: { value: 1, why: "Local people take part in saving the reef" }
+
+  - name: The Village Hub
+    land: Indonesia
+    hex: 8668c81afffffff
+    films: ["Iog6kX6fuqs", "xtWp84htc18", "3vfuCPFb8wk"]
+    site: "http://masarang.nl/en/projects/the-village-hub/"
+    effects:
+      energy-and-earth-resources: { value: 2, why: "Heat and organic waste are fed back into production" }
+      business-and-trade: { value: 2, why: "A village-scale mini-factory makes palm sugar" }
+      economy-and-wealth: { value: 1, why: "Adds local value to sap from the sugar palm" }
+
+  - name: High Nature Value farmland in The Burren
+    land: Ireland
+    hex: 8619526e7ffffff
+    films: ["iTYC3EUeU2w"]
+    site: "http://www.hnvlink.eu/innovations/the-burren-ireland/"
+    effects:
+      ecosystem-services: { value: 2, why: "Farmers maintain biodiversity through how they farm" }
+      food-and-agriculture: { value: 2, why: "Explores support for high nature value farming" }
+      governance-and-institutions: { value: 1, why: "Looks at the support farmers need to keep this up" }
+
+  - name: Coral Reforestation
+    land: Israel
+    hex: 863e68897ffffff
+    films: ["2xrcUf2ktzo"]
+    effects:
+      ecosystem-services: { value: 2, why: "Rescued coral fragments form a new reef habitat" }
+      cultural: { value: 1, why: "Adds knowledge on coral growth and fish gathering" }
+
+  - name: Growing Forests in the Desert
+    land: Israel
+    hex: 862db2d77ffffff
+    films: ["eK0nEV5dWBA"]
+    site: "http://www.kkl-jnf.org/forestry-and-ecology/rehabilitating-forests/"
+    effects:
+      ecosystem-services: { value: 2, why: "Tree planting in dry land" }
+      climate-change-intensity: { value: 1, why: "Added trees take up some carbon" }
+
+  - name: Kibbutz
+    land: Israel
+    hex: 862db026fffffff
+    films: ["kbFSpfSUfKQ"]
+    site: "https://en.wikipedia.org/wiki/Kibbutz"
+    effects:
+      food-and-agriculture: { value: 2, why: "Crops and orchards grown in desert, rock and swamp land" }
+      community-and-resilence: { value: 1, why: "Shared work on kibbutzim underpins the farming" }
+      economy-and-wealth: { value: 1, why: "Communal farms provide shared livelihoods" }
+
+  - name: Project Wadi Attir
+    land: Israel
+    hex: 862db2997ffffff
+    films: ["_OE2jhANQHo", "i6L1OCx174I", "U1GzJsdVMyk"]
+    site: "http://www.sustainabilitylabs.org/ecosystem-restoration/"
+    effects:
+      food-and-agriculture: { value: 2, why: "A model sustainable farm in the Negev desert" }
+      cultural: { value: 2, why: "Builds on Bedouin values and know-how" }
+      community-and-resilence: { value: 2, why: "Led by a Bedouin community" }
+
+  - name: Creating Forests to Reduce Tsunami Damage
+    land: Japan
+    hex: 862e75107ffffff
+    films: ["dnfv28tIWbE"]
+    site: "https://www.reforestaction.com/en/blog/akira-miyawaki-creator-primary-forests"
+    effects:
+      ecosystem-services: { value: 3, why: "Dense native forests restored on damaged soils" }
+      climate-change-intensity: { value: 1, why: "Fast, dense planting takes up carbon" }
+      community-and-resilence: { value: 1, why: "Forests help buffer places against disaster damage" }
+
+  - name: Greening the Desert
+    land: Jordan
+    hex: 863e68ba7ffffff
+    films: ["ycLbO02lb7w", "FxdJU1qwK50", "yI9wMtTvWps", "uYk21PLKGgg", "EFFFt6G6YNU"]
+    site: "http://permaculturenews.org/2014/02/01/desert-oasis-4-years-jordan/"
+    effects:
+      food-and-agriculture: { value: 2, why: "A desert farm grows food using old and new techniques" }
+      cultural: { value: 1, why: "Keeps ancient farming techniques in use" }
+
+  - name: Dadaab Refugee Camp Permaculture Systems
+    land: Kenya
+    hex: 867a73c07ffffff
+    films: ["t_auGW-IcKI"]
+    site: "https://www.permaculturenews.org/2021/06/06/permaculture-systems-at-dadaab-refugee-camp/"
+    effects:
+      food-and-agriculture: { value: 2, why: "Food forests and small gardens for refugees and hosts" }
+      community-and-resilence: { value: 2, why: "Builds resilience for refugees and the host community" }
+      water-availability: { value: 1, why: "Swales and reuse of waste water stretch scarce water" }
+      economy-and-wealth: { value: 1, why: "Develops crop markets and teaches new skills" }
+      wellbeing: { value: 2, why: "Aims to improve food security in the camp" }
+
+  - name: East African Hydrologic Corridor
+    land: Kenya
+    hex: 867a60b4fffffff
+    films: ["bu6WAISdcBY", "vlgeKRoQsXI"]
+    site: "https://justdiggit.org/projects"
+    effects:
+      ecosystem-services: { value: 3, why: "Degraded land re-greened over large areas" }
+      water-availability: { value: 3, why: "Rainwater harvesting restores the local water cycle" }
+      climate-change-intensity: { value: 1, why: "Returning vegetation helps cool and store carbon" }
+
+  - name: Green Belt Movement
+    land: Kenya
+    hex: 867a6e55fffffff
+    films: ["BQU7JOxkGvo"]
+    site: "http://www.greenbeltmovement.org"
+    effects:
+      ecosystem-services: { value: 3, why: "Women have planted tens of millions of trees" }
+      economy-and-wealth: { value: 2, why: "Tree work and trades bring women income" }
+      community-and-resilence: { value: 3, why: "Organises rural women to act together" }
+      climate-change-intensity: { value: 2, why: "Large-scale tree planting draws down carbon" }
+      cultural: { value: 2, why: "Training and organising strengthen women's standing" }
+
+  - name: Karibu Bomanomo
+    land: Kenya
+    hex: 867a68417ffffff
+    films: ["TEBelPUM8tA"]
+    site: "https://www.bomanoma.com/"
+    effects:
+      food-and-agriculture: { value: 1, why: "A small homestead practises regenerative agriculture" }
+      habitat-and-infrastructure: { value: 1, why: "Built an off-grid homestead" }
+      energy-and-earth-resources: { value: 1, why: "The homestead runs off the grid" }
+      cultural: { value: 2, why: "Joins nomadic culture with new ways and backs girls' education" }
+
+  - name: Laikipia Permaculture Center
+    land: Kenya
+    hex: 867a41d07ffffff
+    films: ["YRAjR86WW9Q"]
+    site: "http://pri-kenya.org/?page_id=227"
+    effects:
+      food-and-agriculture: { value: 2, why: "Practises and teaches permaculture on degraded land" }
+      economy-and-wealth: { value: 2, why: "Aloe partnership gives women's groups a buyer" }
+      business-and-trade: { value: 1, why: "Links local aloe growers with a cosmetics company" }
+      ecosystem-services: { value: 1, why: "Works to bring degraded land back" }
+      community-and-resilence: { value: 1, why: "Works alongside local women's groups" }
+
+  - name: Northern Rangelands Trust
+    land: Kenya
+    hex: 867a40aa7ffffff
+    films: ["we-U_QBssvQ", "mxY7hXHN984"]
+    effects:
+      governance-and-institutions: { value: 3, why: "Community conservancies put Indigenous people in charge of land" }
+      ecosystem-services: { value: 2, why: "Protects wildlife and restores degraded pasture" }
+      economy-and-wealth: { value: 2, why: "New income streams fund local services" }
+      community-and-resilence: { value: 2, why: "Helps ease conflict and build stability among herders" }
+      food-and-agriculture: { value: 1, why: "Supports sustainable livestock keeping" }
+      wellbeing: { value: 1, why: "Income helps build health and education services" }
+
+  - name: Rainwater Harvesting
+    land: Kenya
+    hex: 867a5c567ffffff
+    films: ["Vl_afnV1E1A"]
+    site: "https://www.caritas.ch/en/what-we-do/worldwide/country-programmes/country-programme-of-kenya.html"
+    effects:
+      water-availability: { value: 2, why: "Rock catchments store rain for the dry season" }
+      habitat-and-infrastructure: { value: 2, why: "Three catchment and tank systems built with communities" }
+      wellbeing: { value: 2, why: "Safer drinking water for about 3,500 people" }
+      community-and-resilence: { value: 1, why: "Built together with local communities" }
+
+  - name: Blue Ventures
+    land: Madagascar
+    hex: 86a39db5fffffff
+    films: ["RazdsvYHfEQ", "LIZXcmWOR5o"]
+    site: "http://www.dw.com/en/what-do-fishing-and-family-planning-have-in-common/a-36826151"
+    effects:
+      ecosystem-services: { value: 3, why: "Temporary closures let fisheries and marine life recover" }
+      governance-and-institutions: { value: 2, why: "Local committees manage and conserve marine resources" }
+      economy-and-wealth: { value: 2, why: "Bigger catches raised fishing incomes" }
+      food-and-agriculture: { value: 2, why: "Managed fishing grounds yield more seafood" }
+      wellbeing: { value: 2, why: "Brings health and family planning services to coastal people" }
+
+  - name: Project Moringa
+    land: Madagascar
+    hex: 86a2a575fffffff
+    films: ["WL2iL8x5DNU"]
+    site: "http://www.madagascar.co.uk/projects/moringa.htm"
+    effects:
+      food-and-agriculture: { value: 1, why: "Promotes moringa as a hardy, nourishing tree crop" }
+      ecosystem-services: { value: 1, why: "Offers alternatives that ease pressure on forests" }
+      wellbeing: { value: 1, why: "Moringa adds nutrition to local diets" }
+
+  - name: Using Trees to Save Lives
+    land: Madagascar
+    hex: 86a2356c7ffffff
+    films: ["Y8swl--QWJ4"]
+    site: "https://edenprojects.org/truevillage/"
+    effects:
+      ecosystem-services: { value: 3, why: "Over a million trees planted each month across three countries" }
+      economy-and-wealth: { value: 3, why: "Employs villagers for a fair and dependable income" }
+      wellbeing: { value: 2, why: "Families can better afford food, schooling and medical care" }
+      climate-change-intensity: { value: 2, why: "Large-scale reforestation draws down carbon" }
+
+  - name: Ejido Verde
+    land: Mexico
+    hex: 8649857b7ffffff
+    films: ["7jUVGDw0atI", "Gl0H5_JGs70", "xNnSRp3TFNQ", "U3x-MQzjS0E"]
+    site: "https://craftsmanship.net/when-indigenous-women-win/"
+    effects:
+      ecosystem-services: { value: 2, why: "Restores degraded land with pine plantations" }
+      economy-and-wealth: { value: 3, why: "Loans and a fair price for resin give families income" }
+      business-and-trade: { value: 2, why: "Builds a resin supply chain with guaranteed fair prices" }
+      governance-and-institutions: { value: 1, why: "Trains communities in forest decision making" }
+      climate-change-intensity: { value: 1, why: "New forests store carbon" }
+
+  - name: Greening the Chihuahuan Desert
+    land: Mexico
+    hex: 8648c6897ffffff
+    films: ["H1xEvMTnKDo"]
+    site: "http://www.pasticultoresdeldesierto.com/"
+    effects:
+      ecosystem-services: { value: 3, why: "Planned grazing brings native grasslands back" }
+      water-availability: { value: 2, why: "Covered soil catches rain and recharges aquifers" }
+      food-and-agriculture: { value: 2, why: "Grazing managed to rebuild soil on ranchland" }
+      climate-change-intensity: { value: 2, why: "Recovering grassland soil stores carbon" }
+
+  - name: Intensive Silvopasture
+    land: Mexico
+    hex: 8649968cfffffff
+    films: ["SOIdYKWyZ88", "VbBxkOGN6fE"]
+    site: "http://civileats.com/2016/03/16/how-carbon-farming-reverse-climate-change-eric-toensmeier/"
+    effects:
+      food-and-agriculture: { value: 2, why: "Grazes livestock among fodder trees and makes its own food" }
+      climate-change-intensity: { value: 2, why: "Silvopasture stores carbon in trees and soil" }
+      ecosystem-services: { value: 2, why: "Native trees reforest overgrazed land" }
+      cultural: { value: 1, why: "Carbon farming trainings share the practice with farmers" }
+
+  - name: "Mexico City’s Hidden Rivers"
+    land: Mexico
+    hex: 864995b87ffffff
+    films: ["hGH1mbR5544"]
+    effects:
+      water-availability: { value: 1, why: "Proposes uncovering a river buried under a highway" }
+
+  - name: Reforestation and Water Protection
+    land: Mexico
+    hex: 866d20a5fffffff
+    films: ["lhlbfvPPEFI"]
+    site: "http://www.dw.com/en/climate-mexico-reforestation-and-water-protection/av-16427009"
+    effects:
+      ecosystem-services: { value: 1, why: "Promotes long-term protection measures, including reforestation" }
+      water-availability: { value: 1, why: "Works on water protection amid longer droughts" }
+      community-and-resilence: { value: 1, why: "Helps farming communities adapt to floods and drought" }
+
+  - name: Restoring Chihuahuan Desert Grasslands
+    land: Mexico
+    hex: 8648f0ce7ffffff
+    films: ["XsmoJsRWK0Q", "XEl6MoxPg-0"]
+    site: "http://www.birdconservancy.org/what-we-do/international/chihuahuan-grasslands/"
+    effects:
+      ecosystem-services: { value: 2, why: "Restores winter habitat for grassland birds" }
+      food-and-agriculture: { value: 1, why: "Helps keep working ranches viable through managed grazing" }
+      community-and-resilence: { value: 1, why: "Works with ranchers and ejidos on their own land" }
+
+  - name: "Vía Orgánica"
+    land: Mexico
+    hex: 864983037ffffff
+    films: ["MDJ2JFWj4pg"]
+    site: "https://viaorganica.org"
+    effects:
+      food-and-agriculture: { value: 2, why: "Teaches farmers to grow without chemicals" }
+      ecosystem-services: { value: 1, why: "Practices that build soil health and biodiversity" }
+      wellbeing: { value: 1, why: "Aims for more nutritious crops" }
+      cultural: { value: 1, why: "Spreads knowledge of regenerative farming" }
+
+  - name: Making the Desert Bloom
+    land: Morocco
+    hex: 86398a137ffffff
+    films: ["PEg9jgV6sI4"]
+    site: "http://www.voanews.com/a/moroccan-villagers-make-their-desert-bloom---78890362/416306.html"
+    effects:
+      food-and-agriculture: { value: 2, why: "Villagers run an organic farm at the desert edge" }
+      community-and-resilence: { value: 2, why: "Poor villagers set up a community farm together" }
+
+  - name: Farmer Managed Natural Regeneration
+    land: Niger
+    hex: 86580165fffffff
+    films: ["afjVaehQRxg", "0xF27ROVrbg", "ri-kfh35PB4", "pTXEYXrEdmI", "4Lm2shj6DLw"]
+    site: "https://events.globallandscapesforum.org/bonn-2018/landscape-heroes/entry/654/"
+    effects:
+      ecosystem-services: { value: 3, why: "Farmers regrow trees to counter deforestation and desert spread" }
+      food-and-agriculture: { value: 2, why: "Regrown trees help farmland stay productive" }
+      community-and-resilence: { value: 2, why: "Equips farmers to manage their own environment" }
+      climate-change-intensity: { value: 1, why: "Regrown trees take up carbon" }
+
+  - name: Re-Greening in Niger
+    land: Niger
+    hex: 86580882fffffff
+    films: ["tBv7_K0PtZo"]
+    effects:
+      food-and-agriculture: { value: 2, why: "Vegetables, cereals and trees grow in sandy soil" }
+      ecosystem-services: { value: 2, why: "Land at the Sahara's edge is green with trees" }
+      water-availability: { value: 2, why: "Soil and water conservation holds rain in the land" }
+
+  - name: Polar Permaculture Solutions
+    land: Norway
+    hex: 860153b8fffffff
+    films: ["qJP92Iq4CPo", "hvyjhvp1St4"]
+    site: "https://www.forbes.com/sites/davidnikel/2019/04/13/achieving-the-impossible-growing-food-in-the-high-arctic/"
+    effects:
+      food-and-agriculture: { value: 1, why: "Grows vegetables locally in the Arctic" }
+      community-and-resilence: { value: 1, why: "Adds some local food supply on a remote island" }
+
+  - name: Oglala Lakota Cultural Economic Revitalization Initiative (OLCERI)
+    land: Oglala Lakota Nation
+    hex: 862612887ffffff
+    films: ["g9JYtjUsqbg", "EVMXT5nGlkA"]
+    site: "https://cometolife.com/indigenous-led-permaculture-movement-brings-resilience-and-food-to-the-pine-ride-reservation/"
+    effects:
+      cultural: { value: 2, why: "Draws on ancestral knowledge for cultural revival" }
+      community-and-resilence: { value: 2, why: "Lakota-led projects aim at self-reliance" }
+      food-and-agriculture: { value: 2, why: "Works towards food sovereignty through permaculture" }
+      habitat-and-infrastructure: { value: 1, why: "Addresses housing on the reservation" }
+      economy-and-wealth: { value: 1, why: "Aims at economic independence and less poverty" }
+
+  - name: Billion Tree Tsunami
+    land: Pakistan
+    hex: 86209e05fffffff
+    films: ["1CdDagal10A"]
+    site: "https://www.iucn.org/news/forests/201708/pakistan%E2%80%99s-billion-tree-tsunami-restores-350000-hectares-forests-and-degraded-land-surpass-bonn-challenge-commitment"
+    effects:
+      ecosystem-services: { value: 3, why: "Trees restored and planted on 350,000 hectares" }
+      climate-change-intensity: { value: 2, why: "Large-scale forest planting draws down carbon" }
+      governance-and-institutions: { value: 1, why: "A large forest restoration programme in one province" }
+
+  - name: "Mamoní Valley Preserve"
+    land: Panama
+    hex: 8666a5b27ffffff
+    films: ["qBj0J8vre28"]
+    site: "http://www.mamonivalleypreserve.org"
+    effects:
+      ecosystem-services: { value: 3, why: "Restores and stewards thousands of acres of forest and pasture" }
+      cultural: { value: 2, why: "Gives youth field experience and leadership skills" }
+      community-and-resilence: { value: 1, why: "Works with Kuna tribal leaders on stewardship" }
+
+  - name: Biocorredor Martin Sagrado
+    land: Peru
+    hex: 868f4200fffffff
+    films: ["zNzpa25KglE"]
+    site: "http://www.purprojet.com/project/biocorredor-martin-sagrado/"
+    effects:
+      ecosystem-services: { value: 2, why: "Replants damaged areas and protects standing forest" }
+      climate-change-intensity: { value: 1, why: "Forest protection and replanting keep carbon in trees" }
+      community-and-resilence: { value: 1, why: "A producers' cooperative takes part in conservation" }
+
+  - name: Indigenous Communities Using Technology to Monitor Illegal Logging in the Amazon
+    land: Peru
+    hex: 868b5634fffffff
+    films: ["yMxaBT-ILNw"]
+    site: "http://www.ifnotusthenwho.me"
+    effects:
+      governance-and-institutions: { value: 2, why: "Communities document threats and act to defend their lands" }
+      ecosystem-services: { value: 2, why: "Monitoring shows early reductions in deforestation" }
+      community-and-resilence: { value: 2, why: "Community members watch over their own forest" }
+      climate-change-intensity: { value: 1, why: "Less forest loss means fewer emissions" }
+      wellbeing: { value: -1, why: "Forest monitors have had their lives threatened" }
+
+  - name: Forest Regeneration
+    land: Philippines
+    hex: 86684462fffffff
+    films: ["9RPDsi7mkSE"]
+    site: "http://www.fao.org/forestry/anr/59224/en/"
+    effects:
+      ecosystem-services: { value: 2, why: "Assisted natural regeneration brings forest back" }
+      community-and-resilence: { value: 2, why: "Local communities help manage and develop the forests" }
+      governance-and-institutions: { value: 1, why: "Government and FAO promote a low-cost restoration method" }
+
+  - name: National Greening Program (Billion Trees)
+    land: Philippines
+    hex: 86686e537ffffff
+    films: ["r2YVxllbMqg"]
+    site: "http://www.denr.gov.ph/priority-programs/national-greening-program.html"
+    effects:
+      ecosystem-services: { value: 2, why: "A national programme to replant degraded forest land" }
+      climate-change-intensity: { value: 2, why: "Planned to enlarge forests that absorb carbon" }
+      economy-and-wealth: { value: 1, why: "Seedling and tree care work for poorer households" }
+      governance-and-institutions: { value: 1, why: "Set up as national policy by executive order" }
+
+  - name: Saving a Fishery and Coral Reef
+    land: Philippines
+    hex: 866846cefffffff
+    films: ["v8oNhckPjFM"]
+    effects:
+      ecosystem-services: { value: 3, why: "A no-take sanctuary lets the coral reef and fish recover" }
+      food-and-agriculture: { value: 2, why: "Renewed fish stocks support the village catch" }
+      community-and-resilence: { value: 2, why: "Villagers chose together to protect their own fishing grounds" }
+      cultural: { value: 1, why: "A cherished fishing way of life is renewed" }
+
+  - name: Biovilla Sustentabilidade
+    land: Portugal
+    hex: 863915997ffffff
+    films: ["TLDcOu3zrD4"]
+    site: "http://www.biovilla.org"
+    effects:
+      ecosystem-services: { value: 1, why: "Regenerative practices aim to bring life back around the business" }
+      business-and-trade: { value: 1, why: "A family business run on regenerative principles" }
+
+  - name: Fazenda Tomati Permaculture
+    land: Portugal
+    hex: 8639046a7ffffff
+    films: ["AaTn1AbHbTA"]
+    site: "https://fazendatomati.org"
+    effects:
+      habitat-and-infrastructure: { value: 2, why: "Building with clay, stone and wood for healthy spaces" }
+      cultural: { value: 1, why: "Hopes to teach natural building skills to others" }
+      food-and-agriculture: { value: 1, why: "A small permaculture farm" }
+
+  - name: Sown Biodiverse Pastures
+    land: Portugal
+    hex: 86393362fffffff
+    films: ["WR4tINbSXp4"]
+    site: "http://www.terraprima.pt/en/pagina/3"
+    effects:
+      food-and-agriculture: { value: 3, why: "Mixed pasture species raise production for grazing" }
+      climate-change-intensity: { value: 2, why: "Recognised as a way of fighting climate change" }
+      ecosystem-services: { value: 1, why: "Diverse plant mixtures replace simpler pasture" }
+
+  - name: Tamera Water Retention Landscape
+    land: Portugal
+    hex: 863910b67ffffff
+    films: ["4hF2QL0D5ww", "-XNDbg5UuNU", "UmXK1dncXLA"]
+    site: "http://climate-adapt.eea.europa.eu/metadata/case-studies/tamera-water-retention-landscape-to-restore-the-water-cycle-and-reduce-vulnerability-to-droughts"
+    effects:
+      water-availability: { value: 3, why: "Holds rain on the land to recharge groundwater and springs" }
+      ecosystem-services: { value: 2, why: "Forest and humus help counter erosion and desertification" }
+      cultural: { value: 1, why: "Shares a different way of understanding the water cycle" }
+
+  - name: Wildlings
+    land: Portugal
+    hex: 863904547ffffff
+    films: ["AbrWkggvZAA"]
+    site: "https://wildlings.pt"
+    effects:
+      ecosystem-services: { value: 2, why: "Residents reforest depleted mountain slopes" }
+      food-and-agriculture: { value: 1, why: "Neglected fields are being revived" }
+      community-and-resilence: { value: 1, why: "Newcomers settle together on abandoned farms" }
+      habitat-and-infrastructure: { value: 1, why: "Homes are built on abandoned farmland" }
+
+  - name: Sahara Forest Project
+    land: Qatar
+    hex: 86536bcb7ffffff
+    films: ["9Eg_YlI7l4E", "3aZ8E7hj8VU"]
+    site: "http://saharaforestproject.com/qatar/"
+    effects:
+      water-availability: { value: 2, why: "Aims to supply fresh water in hot, arid regions" }
+      food-and-agriculture: { value: 2, why: "Aims to grow food where the land is dry" }
+      energy-and-earth-resources: { value: 2, why: "Includes renewable energy production" }
+      ecosystem-services: { value: 1, why: "Seeks to re-vegetate areas of desert" }
+      economy-and-wealth: { value: 1, why: "Aims to create green jobs" }
+
+  - name: Pleistocene Park
+    land: Russia
+    hex: 8604c051fffffff
+    films: ["IWnlPYu3ovQ", "wO0wyICAAqg"]
+    site: "http://www.geocurrents.info/place/russia-ukraine-and-caucasus/siberia/pleistocene-park-the-regeneration-of-the-mammoth-steppe"
+    effects:
+      ecosystem-services: { value: 2, why: "Large grazers are tested as a way to restore grassland" }
+      climate-change-intensity: { value: 1, why: "Aims to keep permafrost from thawing, still an experiment" }
+
+  - name: Restoring Peatlands
+    land: Russia
+    hex: 8611acd6fffffff
+    films: ["MtFVuRXMC5o", "QZ5qu_nPHYM"]
+    site: "http://www.dw.com/en/wet-carbon-storage/a-19345461"
+    effects:
+      climate-change-intensity: { value: 3, why: "Rewetted peatlands emit far less greenhouse gas" }
+      ecosystem-services: { value: 3, why: "Over 30,000 hectares of drained peatland restored" }
+      water-availability: { value: 2, why: "Drained land is rewetted and kept wet" }
+      wellbeing: { value: 1, why: "Lower peat fire risk" }
+      governance-and-institutions: { value: 1, why: "Two governments work together on restoration" }
+
+  - name: Emerging in a changing climate
+    land: Rwanda
+    hex: 866ad8d5fffffff
+    films: ["w_Ls5r9z9aA"]
+    site: "http://cdkn.org/2012/09/new-film-released-rwanda-emerging-in-a-changing-climate/?loclang=en_gb"
+    effects:
+      governance-and-institutions: { value: 2, why: "National low-carbon strategy and a climate and environment fund" }
+      energy-and-earth-resources: { value: 1, why: "Seeks geothermal investment to rely less on imported oil" }
+      climate-change-intensity: { value: 1, why: "Plans a lower-carbon path for development" }
+      economy-and-wealth: { value: 1, why: "Opens a route to global finance for national goals" }
+
+  - name: Forests of Hope
+    land: Rwanda
+    hex: 866ade667ffffff
+    films: ["aw5HdwTTLIk", "4IwTCx2xsrE"]
+    site: "https://en.wikipedia.org/wiki/Gishwati_Forest"
+    effects:
+      ecosystem-services: { value: 3, why: "Protects and restores forests important for wildlife" }
+      community-and-resilence: { value: 1, why: "Local people take part in and benefit from conservation" }
+      governance-and-institutions: { value: 1, why: "Develops community protected areas and conservation licences" }
+
+  - name: Al Baydha
+    land: Saudi Arabia
+    hex: 8653a9557ffffff
+    films: ["T39QHprz-x8"]
+    site: "https://www.en.al-baydha.com"
+    effects:
+      water-availability: { value: 2, why: "More water is held in the desert land" }
+      ecosystem-services: { value: 2, why: "Soil is built and biodiversity has risen steadily" }
+      food-and-agriculture: { value: 2, why: "Agroforestry developed with Bedouin tribes" }
+      climate-change-intensity: { value: 1, why: "Soil building stores carbon" }
+      economy-and-wealth: { value: 1, why: "Works towards new rural economies" }
+
+  - name: Britain's Oldest Forest Garden
+    land: Scotland
+    hex: 861973d9fffffff
+    films: ["ickryyOZ-7k"]
+    site: "http://grahambell.org/permaculture-2/forest-gardening/"
+    effects:
+      food-and-agriculture: { value: 2, why: "A productive temperate food forest grown over many years" }
+      cultural: { value: 2, why: "Teaches permaculture through the garden and books" }
+      ecosystem-services: { value: 1, why: "Layered planting makes a living woodland garden" }
+
+  - name: Dundreggan Forest Restoration
+    land: Scotland
+    hex: 86190dcdfffffff
+    films: ["tgWmuJwOjJY", "nAGHUkby2Is", "J9VXEwECuUM"]
+    site: "http://treesforlife.org.uk/work/dundreggan/"
+    effects:
+      ecosystem-services: { value: 3, why: "Planting and natural regrowth restore native woodland for wildlife" }
+      climate-change-intensity: { value: 1, why: "Growing woodland stores carbon" }
+
+  - name: Isle Martin Regeneration
+    land: Scotland
+    hex: 86190c8c7ffffff
+    films: ["QBHA8ZqhI_k", "APeUDL8gpco", "SUkFk4alCV4", "7d4M0IOmsmc"]
+    site: "https://www.gov.im/categories/business-and-industries/business-support-and-assistance/town-and-village-centre-regeneration-scheme/"
+    effects:
+      ecosystem-services: { value: 3, why: "Bare grassland has become a wildlife-rich young forest" }
+      community-and-resilence: { value: 2, why: "Coastal communities care for the island together" }
+      habitat-and-infrastructure: { value: 1, why: "Houses, shelter and paths are being renewed" }
+      food-and-agriculture: { value: 1, why: "Soil fertility and gardens are rebuilt" }
+      wellbeing: { value: 1, why: "Offers health and connection with nature" }
+
+  - name: On the Deep Wealth of this Nation
+    land: Scotland
+    hex: 86197602fffffff
+    films: ["4KPypvtnOPc"]
+    site: "http://www.centerforforcemajeure.org/deep-wealth-of-this-nation-scotland/"
+    effects:
+      cultural: { value: 2, why: "A poem imagining a nation that gives more than it takes" }
+      governance-and-institutions: { value: 1, why: "Invites collective action across all levels of society" }
+
+  - name: Peat Bog Restoration
+    land: Scotland
+    hex: 861909b37ffffff
+    films: ["QnMMLr4Z3fo", "qxPQGI9LA2Q"]
+    site: "https://www.theguardian.com/artanddesign/2019/may/22/scottish-highlands-bogs-art-peatlands-flow-country"
+    effects:
+      ecosystem-services: { value: 3, why: "Restores bog habitat, mosses and wildlife on nature reserves" }
+      water-availability: { value: 2, why: "Blocking ditches raises the water table" }
+      climate-change-intensity: { value: 2, why: "Wetter peat keeps more carbon in the ground" }
+
+  - name: Great Green Wall Initiative
+    land: Senegal
+    hex: 86540321fffffff
+    films: ["kmgrwW5fQ5E", "bdRDfXFjgZg", "jI_nRHg-0l4", "hfgPm4sV0uA", "sKInZTWT1c8"]
+    site: "https://en.wikipedia.org/wiki/Great_Green_Wall"
+    effects:
+      ecosystem-services: { value: 2, why: "Tree planting and land care to hold back desertification" }
+      governance-and-institutions: { value: 2, why: "An African Union programme joining many countries" }
+      climate-change-intensity: { value: 1, why: "New vegetation can store carbon" }
+      food-and-agriculture: { value: 1, why: "Addresses land degradation that affects farming" }
+
+  - name: Rolling Back the Desert
+    land: Senegal
+    hex: 8654adc67ffffff
+    films: ["WbwuHVjh8zw", "RgmWQ7f6Xqw"]
+    effects:
+      food-and-agriculture: { value: 2, why: "Farming strategies improve yields under drier conditions" }
+      ecosystem-services: { value: 1, why: "Helps protect land against erosion and desertification" }
+      community-and-resilence: { value: 1, why: "Farmers and researchers work out adaptations together" }
+
+  - name: EcoPlanet Bamboo
+    land: South Africa
+    hex: 86bc72297ffffff
+    films: ["OimCXkrbqQE", "bGdMTIxU9Uc"]
+    site: "https://www.epblaboratories.com/"
+    effects:
+      business-and-trade: { value: 2, why: "Supplies certified bamboo fibre to mainstream industries" }
+      energy-and-earth-resources: { value: 2, why: "Bamboo offers a renewable alternative to forest timber" }
+      ecosystem-services: { value: 1, why: "Fibre source meant to ease pressure on forests" }
+
+  - name: Joe's Garden
+    land: South Africa
+    hex: 86bc6b067ffffff
+    films: ["l-XWyNDxBJY"]
+    site: "https://www.greenrenaissance.co.za"
+    effects:
+      food-and-agriculture: { value: 1, why: "A food garden grown by working with the soil" }
+      wellbeing: { value: 1, why: "Treats good food as medicine" }
+
+  - name: Making the Desert Bloom
+    land: South Africa
+    hex: 86bc4dd6fffffff
+    films: ["oRckxnHZHb4"]
+    site: "http://www.karsten.co.za"
+    effects:
+      business-and-trade: { value: 2, why: "A company developing products and markets" }
+      economy-and-wealth: { value: 1, why: "Aims to create more jobs" }
+
+  - name: Restoring the Baviaanskloof
+    land: South Africa
+    hex: 86bc46a9fffffff
+    films: ["BmhWMqEu-oU", "y6O2c_YtC90", "J5_0Ph8xxg8"]
+    site: "http://livinglands.co.za"
+    effects:
+      ecosystem-services: { value: 2, why: "Works to restore land degraded by goat farming" }
+      economy-and-wealth: { value: 2, why: "Seeks livelihoods that can replace goat farming" }
+      community-and-resilence: { value: 1, why: "Built on long trust and shared knowledge with farmers" }
+      food-and-agriculture: { value: 1, why: "Helps farmers move to less damaging land use" }
+
+  - name: Reforestation with 350+ million trees
+    land: South Korea
+    hex: 8630c550fffffff
+    films: ["_3KkN8hvUCI"]
+    effects:
+      ecosystem-services: { value: 3, why: "A national programme replanted forests lost to war and occupation" }
+      governance-and-institutions: { value: 2, why: "Government-led forestry policy, later shared with other countries" }
+      climate-change-intensity: { value: 1, why: "Regrown forests store carbon" }
+
+  - name: Camp Altiplano
+    land: Spain
+    hex: 86390b7a7ffffff
+    films: ["PYo3C7Y1oIY", "6irT9vKHFKQ", "uneGZM920Tg"]
+    site: "https://www.ecosystemrestorationcamps.org/camp-altiplano/"
+    effects:
+      ecosystem-services: { value: 2, why: "Campers help restore a degraded wheat field and soils" }
+      cultural: { value: 2, why: "People learn ecosystem restoration through hands-on stays" }
+      community-and-resilence: { value: 1, why: "Volunteers support farmers in the local area" }
+      food-and-agriculture: { value: 1, why: "Works to rehabilitate farmland" }
+
+  - name: Circle Carbon Labs
+    land: Spain
+    hex: 863942297ffffff
+    films: ["RG-P6hE4HFc"]
+    site: "http://circlecarbon.com"
+    effects:
+      climate-change-intensity: { value: 2, why: "Promotes biochar as a way to store carbon" }
+      business-and-trade: { value: 1, why: "A company working on biochar" }
+
+  - name: "Los Vélez-Altiplano"
+    land: Spain
+    hex: 863824a07ffffff
+    films: ["xbEuJ2RorMw"]
+    site: "http://www.commonland.com/en/projects/187/los-v-lez-altiplano"
+    effects:
+      ecosystem-services: { value: 2, why: "Large landscape plan against erosion and for biodiversity" }
+      food-and-agriculture: { value: 2, why: "Combines almonds, aromatic crops, bees and careful grazing" }
+      community-and-resilence: { value: 2, why: "Farmers and entrepreneurs organise through a shared association" }
+      economy-and-wealth: { value: 1, why: "Aims to strengthen the local economy" }
+      business-and-trade: { value: 1, why: "Over 30 business cases identified" }
+      water-availability: { value: 1, why: "Planned plantings help restore the water balance" }
+
+  - name: Anuradhapura
+    land: Sri Lanka
+    hex: 86611ec6fffffff
+    films: ["bmfBAvSKB_8"]
+    site: "https://adaptation-undp.org/resources/videos/ancient-water-tanks-sri-lanka-adapt-changing-climate"
+    effects:
+      water-availability: { value: 3, why: "Cascades of tanks and canals catch and reuse rainwater" }
+      food-and-agriculture: { value: 2, why: "Stored water allows rice growing in the dry zone" }
+      cultural: { value: 2, why: "Keeps alive knowledge of an ancient water system" }
+      habitat-and-infrastructure: { value: 2, why: "Reservoirs and canals shaped to the land" }
+      ecosystem-services: { value: 1, why: "Tanks are interlaced with watersheds and natural habitats" }
+
+  - name: Ridgedale Farm
+    land: Sweden
+    hex: 8608a66b7ffffff
+    films: ["nr5bKpc0x2Q", "p__7st7Q6ic"]
+    site: "http://www.thefarmerstools.com"
+    effects:
+      food-and-agriculture: { value: 3, why: "Regenerative farm producing local food and training farmers" }
+      cultural: { value: 2, why: "Teaches regenerative design and holistic decision-making" }
+      business-and-trade: { value: 2, why: "Shows profitable farm enterprises and on-farm processing" }
+      ecosystem-services: { value: 2, why: "Works to regenerate soils and landscape processes" }
+
+  - name: The Art of Regeneration
+    land: Syria
+    hex: 862da8d87ffffff
+    films: ["iyAfI3fVK2k", "WETEME5JQSM", "ITKazR9zyJI", "WEzCqJ40-6U"]
+    site: "https://rojavareport.wordpress.com/"
+    effects:
+      cultural: { value: 3, why: "Kurdish language, song and art are reclaimed and shared" }
+      community-and-resilence: { value: 1, why: "Art helps people hold on through war" }
+
+  - name: Reforesting Tajikistan
+    land: Tajikistan
+    hex: 86208065fffffff
+    films: ["TtGgvJi42AE"]
+    site: "https://forestsnews.cifor.org/49087/remittances-and-reforestation"
+    effects:
+      ecosystem-services: { value: 1, why: "Seeks to bring back forests cleared for fuel" }
+
+  - name: Reforesting Kokota Island
+    land: Tanzania
+    hex: 867b4e647ffffff
+    films: ["F5VcPoGj4DU"]
+    site: "https://www.nationalgeographic.com/environment/2018/12/pemba-kokota-tanzania-islands-reforest-and-adapt-to-climate-change/"
+    effects:
+      ecosystem-services: { value: 2, why: "Replanting a small island stripped of its trees" }
+      community-and-resilence: { value: 2, why: "A neighbour from Pemba organises action for island life" }
+
+  - name: Giant Kelp Restoration Project
+    land: Tasmania
+    hex: 86bf4ea97ffffff
+    films: ["XQWYoGZx41A"]
+    site: "https://www.discovertasmania.com.au/about/articles/tasmanias-kelp-forests"
+    effects:
+      ecosystem-services: { value: 2, why: "Researches how to bring back lost giant kelp forests" }
+      business-and-trade: { value: 1, why: "Explores a possible marine permaculture industry" }
+
+  - name: Restoring Pine Plantations
+    land: Tasmania
+    hex: 86bf4e3b7ffffff
+    films: ["8V_mTJs6aEc"]
+    site: "http://www.et.org.au/skyline_tier"
+    effects:
+      ecosystem-services: { value: 3, why: "Over 350 hectares of cleared plantation restored to native forest" }
+      economy-and-wealth: { value: 1, why: "Restoration gives work to a paid team" }
+      community-and-resilence: { value: 1, why: "Volunteers join in restoring local hills" }
+
+  - name: Indigenous Knowledge and Forest Management
+    land: Thailand
+    hex: 8664919b7ffffff
+    films: ["6tX9IZfHWeY"]
+    site: "https://www.procasur.org"
+    effects:
+      cultural: { value: 3, why: "Akha, Lahu and Karen knowledge guides forest life" }
+      ecosystem-services: { value: 2, why: "Communities care for their protected forest" }
+      community-and-resilence: { value: 2, why: "Three villages learn and plan together" }
+      economy-and-wealth: { value: 1, why: "Seeks financial security alongside sustainable living" }
+
+  - name: Planting Mangroves
+    land: Thailand
+    hex: 86643584fffffff
+    films: ["GrINXSg7NPs"]
+    site: "http://www.mangroveactionproject.org/actionday/"
+    effects:
+      ecosystem-services: { value: 2, why: "Encourages recovery of lost coastal mangroves" }
+      community-and-resilence: { value: 1, why: "Mangrove recovery would help shield the island from floods" }
+
+  - name: Pun Pun Organic Farm
+    land: Thailand
+    hex: 866482427ffffff
+    films: ["tZ-dV5Lq8jA"]
+    site: "http://www.punpunthailand.org"
+    effects:
+      food-and-agriculture: { value: 2, why: "Organic farming and seed saving" }
+      cultural: { value: 2, why: "A learning centre for sustainable living" }
+      habitat-and-infrastructure: { value: 1, why: "Practises natural building" }
+      energy-and-earth-resources: { value: 1, why: "Uses appropriate technology" }
+
+  - name: Sahainan Permaculture Farm
+    land: Thailand
+    hex: 86649405fffffff
+    films: ["ycVFsFO0nFs"]
+    site: "http://www.sahainan.com"
+    effects:
+      cultural: { value: 2, why: "Aims to be a demonstration and learning place for permaculture" }
+      food-and-agriculture: { value: 2, why: "A family farm run on organic permaculture" }
+      ecosystem-services: { value: 1, why: "Seeks to heal damage from industrial farming" }
+
+  - name: Farmer Managed Natural Regeneration
+    land: Timor-Leste
+    hex: 86942c627ffffff
+    films: ["cDjCKkdIBRM"]
+    effects:
+      ecosystem-services: { value: 2, why: "Farmers regrow trees and manage natural resources" }
+      community-and-resilence: { value: 2, why: "Communities build resilience to a changing climate" }
+      food-and-agriculture: { value: 1, why: "Tree regrowth on land that farmers manage" }
+
+  - name: Wa Samaki Ecosystems
+    land: Trinidad and Tobago
+    hex: 865f5830fffffff
+    site: "https://www.wasamakipermaculture.org"
+    effects:
+      ecosystem-services: { value: 2, why: "Conserves wildlife on a working permaculture site" }
+      water-availability: { value: 2, why: "Rehabilitates the watershed" }
+      cultural: { value: 2, why: "Offers design courses, workshops and internships" }
+      food-and-agriculture: { value: 1, why: "Grows organic food for the household" }
+      business-and-trade: { value: 1, why: "Grows cut flowers for the local market" }
+
+  - name: Watershed Regeneration and Bioregional Autonomy
+    land: Trinidad and Tobago
+    hex: 865f59517ffffff
+    films: ["-zsamL7EnTg"]
+    site: "https://www.fbaow.org"
+    effects:
+      community-and-resilence: { value: 2, why: "Works with villages and groups towards self-sufficiency" }
+      ecosystem-services: { value: 1, why: "Aims to regenerate damaged ecosystems in the watershed" }
+      food-and-agriculture: { value: 1, why: "Promotes polyculture growing systems" }
+
+  - name: Ghetto Research Lab
+    land: Uganda
+    hex: 866acc2cfffffff
+    films: ["s1LSt-Pkx7A"]
+    site: "https://www.monitor.co.ug/SpecialReports/The-bottle-brick-toilet--turning-waste-into-wealth/688342-5228348-u2qmn6z/index.html"
+    effects:
+      business-and-trade: { value: 2, why: "Helps young people improve their businesses through research" }
+      economy-and-wealth: { value: 1, why: "Supports young people's livelihoods in Kamwokya" }
+
+  - name: Permagardens
+    land: Uganda
+    hex: 866ae8b9fffffff
+    films: ["GRvDZkrCE38"]
+    site: "http://www.africanwomenrising.org"
+    effects:
+      food-and-agriculture: { value: 3, why: "Women learn to grow their own food in permagardens" }
+      community-and-resilence: { value: 2, why: "Builds self-reliance for women and refugees after war" }
+      wellbeing: { value: 2, why: "Better food security for households" }
+
+  - name: Regenerative Design for Ground Water Recharge
+    land: Uganda
+    hex: 866acc2cfffffff
+    films: ["1Yw_NIHb2uI"]
+    site: "https://nuri.ag"
+    effects:
+      water-availability: { value: 1, why: "Design work aimed at recharging groundwater" }
+      economy-and-wealth: { value: 1, why: "Part of a programme for inclusive growth and less poverty" }
+      community-and-resilence: { value: 1, why: "Works with farmer groups across northern districts" }
+
+  - name: Uganda's New Forests
+    land: Uganda
+    hex: 866ac8947ffffff
+    films: ["WxXy9lsiUPM"]
+    site: "https://www.ecosia.org/"
+    effects:
+      ecosystem-services: { value: 2, why: "Local tree planting brings back forest cover" }
+      community-and-resilence: { value: 2, why: "Stories of solidarity and adapting to a changing climate" }
+      climate-change-intensity: { value: 1, why: "New trees store carbon" }
+      cultural: { value: 1, why: "Shares local voices on climate justice" }
+
+  - name: "21 Acres Center"
+    land: United States
+    hex: 8628d548fffffff
+    films: ["IQuJ2fsLM30"]
+    site: "https://21acres.org"
+    effects:
+      cultural: { value: 2, why: "A living laboratory for learning more sustainable ways" }
+      food-and-agriculture: { value: 2, why: "A centre for local and regenerative food" }
+
+  - name: A-Frame Farm
+    land: United States
+    hex: 862623897ffffff
+    films: ["F0mSxe9SI5U"]
+    site: "https://www.aframefarm.com"
+    effects:
+      food-and-agriculture: { value: 3, why: "Organic rotations and cover crops across 500 acres" }
+      ecosystem-services: { value: 2, why: "Farming that makes wildlife habitat without chemicals" }
+      water-availability: { value: 1, why: "Practices help protect water" }
+      business-and-trade: { value: 1, why: "Sells through a marketing group or direct to buyers" }
+
+  - name: Accelerating Appalachia
+    land: United States
+    hex: 86266dad7ffffff
+    films: ["AyCeE3t5Mu0"]
+    site: "https://www.acceleratingappalachia.org"
+    effects:
+      business-and-trade: { value: 3, why: "Helps growing regenerative businesses in Appalachia" }
+      economy-and-wealth: { value: 2, why: "Supports good jobs in a regenerative economy" }
+      food-and-agriculture: { value: 2, why: "Helps sustainable farmers stay on the land" }
+
+  - name: American Prairie Reserve
+    land: United States
+    hex: 862782887ffffff
+    films: ["yvDKLElOjB4"]
+    site: "http://www.americanprairie.org"
+    effects:
+      ecosystem-services: { value: 2, why: "Aims to set aside a very large reserve for wildlife" }
+      cultural: { value: 1, why: "Holds prairie landscape as shared heritage for people" }
+
+  - name: Beaver Restoration at Birch Creek
+    land: United States
+    hex: 862895c1fffffff
+    films: ["K_2Ib0pQYPo"]
+    site: "http://etal.joewheaton.org/brat-idaho.html"
+    effects:
+      water-availability: { value: 1, why: "Seeks to bring beavers back so the creek flows all year" }
+      ecosystem-services: { value: 1, why: "Works to return beavers to a creek" }
+
+  - name: Biosphere 2
+    land: United States
+    hex: 8648e8797ffffff
+    films: ["3O4-_4OYQ-c", "GWKghqOajDo", "oUJGR6qNVzA"]
+    site: "http://biosphere2.org"
+    effects:
+      ecosystem-services: { value: 2, why: "Studied how living systems sustain the people inside them" }
+      habitat-and-infrastructure: { value: 2, why: "Advanced the design of closed habitats for space" }
+      food-and-agriculture: { value: 1, why: "Residents grew their food inside a sealed system" }
+      cultural: { value: 1, why: "Taught how closely people depend on their environment" }
+
+  - name: Birdwell and Clark Ranch
+    land: United States
+    hex: 8626ce71fffffff
+    films: ["p3z2rA_9O-Y"]
+    site: "https://www.birdwellandclarkranch.com"
+    effects:
+      food-and-agriculture: { value: 2, why: "Short, intense grazing raises beef on a working ranch" }
+      ecosystem-services: { value: 2, why: "Grazing is planned to improve quail and wildlife habitat" }
+      economy-and-wealth: { value: 1, why: "Keeps a cattle operation productive" }
+
+  - name: Broken Ground Permaculture
+    land: United States
+    hex: 862892377ffffff
+    films: ["Kr8eK8pgYKs"]
+    site: "https://www.brokengroundpermaculture.com/"
+    effects:
+      food-and-agriculture: { value: 2, why: "Helps people grow food in their own backyards" }
+      cultural: { value: 1, why: "Classes give people confidence to garden" }
+      business-and-trade: { value: 1, why: "Offers paid classes, consultations and garden designs" }
+
+  - name: Cana Foundation
+    land: United States
+    hex: 862a10147ffffff
+    films: ["EaGkqaTSa28"]
+    site: "https://www.canafoundation.org"
+    effects:
+      ecosystem-services: { value: 1, why: "Advocates for wild horses to help rewild land" }
+      governance-and-institutions: { value: 1, why: "Argues for a change in how wild horses are managed" }
+
+  - name: Condit Dam Removal
+    land: United States
+    hex: 8628f2837ffffff
+    films: ["HES_-dKUE9I"]
+    site: "https://en.wikipedia.org/wiki/Condit_Hydroelectric_Project"
+    effects:
+      ecosystem-services: { value: 2, why: "Removes a dam and restores the reservoir area on the river" }
+      water-availability: { value: 1, why: "Lets the river run freely again" }
+
+  - name: Coonamessett River Estuary Frontage
+    land: United States
+    hex: 862a31617ffffff
+    films: ["nkd-2oRlRnQ"]
+    site: "https://www.crivertrust.org"
+    effects:
+      ecosystem-services: { value: 2, why: "Plans to restore wetland and herring runs on the river" }
+      water-availability: { value: 1, why: "Plans to clear blockages and re-channel the river" }
+      community-and-resilence: { value: 1, why: "Plans a public trail along a conservation corridor" }
+      cultural: { value: 1, why: "Planned kiosks tell the river's natural and human history" }
+
+  - name: Coral Reef Restoration
+    land: United States
+    hex: 86441600fffffff
+    films: ["qHKpcnn5Tws", "j5E2H9EU130", "aUmPjmgkbao"]
+    site: "https://mote.org/research/program/coral-reef-restoration"
+    effects:
+      ecosystem-services: { value: 2, why: "Microfragmenting grows coral much faster to restore reefs" }
+
+  - name: Coral Vita Freeport Coral Farm
+    land: United States
+    hex: 864484a47ffffff
+    films: ["On64Cu2NhWo"]
+    site: "https://www.coralvita.co"
+    effects:
+      ecosystem-services: { value: 2, why: "Farms coral and plants it back into degraded reefs" }
+      business-and-trade: { value: 1, why: "Runs coral farms as a venture for reef restoration" }
+
+  - name: Dryland Water Harvesting
+    land: United States
+    hex: 8648e8547ffffff
+    films: ["KcAMXm9zITg", "4aQrZtG-LVg"]
+    site: "https://www.harvestingrainwater.com"
+    effects:
+      water-availability: { value: 3, why: "Curb cuts and earthworks harvest street runoff and rain" }
+      community-and-resilence: { value: 2, why: "Neighbours plant native food trees together each year" }
+      ecosystem-services: { value: 2, why: "Over 1,400 native trees planted in the neighbourhood" }
+      governance-and-institutions: { value: 2, why: "Got city rules changed to make water harvesting legal" }
+      food-and-agriculture: { value: 1, why: "Native trees bear food along the streets" }
+
+  - name: East End Eden Permaculture Demonstration Farm
+    land: United States
+    hex: 8629a1a6fffffff
+    films: ["bSfrIfklIeA", "b2Rv0bcrUtg", "CZzkWVmnVTg", "b8mMQvHFm0g", "6SXFuT0hhcA", "E94DXp78SIg"]
+    site: "https://www.ojaipermaculture.com"
+    effects:
+      food-and-agriculture: { value: 2, why: "Demonstrates regenerative farming suited to the region" }
+      cultural: { value: 2, why: "Workshops and tours teach permaculture by example" }
+      water-availability: { value: 1, why: "Shows water management that eases drought" }
+      habitat-and-infrastructure: { value: 1, why: "Demonstrates natural building" }
+
+  - name: Elwha River Restoration
+    land: United States
+    hex: 8628c24f7ffffff
+    films: ["VipVo8zPH0U"]
+    site: "https://en.wikipedia.org/wiki/Elwha_Dam"
+    effects:
+      ecosystem-services: { value: 3, why: "Dam removal brought strong recovery of river and shore life" }
+      water-availability: { value: 1, why: "The river and its sediment flow freely again" }
+      energy-and-earth-resources: { value: -1, why: "Its hydroelectric dams no longer supply power" }
+
+  - name: Eyak Preservation Council
+    land: United States
+    hex: 860c404f7ffffff
+    films: ["3NxYSWpgoi4"]
+    site: "http://eyakpreservationcouncil.org"
+    effects:
+      ecosystem-services: { value: 2, why: "Works to keep wild salmon and their ecosystems thriving" }
+      economy-and-wealth: { value: 1, why: "Defends the fishing livelihoods of local communities" }
+      food-and-agriculture: { value: 1, why: "Protects salmon that subsistence and commercial fishers rely on" }
+      community-and-resilence: { value: 1, why: "Stands with the local fishing community" }
+
+  - name: Fibershed Climate Beneficial Wool
+    land: United States
+    hex: 862830b1fffffff
+    films: ["TdcsWIxOrbs"]
+    site: "http://www.fibershed.com"
+    effects:
+      business-and-trade: { value: 2, why: "Links farms, regional makers and buyers of natural fibre" }
+      economy-and-wealth: { value: 2, why: "Builds opportunities for independent producers and regional economies" }
+      climate-change-intensity: { value: 1, why: "Promotes carbon farming to build carbon in soil" }
+      food-and-agriculture: { value: 1, why: "Supports farming and grazing that builds soil" }
+      cultural: { value: 1, why: "Teaches the public about soil-to-soil textiles" }
+
+  - name: Fly Ranch
+    land: United States
+    hex: 8628164cfffffff
+    films: ["6cu8IuFyhU0"]
+    site: "http://lagi2020flyranch.org"
+    effects:
+      habitat-and-infrastructure: { value: 1, why: "Invites designs for the site's basic infrastructure" }
+      cultural: { value: 1, why: "A design challenge links art with regeneration" }
+      energy-and-earth-resources: { value: 1, why: "Calls for circular, zero waste design solutions" }
+
+  - name: Food Forest Farm
+    land: United States
+    hex: 862a14917ffffff
+    films: ["4NamS4Ht9R4", "CxZ-ojS4eFw", "j1ywmIwcmOA", "ladC1tT24iI"]
+    site: "http://www.loe.org/shows/segments.html?programID=16-P13-00048&segmentID=6"
+    effects:
+      food-and-agriculture: { value: 2, why: "Grows and supplies perennial food plants and designs gardens" }
+      cultural: { value: 1, why: "Teaches people the skills to grow food again" }
+      business-and-trade: { value: 1, why: "Runs a farm that sells plants and design services" }
+
+  - name: Green Pastures Farms
+    land: United States
+    hex: 862656117ffffff
+    films: ["F1G_WwHed4Q"]
+    site: "http://www.greenpasturesfarm.net"
+    effects:
+      food-and-agriculture: { value: 3, why: "Raises livestock on rotated pasture without grain or chemicals" }
+      ecosystem-services: { value: 2, why: "Rested pastures support diverse plants, insects and birds" }
+      economy-and-wealth: { value: 1, why: "Sustains a working family livestock farm" }
+
+  - name: Greenwave 3D Ocean Farming
+    land: United States
+    hex: 862a1426fffffff
+    films: ["VjFPdTnclUA"]
+    site: "https://medium.com/invironment/an-army-of-ocean-farmers-on-the-frontlines-of-the-blue-green-economic-revolution-d5ae171285a3#.qt2b3d4b1"
+    effects:
+      food-and-agriculture: { value: 3, why: "Ocean farming model grows food while restoring the sea" }
+      ecosystem-services: { value: 2, why: "Designed to restore ocean ecosystems" }
+      economy-and-wealth: { value: 2, why: "Creates jobs in a coastal economy" }
+      climate-change-intensity: { value: 1, why: "Aims to help mitigate climate change" }
+
+  - name: Hawthorne Valley Farm
+    land: United States
+    hex: 862b8935fffffff
+    films: ["kF6KDVoaTUM"]
+    site: "http://fieldguide.capitalinstitute.org/hawthorne.html"
+    effects:
+      food-and-agriculture: { value: 2, why: "Long-running farm working with natural systems" }
+      cultural: { value: 1, why: "Shows a way of living rooted in reciprocity" }
+      community-and-resilence: { value: 1, why: "Keeps engaging with its bioregion" }
+
+  - name: Heal the planet with ponds
+    land: United States
+    hex: 8628f5db7ffffff
+    films: ["43bmtqKDhBE"]
+    site: "https://www.permaculturerising.com"
+    effects:
+      water-availability: { value: 2, why: "Shows how ponds and beaver dams keep water on land" }
+      cultural: { value: 2, why: "Teaches design that works for people and ecology" }
+      ecosystem-services: { value: 1, why: "Promotes landscapes that support living systems" }
+
+  - name: Holistically Managed Bison
+    land: United States
+    hex: 8626a5b67ffffff
+    films: ["4pfctlH77MM"]
+    site: "https://www.777bisonranch.com"
+    effects:
+      food-and-agriculture: { value: 2, why: "Raises bison on prairie with whole-ranch planning" }
+      ecosystem-services: { value: 2, why: "Cares for prairie plants and wildlife alongside the herd" }
+
+  - name: Homegrown Revolution
+    land: United States
+    hex: 8629a1c2fffffff
+    films: ["7IbODJiEM5A"]
+    site: "http://urbanhomestead.org"
+    effects:
+      food-and-agriculture: { value: 3, why: "A small city lot yields tonnes of organic food yearly" }
+      energy-and-earth-resources: { value: 2, why: "Uses solar power and biodiesel to cut resource use" }
+      cultural: { value: 1, why: "Offers a model of sustainable city living" }
+
+  - name: Indian Valley Organic Farm and Garden
+    land: United States
+    hex: 862830b8fffffff
+    films: ["YbA3FwxiZ88", "nEAg7KQiSbw"]
+    effects:
+      cultural: { value: 2, why: "Workshop passes on Indigenous ecological knowledge" }
+      food-and-agriculture: { value: 1, why: "Hands-on learning held on an organic farm" }
+
+  - name: Indigenous Regeneration
+    land: United States
+    hex: 8629a478fffffff
+    films: ["SfEX9KhQ32c", "yNUB_r4Urxg", "bVL7oKUq_YQ"]
+    effects:
+      cultural: { value: 3, why: "Teaches Kumeyaay plant medicine, arts and organic growing" }
+      community-and-resilence: { value: 2, why: "Turned an abandoned plot into a safe gathering space" }
+      food-and-agriculture: { value: 1, why: "An educational garden teaching organic methods" }
+      habitat-and-infrastructure: { value: 1, why: "Teaches eco-building techniques" }
+      wellbeing: { value: 1, why: "Offers an LGBTQ safe space" }
+
+  - name: Institute of Permaculture Education for Children
+    land: United States
+    hex: 8628f0037ffffff
+    films: ["m-OpJZiusOg"]
+    site: "https://www.permaculture.us.com"
+    effects:
+      cultural: { value: 2, why: "Farm-based permaculture learning for youth, adults and teachers" }
+      food-and-agriculture: { value: 1, why: "Runs a community supported farm" }
+
+  - name: John Bunker Sands Wetland Center
+    land: United States
+    hex: 8626cb94fffffff
+    films: ["tmv3J50kvFo"]
+    site: "http://www.wetlandcenter.com"
+    effects:
+      ecosystem-services: { value: 3, why: "Large constructed wetlands and forest restoration" }
+      water-availability: { value: 2, why: "A wetland project tied to a regional water district" }
+      cultural: { value: 1, why: "Offers education and research on water and wildlife" }
+
+  - name: Keipos
+    land: United States
+    hex: 86260e25fffffff
+    films: ["ADZD3hhqzzY", "5LBLbabey84"]
+    site: "https://www.keipos.org"
+    effects:
+      food-and-agriculture: { value: 2, why: "Grows produce in community gardens and a farm" }
+      community-and-resilence: { value: 2, why: "Shares food and brings volunteers together" }
+      cultural: { value: 1, why: "Youth programmes and classes on food and farming" }
+      wellbeing: { value: 1, why: "Gives fresh produce and shared meals" }
+
+  - name: Kiss the Ground
+    land: United States
+    hex: 8629a1987ffffff
+    films: ["bqDQD8cvO5Y", "n2W8dKdgGhc"]
+    site: "https://kisstheground.com"
+    effects:
+      cultural: { value: 2, why: "Tells a story of healing land through healthy soil" }
+      food-and-agriculture: { value: 1, why: "Draws attention to soil health in farming" }
+      climate-change-intensity: { value: 1, why: "Promotes healthy soil as a way to balance the climate" }
+
+  - name: Klamath River Basin Restoration
+    land: United States
+    hex: 86281336fffffff
+    films: ["JueHHju7hM8"]
+    site: "http://www.klamathrenewal.org"
+    effects:
+      ecosystem-services: { value: 2, why: "Seeks to reopen salmon habitat by removing four dams" }
+      water-availability: { value: 2, why: "Removal is meant to address toxic algae in the river" }
+      governance-and-institutions: { value: 1, why: "Advances the licensing process needed to remove the dams" }
+
+  - name: Lake Erie Bill of Rights
+    land: United States
+    hex: 862ab26d7ffffff
+    films: ["-G8tHAkd1DM"]
+    site: "http://lakeerieaction.org"
+    effects:
+      governance-and-institutions: { value: 3, why: "Voters passed a law giving Lake Erie legal rights" }
+      cultural: { value: 2, why: "Helped spread the Rights of Nature movement" }
+      ecosystem-services: { value: 1, why: "Seeks legal protection for the lake's ecosystem" }
+
+  - name: "Limahuli Garden & Preserve, National Tropical Botanical Garden"
+    land: United States
+    hex: 86464e037ffffff
+    films: ["ObJHzwu9EWA"]
+    site: "https://ntbg.org/gardens/limahuli"
+    effects:
+      ecosystem-services: { value: 3, why: "Conserves a valley with many rare and endangered plants" }
+      cultural: { value: 2, why: "Keeps a Hawaiian landscape and its heritage alive" }
+
+  - name: Living Forests
+    land: United States
+    hex: 862989aafffffff
+    films: ["uDOLOeThmxk"]
+    site: "https://livingforests.org"
+    effects:
+      governance-and-institutions: { value: 2, why: "Brings divided agencies and groups into a shared approach" }
+      ecosystem-services: { value: 1, why: "Works on forest health in the face of fire and drought" }
+      community-and-resilence: { value: 1, why: "Builds a coalition that includes community groups" }
+
+  - name: Living Web Farms
+    land: United States
+    hex: 8644d9937ffffff
+    films: ["JFE3-7bibhs"]
+    site: "http://livingwebfarms.org"
+    effects:
+      food-and-agriculture: { value: 2, why: "Shows rotational grazing with diverse cover crops" }
+      ecosystem-services: { value: 2, why: "Grazing and cover crops add soil life and biodiversity" }
+      cultural: { value: 1, why: "Shares a different way to think about managing herds" }
+
+  - name: Los Angeles Green Grounds
+    land: United States
+    hex: 8629a56cfffffff
+    films: ["EzZzZ_qpZ4w", "eYlFXW6pC60", "7t-NbF77ceM", "eFc9OxwLsKw", "5dhdAgLPMUQ", "oCMEuco1SZ0", "l6VBV00ZREc"]
+    site: "https://realfarmacy.com/growing-food-rigged-system/"
+    effects:
+      food-and-agriculture: { value: 2, why: "Volunteers turn South Los Angeles lawns into food gardens" }
+      community-and-resilence: { value: 3, why: "Garden dig-ins bring neighbours together to help each other" }
+      wellbeing: { value: 1, why: "Offers wellness activities alongside fresh food growing" }
+      cultural: { value: 1, why: "Teaches residents to grow their own food" }
+
+  - name: Lower Ninth Ward Urban Farm
+    land: United States
+    hex: 864446437ffffff
+    films: ["dF9w6WReHgE", "eaCApNksPU4", "JuOcRmakecw"]
+    site: "http://www.capstone118.org"
+    effects:
+      food-and-agriculture: { value: 3, why: "Gardens on 30 empty lots, orchard, hives and aquaponics" }
+      community-and-resilence: { value: 3, why: "Volunteer-run produce for neighbours in most need" }
+      wellbeing: { value: 2, why: "Brings free or low cost food far from any grocery" }
+      ecosystem-services: { value: 1, why: "Rescues and houses bee colonies" }
+
+  - name: Main Street Project
+    land: United States
+    hex: 86262c11fffffff
+    films: ["lInnunqxh0E", "MBSS0tNQBNA", "evNaNqHkqxY"]
+    site: "https://mainstreetproject.org"
+    effects:
+      economy-and-wealth: { value: 2, why: "Trains immigrant farm workers to raise their incomes" }
+      food-and-agriculture: { value: 2, why: "Develops free-range poultry with perennial crops" }
+      business-and-trade: { value: 2, why: "Helps limited-resource farmers start poultry enterprises" }
+      community-and-resilence: { value: 1, why: "Builds pathways out of poverty with rural Latino immigrants" }
+
+  - name: Marin Carbon Project
+    land: United States
+    hex: 862830a2fffffff
+    films: ["Us3G-08LC68", "Z91QsZA1l_w"]
+    site: "http://www.marincarbonproject.org"
+    effects:
+      climate-change-intensity: { value: 2, why: "Researches and demonstrates storing carbon in soils" }
+      food-and-agriculture: { value: 2, why: "Carbon farming aims to improve soil and farm productivity" }
+      ecosystem-services: { value: 1, why: "Seeks to enhance ecosystem functions on working land" }
+
+  - name: Marmot Dam Removal
+    land: United States
+    hex: 8628f0cd7ffffff
+    films: ["X8A4ru9Cx7s", "By1TqXgkELw"]
+    effects:
+      ecosystem-services: { value: 2, why: "Removed a large dam on the Sandy River" }
+      cultural: { value: 1, why: "Film explores people's relationship with river and salmon" }
+
+  - name: Menomineekanin Seed Library
+    land: United States
+    hex: 862748717ffffff
+    site: "https://gunlaketribe-nsn.gov"
+    effects:
+      cultural: { value: 3, why: "Returns native foods to traditional ceremonies" }
+      food-and-agriculture: { value: 2, why: "A seed library keeps rare native crops growing" }
+      community-and-resilence: { value: 1, why: "Tribes and a foundation share seed through lending" }
+
+  - name: Mirroring Nature's Management
+    land: United States
+    hex: 8629a936fffffff
+    films: ["HGB7QiWbpFg"]
+    site: "http://www.morrisgrassfed.com"
+    effects:
+      food-and-agriculture: { value: 1, why: "Shows ranchers managing grass and cattle holistically" }
+      ecosystem-services: { value: 1, why: "Ranching that tries to mirror nature" }
+
+  - name: Monterey Bay Restoration
+    land: United States
+    hex: 862834c67ffffff
+    films: ["hEHD7IbzBuY"]
+    effects:
+      ecosystem-services: { value: 3, why: "Conservation turned a dying bay into a thriving ecosystem" }
+      community-and-resilence: { value: 1, why: "Community dedication helped bring the bay back" }
+
+  - name: Mount Sutro Open Space Reserve
+    land: United States
+    hex: 86283095fffffff
+    films: ["OI29avgcb2o"]
+    site: "https://www.ucsf.edu/news/2018/04/410171/ucsf-finalizing-plan-restore-health-mount-sutro-open-space-reserve"
+    effects:
+      ecosystem-services: { value: 2, why: "Plans to regenerate a drought-damaged urban forest" }
+      governance-and-institutions: { value: 1, why: "A public process shapes the long-term management plan" }
+      wellbeing: { value: 1, why: "Plans for community safety and public access" }
+
+  - name: New Forest Farms
+    land: United States
+    hex: 86275e297ffffff
+    films: ["XRhvrHeleoI", "RePJ3rJa1Wg"]
+    site: "http://newforest.farm"
+    effects:
+      food-and-agriculture: { value: 3, why: "Turned degraded corn land into a perennial farm over decades" }
+      ecosystem-services: { value: 2, why: "Built a perennial ecosystem on degraded land" }
+
+  - name: "Occidental Arts & Ecology Center"
+    land: United States
+    hex: 862831cafffffff
+    films: ["MrG_YEUx6Wg", "A4-VHpc7vcI", "R1KCoSm5t9E"]
+    site: "http://oaec.org"
+    effects:
+      community-and-resilence: { value: 3, why: "Trains whole communities to design for resilience" }
+      cultural: { value: 2, why: "Teaches ecological design and traditional knowledge" }
+      ecosystem-services: { value: 2, why: "Works to restore biological diversity and watersheds" }
+      food-and-agriculture: { value: 1, why: "Practises and teaches biointensive growing" }
+      water-availability: { value: 1, why: "Works on conservation hydrology" }
+      governance-and-institutions: { value: 1, why: "Supports democratic self-governance and organising" }
+
+  - name: Paicines Ranch
+    land: United States
+    hex: 8629a9327ffffff
+    films: ["AvEZxHYIhdw"]
+    site: "http://paicinesranch.com"
+    effects:
+      food-and-agriculture: { value: 2, why: "Planned grazing builds soil fertility" }
+
+  - name: Patagonia Provisions
+    land: United States
+    hex: 862830847ffffff
+    films: ["3Ezkp7Cteys"]
+    site: "http://www.patagoniaprovisions.com"
+    effects:
+      food-and-agriculture: { value: 2, why: "Film showcases pioneers of regenerative farming and fishing" }
+      cultural: { value: 2, why: "Tells how food can help restore land and water" }
+      business-and-trade: { value: 1, why: "A food brand backs restorative ways of sourcing" }
+
+  - name: Permaculture for the People
+    land: United States
+    hex: 862830817ffffff
+    films: ["R1KCoSm5t9E"]
+    site: "https://movementgeneration.org/"
+    effects:
+      cultural: { value: 2, why: "Training draws on traditional ways of living with land" }
+      community-and-resilence: { value: 2, why: "Builds resilience and independence with oppressed communities" }
+      food-and-agriculture: { value: 1, why: "Reconnects people with land through permaculture" }
+
+  - name: Planetary Healing
+    land: United States
+    hex: 862b8cb57ffffff
+    films: ["wOAyMCN2k60"]
+    site: "http://uvm.edu/giee/"
+    effects:
+      water-availability: { value: 3, why: "Living Machines clean wastewater with plants, animals and bacteria" }
+      habitat-and-infrastructure: { value: 2, why: "Builds ecological treatment works for towns, villages and schools" }
+      ecosystem-services: { value: 1, why: "Puts living communities to work in place of chemicals" }
+      cultural: { value: 1, why: "Books and essays spread ideas of ecological design" }
+
+  - name: Planting Justice
+    land: United States
+    hex: 862830987ffffff
+    films: ["_HtYKgXT774"]
+    effects:
+      economy-and-wealth: { value: 2, why: "Fair wages and benefits for formerly incarcerated people" }
+      community-and-resilence: { value: 2, why: "Helps people returning from prison rebuild lives nearby" }
+      food-and-agriculture: { value: 2, why: "Grows a wide range of edible and useful plants" }
+      wellbeing: { value: 1, why: "Steady work goes with far fewer returns to prison" }
+
+  - name: Planting Justice Farm
+    land: United States
+    hex: 8628308d7ffffff
+    films: ["RF5kG2i-mCs"]
+    site: "http://plantingjustice.org"
+    effects:
+      food-and-agriculture: { value: 2, why: "Orchard of many fruit varieties builds local food sovereignty" }
+      community-and-resilence: { value: 2, why: "Gives skills and resources to people affected by incarceration" }
+      water-availability: { value: 2, why: "About a mile of swales catches rain on the hillside" }
+      ecosystem-services: { value: 1, why: "Diverse trees and shrubs enrich an open hillside" }
+      economy-and-wealth: { value: 1, why: "Works for economic justice among people shut out of it" }
+
+  - name: Planting the Rain to Grow Abundance
+    land: United States
+    hex: 8648e8547ffffff
+    films: ["I2xDZlpInik"]
+    site: "https://www.harvestingrainwater.com"
+    effects:
+      water-availability: { value: 3, why: "Harvests rain to water plantings and soften floods" }
+      ecosystem-services: { value: 2, why: "Rain-fed plantings become green oases in dry neighbourhoods" }
+      cultural: { value: 2, why: "Books and teaching change how people see rain" }
+      community-and-resilence: { value: 1, why: "Neighbourhoods learn to plant rain together" }
+      food-and-agriculture: { value: 1, why: "Harvested water helps grow food on urban lots" }
+
+  - name: Polyface Farms
+    land: United States
+    hex: 862a8c59fffffff
+    films: ["KxTfQpv8xGA", "4Z75A_JMBx4"]
+    site: "http://www.polyfacefarms.com"
+    effects:
+      food-and-agriculture: { value: 2, why: "Unconventional, environmentally friendly farming for local eaters" }
+      community-and-resilence: { value: 1, why: "Farming supported by and serving the local community" }
+      business-and-trade: { value: 1, why: "Sells locally as a family farm" }
+      ecosystem-services: { value: 1, why: "Farms in ways meant to be kinder to the land" }
+
+  - name: Protecting Mauna Kea
+    land: United States
+    hex: 865d1038fffffff
+    films: ["hxdV7i54Rfc", "onERw0-ixLA"]
+    site: "https://en.wikipedia.org/wiki/Thirty_Meter_Telescope_protests"
+    effects:
+      cultural: { value: 3, why: "Native Hawaiians defend their most sacred mountain" }
+      governance-and-institutions: { value: 2, why: "Protest contests who decides what is built on the summit" }
+      community-and-resilence: { value: 2, why: "A camp of resistance gathered people around a shared cause" }
+
+  - name: Reforesting Mississippi Wetlands
+    land: United States
+    hex: 864459dafffffff
+    films: ["RxoSq8JhXg8"]
+    site: "https://www.thisamericanland.org"
+    effects:
+      ecosystem-services: { value: 2, why: "Flooded farmland returns to forested wetland habitat" }
+      water-availability: { value: 1, why: "Restored wetlands give water room on former fields" }
+      climate-change-intensity: { value: 1, why: "Returning trees take up some carbon" }
+      governance-and-institutions: { value: 1, why: "A federal programme supports the restoration" }
+
+  - name: Regen Network
+    land: United States
+    hex: 862a14ca7ffffff
+    films: ["3-EiBfqEclI"]
+    site: "https://www.regen.network"
+    effects:
+      ecosystem-services: { value: 2, why: "Technology meant to reward care for ecosystems" }
+      climate-change-intensity: { value: 1, why: "Aims to help reverse global warming" }
+      economy-and-wealth: { value: 1, why: "Seeks to let farmers earn while keeping ecosystems whole" }
+
+  - name: Regenerative Ranching
+    land: United States
+    hex: 86263682fffffff
+    films: ["RkoCY4E0Fj4", "N_NtNyvOyRM"]
+    site: "http://brownsranch.us"
+    effects:
+      food-and-agriculture: { value: 3, why: "Decades of no-till and cover crops produce food on healthier soil" }
+      ecosystem-services: { value: 2, why: "Diverse cropping and grazing encourage biodiversity and soil life" }
+      economy-and-wealth: { value: 2, why: "Grows food at much lower cost than chemical farming" }
+      climate-change-intensity: { value: 1, why: "Untilled, living soil can hold more carbon" }
+
+  - name: Restoring the Colorado River
+    land: United States
+    hex: 86485b8b7ffffff
+    films: ["bBFnld444iI", "lnb-Y0PvIAU"]
+    site: "http://changethecourse.us"
+    effects:
+      water-availability: { value: 2, why: "Works to get the river flowing to the sea again" }
+      ecosystem-services: { value: 1, why: "A living river would sustain the habitats along it" }
+
+  - name: Restoring the Redwoods
+    land: United States
+    hex: 86281c347ffffff
+    films: ["wW9w6eCQQkU"]
+    site: "https://www.scientificamerican.com/article/ancient-trees-sprout-new-life/"
+    effects:
+      ecosystem-services: { value: 2, why: "Archives the genetics of the largest trees before they are lost" }
+      climate-change-intensity: { value: 1, why: "Hopes to keep great trees going as the climate changes" }
+      cultural: { value: 1, why: "Draws attention to the worth of ancient trees" }
+
+  - name: Restoring the Snake River
+    land: United States
+    hex: 862888147ffffff
+    films: ["Gm290O6Rgr4", "DK5nUXkrz8o"]
+    site: "http://www.patagonia.com/new-localism/damnation.html"
+    effects:
+      ecosystem-services: { value: 2, why: "Calls for dam removal to reconnect wild salmon with spawning waters" }
+      water-availability: { value: 1, why: "Seeks a freer flowing river through the watershed" }
+      governance-and-institutions: { value: 1, why: "Argues for changing public decisions about four dams" }
+
+  - name: Rodale Institute Experimental Farm
+    land: United States
+    hex: 862a12617ffffff
+    films: ["FoHws3VVtrM"]
+    site: "http://rodaleinstitute.org"
+    effects:
+      food-and-agriculture: { value: 3, why: "Long-running research and teaching on organic farming" }
+      cultural: { value: 1, why: "Education and outreach spread organic farming knowledge" }
+      ecosystem-services: { value: 1, why: "Organic methods are studied as care for living soil" }
+
+  - name: San Clemente Dam Removal
+    land: United States
+    hex: 86291a6b7ffffff
+    films: ["AcpPC1qqwts"]
+    site: "http://www.sanclementedamremoval.org"
+    effects:
+      ecosystem-services: { value: 3, why: "Removing dams reopened river habitat for steelhead" }
+      water-availability: { value: 2, why: "River rerouted so water and sediment move downstream again" }
+      habitat-and-infrastructure: { value: 1, why: "Took out an unsafe dam that endangered the public" }
+      wellbeing: { value: 1, why: "Resolves a public safety risk" }
+
+  - name: Selah, the Bamberger Ranch Preserve
+    land: United States
+    hex: 864898987ffffff
+    films: ["ZSPkcpGmflE", "0DWCeEz_u74", "GJMsZ9Towtc"]
+    site: "https://www.facebook.com/bambergerranch/"
+    effects:
+      ecosystem-services: { value: 3, why: "Overgrazed ranch restored to native habitat rich in life" }
+      water-availability: { value: 3, why: "Grasses soak up rain and refill hillside aquifers" }
+      cultural: { value: 2, why: "Stewardship model is being taken up across the region" }
+      climate-change-intensity: { value: 1, why: "Recovered grassland soils can hold more carbon" }
+
+  - name: Sheep for Landscape Resilience
+    land: United States
+    hex: 8629ad0f7ffffff
+    films: ["1wKTDUEBDf8", "fIvFec0hR60"]
+    site: "http://www.fibershed.com/producers/kaos-sheep-outfit/"
+    effects:
+      food-and-agriculture: { value: 2, why: "Grazing flocks fertilise orchards and vineyards and yield meat" }
+      business-and-trade: { value: 2, why: "A family grazing service and wool and meat enterprise" }
+      ecosystem-services: { value: 1, why: "Grazing ties plant and animal cycles back together" }
+      climate-change-intensity: { value: 1, why: "Sheep replace fuel-burning mowers" }
+      energy-and-earth-resources: { value: 1, why: "Less fossil fuel used to cut vegetation" }
+
+  - name: Shire Beef
+    land: United States
+    hex: 862b8d967ffffff
+    films: ["JWkOJqkZyK8"]
+    site: "http://www.shirebeef.com"
+    effects:
+      food-and-agriculture: { value: 2, why: "Planned rotational grazing keeps pasture and cattle healthy" }
+      ecosystem-services: { value: 1, why: "Resting paddocks prevents overgrazing" }
+      economy-and-wealth: { value: 1, why: "Intensive grazing creates more farm work" }
+
+  - name: Singing Frogs Farm
+    land: United States
+    hex: 862831cb7ffffff
+    films: ["8uaE5mLtFgU"]
+    site: "http://blog.farmsreach.com/more-crops-per-drop-no-till-farming-combats-drought/"
+    effects:
+      food-and-agriculture: { value: 3, why: "No-till vegetable farm without machinery, with living soil" }
+      ecosystem-services: { value: 2, why: "Stopping tillage spares wildlife and revives soil life" }
+      business-and-trade: { value: 1, why: "Runs a strong community supported agriculture scheme" }
+      energy-and-earth-resources: { value: 1, why: "Farms without tractor or tiller" }
+      climate-change-intensity: { value: 1, why: "Undisturbed soil can keep more carbon" }
+
+  - name: Soil Health Academy
+    land: United States
+    hex: 8644eb79fffffff
+    films: ["19Nn3el67fg"]
+    site: "https://soilhealthacademy.org"
+    effects:
+      food-and-agriculture: { value: 3, why: "Hands-on training in regenerative soil practices for farmers" }
+      economy-and-wealth: { value: 1, why: "Teaches ways to cut input costs and raise profit" }
+      ecosystem-services: { value: 1, why: "Healthier soil builds resilience into the land" }
+      cultural: { value: 1, why: "Passes practical knowledge between experts and growers" }
+
+  - name: Soil Health Institute
+    land: United States
+    hex: 862a896d7ffffff
+    films: ["ntJouJhLM48"]
+    site: "http://www.livingsoilfilm.com"
+    effects:
+      food-and-agriculture: { value: 2, why: "Makes the case for farming that keeps soil productive" }
+      cultural: { value: 2, why: "Documentary and lesson plans teach the value of living soil" }
+      ecosystem-services: { value: 1, why: "Promotes soil as a foundation for biodiversity" }
+      climate-change-intensity: { value: 1, why: "Highlights soil as a store of carbon" }
+
+  - name: Soul Fire Farm
+    land: United States
+    hex: 862b89bb7ffffff
+    films: ["StygQm6YlwQ", "B0-DS6qnFTk", "kPaoepZj-yI"]
+    site: "http://www.soulfirefarm.org"
+    effects:
+      food-and-agriculture: { value: 3, why: "Grows and shares food and trains new farmers" }
+      community-and-resilence: { value: 3, why: "Builds food sovereignty and self-determination with communities" }
+      cultural: { value: 2, why: "Honours ancestral knowledge while working to end food racism" }
+      wellbeing: { value: 2, why: "Gets nourishing food to people who lack access" }
+      ecosystem-services: { value: 1, why: "Tends the land with sustainable farming" }
+
+  - name: Stemple Creek Ranch
+    land: United States
+    hex: 862831d87ffffff
+    films: ["NfpYzXan8GI"]
+    site: "https://stemplecreek.com"
+    effects:
+      food-and-agriculture: { value: 2, why: "Family ranch farming with cover crops and soil care" }
+      climate-change-intensity: { value: 2, why: "Works with the Marin Carbon Project to keep carbon in soil" }
+      ecosystem-services: { value: 1, why: "Cover crops feed the life of the soil" }
+
+  - name: Stewards of the Wild Sea
+    land: United States
+    hex: 862806277ffffff
+    films: ["vWYxjEaip7g"]
+    effects:
+      ecosystem-services: { value: 2, why: "Shows marine protected areas along the north coast" }
+      governance-and-institutions: { value: 2, why: "Protected areas set in law guard coastal waters" }
+      cultural: { value: 1, why: "Tells of people caring for the sea" }
+
+  - name: Stone Barns Center Carbon Farming
+    land: United States
+    hex: 862a10c5fffffff
+    films: ["IkquzM2sVWw"]
+    site: "https://nexusmedianews.com/an-opportunity-for-farmers-in-a-green-new-deal-f48f37fd6d3c"
+    effects:
+      food-and-agriculture: { value: 2, why: "A working farm practising resilient four-season agriculture" }
+      cultural: { value: 2, why: "Open to the public as a place to learn and experiment" }
+      climate-change-intensity: { value: 1, why: "Farms with attention to carbon in the soil" }
+      ecosystem-services: { value: 1, why: "Resilient farming cares for the land" }
+
+  - name: Tabula Rasa Farms
+    land: United States
+    hex: 8628f0b0fffffff
+    films: ["HprpuRYgcdI"]
+    effects:
+      water-availability: { value: 2, why: "Pond and earthworks hold water and rehydrate the farm" }
+      ecosystem-services: { value: 2, why: "Life returned to the land after water features went in" }
+      food-and-agriculture: { value: 1, why: "Better hydration supports the farm" }
+      habitat-and-infrastructure: { value: 1, why: "Built a natural swimming pond and earthworks" }
+
+  - name: Tending the Wild
+    land: United States
+    hex: 8629a1c1fffffff
+    films: ["TbxLv9EEzs8"]
+    site: "https://www.kcet.org/shows/tending-the-wild"
+    effects:
+      cultural: { value: 3, why: "Shares how Indigenous Californians have long tended the land" }
+      ecosystem-services: { value: 1, why: "Encourages traditional care for plants and animals" }
+
+  - name: The Aqueduct Between Us
+    land: United States
+    hex: 8629a100fffffff
+    films: ["V3xwN3nKDUg"]
+    site: "https://escholarship.org/content/qt9nn7v9z8/qt9nn7v9z8.pdf?t=ptaigr"
+    effects:
+      cultural: { value: 2, why: "Indigenous oral histories of water are recorded and shared" }
+      governance-and-institutions: { value: 1, why: "Raises questions of who holds rights to water" }
+      water-availability: { value: 1, why: "Deepens understanding of where city water comes from" }
+
+  - name: The Ecology Center
+    land: United States
+    hex: 8629a54b7ffffff
+    films: ["shKg1GTdJW8", "b81Jb_HSspI"]
+    site: "https://farmersfootprint.us/mark-evans/"
+    effects:
+      cultural: { value: 3, why: "Workshops and gatherings teach regenerative living" }
+      community-and-resilence: { value: 2, why: "Feasts and events bring neighbours together around nature" }
+      food-and-agriculture: { value: 2, why: "Creates edible landscapes in suburbs" }
+      ecosystem-services: { value: 1, why: "Brings more living diversity into suburban ground" }
+
+  - name: The Farm
+    land: United States
+    hex: 862649d17ffffff
+    films: ["8qa35qqUZqA", "igBHqdPLqSA"]
+    site: "https://thefarmcommunity.com"
+    effects:
+      community-and-resilence: { value: 3, why: "Intentional community sharing lives and resources since 1971" }
+      cultural: { value: 2, why: "Lives by nonviolence and respect for the earth" }
+      wellbeing: { value: 2, why: "Known for midwifery, natural childbirth and healthy diet" }
+      energy-and-earth-resources: { value: 1, why: "Explores alternative technologies" }
+      habitat-and-infrastructure: { value: 1, why: "A lasting shared settlement on its own land" }
+
+  - name: The Greenhorns
+    land: United States
+    hex: 862b8dd9fffffff
+    films: ["fZgadC1Zvng", "FZOfz1GoI6o"]
+    site: "http://www.thegreenhorns.net"
+    effects:
+      food-and-agriculture: { value: 2, why: "Recruits and supports a new generation of young farmers" }
+      community-and-resilence: { value: 2, why: "Connects young farmers through events and networks" }
+      cultural: { value: 2, why: "Media and art raise the profile of farming life" }
+      economy-and-wealth: { value: 1, why: "Helps people find paths into farm careers" }
+
+  - name: The Krater Garden
+    land: United States
+    hex: 862893b87ffffff
+    films: ["uh07shdxCL8", "hTjeQv-x8TQ"]
+    site: "http://www.elementalecosystems.com"
+    effects:
+      food-and-agriculture: { value: 1, why: "A large sunken garden built for growing" }
+      water-availability: { value: 1, why: "Shaped earth holds water in the garden" }
+      ecosystem-services: { value: 1, why: "Permaculture earthworks make new habitat" }
+
+  - name: The Land Institute
+    land: United States
+    hex: 8626e0c9fffffff
+    films: ["dMBLmPJ1M94"]
+    site: "https://landinstitute.org"
+    effects:
+      food-and-agriculture: { value: 3, why: "Decades of research on perennial grains and polycultures" }
+      ecosystem-services: { value: 2, why: "Aims for farming that works like a natural ecosystem" }
+      cultural: { value: 1, why: "Asks that wild nature be the standard for farming" }
+      climate-change-intensity: { value: 1, why: "Perennial roots can keep carbon in the soil" }
+
+  - name: The Perennial Restaurant and Bar
+    land: United States
+    hex: 86283082fffffff
+    films: ["TaQRmuklnzg"]
+    site: "http://www.theperennialsf.com"
+    effects:
+      business-and-trade: { value: 1, why: "A restaurant built around climate-minded food" }
+      food-and-agriculture: { value: 1, why: "Creates demand for perennial foods" }
+      climate-change-intensity: { value: 1, why: "Uses perennial foods to counter climate change" }
+
+  - name: Thunder Valley Community Development Corporation
+    land: United States
+    hex: 862612947ffffff
+    films: ["-6aBQ09SjNI", "9HVNG1LXpqs"]
+    site: "http://thundervalley.org"
+    effects:
+      habitat-and-infrastructure: { value: 3, why: "Builds a new community with eco-friendly design" }
+      community-and-resilence: { value: 3, why: "Oglala Lakota people shape their own community" }
+      cultural: { value: 2, why: "Design rests on Lakota values joined with innovation" }
+      economy-and-wealth: { value: 1, why: "Seeks prosperity for the Oglala Lakota nation" }
+      wellbeing: { value: 1, why: "Aims to secure the wellbeing of its people" }
+
+  - name: TreePeople
+    land: United States
+    hex: 8629a18b7ffffff
+    films: ["wJqUEv_DwMA"]
+    effects:
+      water-availability: { value: 2, why: "Trees reconnect city streets with their watersheds" }
+      community-and-resilence: { value: 2, why: "Prepares neighbourhoods for more severe weather" }
+      habitat-and-infrastructure: { value: 2, why: "Rebuilds streets to work with rain" }
+      ecosystem-services: { value: 1, why: "Brings trees back into the city" }
+      economy-and-wealth: { value: 1, why: "Links watershed work to lasting local jobs" }
+
+  - name: Weaving Earth
+    land: United States
+    hex: 86283152fffffff
+    films: ["WYeA0UEZdow"]
+    site: "https://weavingearth.org"
+    effects:
+      cultural: { value: 2, why: "Fosters a worldview of connection with all life" }
+      wellbeing: { value: 1, why: "Supports holistic health through practices of connection" }
+      community-and-resilence: { value: 1, why: "Develops leaders and relationships within communities" }
+
+  - name: White Oak Pastures
+    land: United States
+    hex: 8644e3167ffffff
+    films: ["XXHaptdfq90", "UoSl-ywW7kw", "lZMQDKrnAt4", "zwZzMEYiQtE", "PpaI0QS_YC0"]
+    site: "http://www.whiteoakpastures.com"
+    effects:
+      food-and-agriculture: { value: 2, why: "Multigenerational family farm working with nature" }
+      business-and-trade: { value: 1, why: "Makes and sells artisan farm products with fair practices" }
+      ecosystem-services: { value: 1, why: "Farms with care for the land" }
+      economy-and-wealth: { value: 1, why: "Sustains livelihoods for the people who work there" }
+
+  - name: Wild Idea Buffalo Co
+    land: United States
+    hex: 86261650fffffff
+    films: ["UUYBb750_dU"]
+    site: "http://www.patagoniaprovisions.com/pages/buffalo-conservation"
+    effects:
+      ecosystem-services: { value: 2, why: "Bison grazing restores prairie soil and biodiversity" }
+      food-and-agriculture: { value: 2, why: "Raises buffalo on regeneratively grazed grassland" }
+      climate-change-intensity: { value: 1, why: "Healthier grassland soils draw down carbon" }
+      business-and-trade: { value: 1, why: "Ranch enterprise partnered with Patagonia" }
+      water-availability: { value: 1, why: "Better soil holds more water" }
+
+  - name: Wild Oyster Project
+    land: United States
+    hex: 862830827ffffff
+    films: ["-jZS_LsPVzc"]
+    site: "https://wildoysters.org"
+    effects:
+      ecosystem-services: { value: 2, why: "Works to bring wild oysters back to San Francisco Bay" }
+      community-and-resilence: { value: 2, why: "Volunteers and students take part in stewardship" }
+      water-availability: { value: 1, why: "Oyster reefs help make the bay cleaner" }
+
+  - name: Mapping the Way
+    land: Yukon First Nations
+    hex: 861386707ffffff
+    films: ["eB11J3KAfcQ"]
+    site: "https://www.mappingtheway.ca"
+    effects:
+      governance-and-institutions: { value: 3, why: "Land claims led to self-government for 11 First Nations" }
+      cultural: { value: 2, why: "A people secured the right to shape their own future" }
+      community-and-resilence: { value: 1, why: "Leaders organised for the coming generations" }
+
+  - name: Betterworld Mine Regeneration
+    land: Zambia
+    hex: 86960169fffffff
+    films: ["M1_u4aIkU0k"]
+    site: "https://betterworldenergy.org/"
+    effects:
+      ecosystem-services: { value: 2, why: "Plants Pongamia to revive soil on copper tailings" }
+      economy-and-wealth: { value: 2, why: "Aims to create lasting jobs after mining" }
+      energy-and-earth-resources: { value: 1, why: "Plans bioenergy from the trees" }
+      business-and-trade: { value: 1, why: "Plans bio-based products from the plantations" }
+      wellbeing: { value: 1, why: "Meant to improve life for people living near the mine" }
+
+  - name: Africa Centre for Holistic Management
+    land: Zimbabwe
+    hex: 8697511b7ffffff
+    films: ["vpTHi7O66pI", "JxgDcBHTFm4", "mtQBoMoqc9U"]
+    site: "http://www.africacentreforholisticmanagement.org/"
+    effects:
+      ecosystem-services: { value: 2, why: "Works to reclaim degraded grassland from turning to desert" }
+      food-and-agriculture: { value: 2, why: "Uses grazing management to care for rangeland" }
+      climate-change-intensity: { value: 1, why: "Holding back desertification helps limit warming" }
+      community-and-resilence: { value: 1, why: "Seeks to keep grazing societies from breaking down" }
+
+  - name: Chikukwa Ecological Land Use Community Trust
+    land: Zimbabwe
+    hex: 869703d1fffffff
+    films: ["19_o4WPwtxk"]
+    site: "https://sustainableagriculturezimbabwe.wordpress.com/2013/08/29/chikukwa-ecological-land-use-community-trust-celuct/"
+    effects:
+      food-and-agriculture: { value: 3, why: "Over 20 years of agroecology has strengthened village food security" }
+      community-and-resilence: { value: 3, why: "Village-led work with field days and farmer exchange" }
+      water-availability: { value: 2, why: "Water management systems conserve water on the slopes" }
+      ecosystem-services: { value: 2, why: "Restored tree cover and checked soil erosion" }
+      cultural: { value: 1, why: "Seed fairs and saved seed keep local knowledge alive" }
+
+  - name: Muonde Trust Rainwater Harvesting
+    land: Zimbabwe
+    hex: 86970c337ffffff
+    films: ["22V4vUtNC8Q"]
+    site: "https://www.muonde.org"
+    effects:
+      water-availability: { value: 3, why: "Spreads proven water harvesting in a drought-prone area" }
+      food-and-agriculture: { value: 2, why: "Farmers share irrigation and permaculture methods" }
+      community-and-resilence: { value: 2, why: "Farmer-to-farmer networks back local innovation" }
+      cultural: { value: 2, why: "Supports indigenous ties between spirit, community and ecology" }
+      ecosystem-services: { value: 1, why: "Catchment care helps conserve remaining soil" }

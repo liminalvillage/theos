@@ -47,26 +47,31 @@
   </div>
 </section>
 
-<nav class="contents column" aria-labelledby="contents-title">
+<nav class="contents column" id="contents" aria-labelledby="contents-title">
   <h2 id="contents-title">Contents</h2>
   <ol class="veil">
     {#each data.chapters as c (c.slug)}
-      <li><a href="#{c.slug}">{c.title}</a></li>
+      <li><a class="quiet-link ink" href="#{c.slug}">{c.title}</a></li>
     {/each}
   </ol>
 </nav>
 
-{#each data.chapters as c (c.slug)}
+{#each data.chapters as c, i (c.slug)}
+  {@const next = data.chapters[i + 1]}
   <section class="chapter column" id={c.slug} aria-labelledby="{c.slug}-title">
-    <header>
-      <div class="title">
-        <span class="numeral" aria-hidden="true">{c.numeral}</span>
-        <h2 id="{c.slug}-title">{c.title}</h2>
-      </div>
-      {#if c.summary}<p class="summary">{c.summary}</p>{/if}
+    <header class="title">
+      <span class="numeral" aria-hidden="true">{c.numeral}</span>
+      <h2 id="{c.slug}-title">{c.title}</h2>
     </header>
-    <div class="prose veil">
-      <Prose parts={c.parts} />
+    <div class="veil">
+      {#if c.summary}<p class="standfirst">{c.summary}</p>{/if}
+      <div class="prose">
+        <Prose parts={c.parts} />
+      </div>
+      <p class="crumb turn">
+        <a href="#contents">Contents</a>
+        {#if next}<a href="#{next.slug}">Next: {next.numeral}, {next.title}</a>{/if}
+      </p>
     </div>
   </section>
 {/each}
@@ -98,10 +103,8 @@
     padding-bottom: clamp(2rem, 7vh, 4.5rem);
   }
   .name {
-    /* above the veil under it, whose feathered top would dim the descenders */
-    position: relative;
-    z-index: 1;
-    font-size: clamp(2.5rem, 11.5vw, 4.4rem);
+    /* Enlarged text stops growing at the width of the screen. */
+    font-size: clamp(min(2.5rem, 13vw), 11.5vw, 4.4rem);
     line-height: 0.98;
     letter-spacing: -0.015em;
   }
@@ -119,23 +122,12 @@
   .hero .veil {
     margin-top: 1.5rem;
   }
-  .lede {
-    color: var(--ink-soft);
-    text-wrap: pretty;
-  }
-  .actions {
-    margin-top: 1.7rem;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.8rem 1.6rem;
-  }
 
   .contents {
     margin-top: clamp(3rem, 12vh, 7rem);
   }
   .contents h2 {
-    font-size: 1.3rem;
+    font-size: var(--text-h3);
     font-style: italic;
     color: var(--ink-soft);
   }
@@ -143,7 +135,7 @@
     margin: 1rem 0 0;
     padding-left: 2.4em;
     list-style: upper-roman;
-    font-size: 1.15rem;
+    font-size: var(--text-item);
     line-height: 1.3;
   }
   .contents li {
@@ -157,46 +149,57 @@
     font-size: 0.85em;
   }
   .contents a {
-    color: var(--ink);
-    text-decoration: none;
+    overflow-wrap: anywhere;
   }
-  .contents a:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 0.06em;
+  /* A finger's height for each line, in place of the space between them. Flex keeps the numeral on a title's first line. */
+  @media (pointer: coarse) {
+    .contents a {
+      display: inline-flex;
+      padding-block: 0.36rem;
+    }
+    .contents li + li {
+      margin-top: 0;
+    }
   }
 
-  /* A chapter opens on the bare figure; its text follows under the veil. */
+  /* A chapter's title stands on the bare figure; its text follows under the veil. */
   .chapter {
     padding-top: clamp(7rem, 30vh, 15rem);
   }
-  .chapter header {
-    margin-bottom: 3.4rem;
+  .chapter .prose {
+    margin-top: 3.4rem;
   }
-  .chapter h2 {
-    font-size: clamp(2.1rem, 4.6vw, 3.3rem);
+  .chapter h2,
+  .onward h2 {
+    font-size: var(--title-chapter);
   }
   .numeral {
     display: block;
     margin-bottom: 0.5rem;
-    font-size: 1.3rem;
+    font-size: var(--text-h3);
     letter-spacing: 0.08em;
     color: var(--accent);
   }
-  /* The chapter in one sentence, set like a sector's summary. */
-  .summary {
-    margin-top: 1rem;
-    font-size: 1.2rem;
-    font-style: italic;
-    line-height: 1.4;
-    color: var(--ink-soft);
-    text-wrap: pretty;
+  /* The way on at a chapter's end, and the way back to all of them. */
+  .turn {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.6rem;
+    margin-top: 3rem;
+  }
+  @media (pointer: coarse) {
+    .turn {
+      row-gap: 0;
+    }
+    .turn a {
+      padding-block: 0.45rem;
+    }
   }
 
   .onward {
     padding-top: clamp(7rem, 30vh, 15rem);
   }
   .onward h2 {
-    font-size: clamp(1.9rem, 3.8vw, 2.7rem);
     margin-bottom: 3.2rem;
   }
   .onward .veil > p:first-child {
@@ -211,7 +214,21 @@
     .name {
       font-size: clamp(3.6rem, 6.2vw, 5.6rem);
     }
-    /* The numeral hangs in the margin, as in a treatise. */
+  }
+  /* A screen on its side is low: the title leaves room for the first words under it. */
+  @media (max-height: 30rem) {
+    .hero {
+      padding-top: calc(var(--head) + 1rem);
+    }
+    .name {
+      font-size: clamp(min(2.2rem, 13vw), 11.5vh, 4.4rem);
+    }
+    .hero .veil {
+      margin-top: 1rem;
+    }
+  }
+  /* The numeral hangs in the margin, as in a treatise, once the margin is wide enough for VIII. */
+  @media (min-width: 90rem) {
     .title {
       position: relative;
     }
@@ -219,8 +236,7 @@
       position: absolute;
       right: 100%;
       bottom: 0.42em;
-      margin: 0 1.1rem 0 0;
-      font-size: 1.25rem;
+      margin: 0 0.8rem 0 0;
       white-space: nowrap;
     }
   }

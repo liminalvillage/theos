@@ -3,6 +3,7 @@
 
 import { env } from "$env/dynamic/private";
 import { marked } from "marked";
+import { cellOf } from "$lib/place.js";
 import { normalize, type Quest, type RawWork, type Work } from "$lib/work/model";
 import { moves, prophecy } from "$lib/work/moves";
 import { sectorRefs, sectors } from "./content";
@@ -15,7 +16,7 @@ export function work(): Work {
   if (cached) return cached;
   const raw = files["/generated/work.json"] as RawWork | undefined;
   if (!raw) throw new Error('There is no generated/work.json. Run "pnpm work" to read THΞOS Work.');
-  cached = normalize(raw, sectorRefs());
+  cached = normalize(raw, sectorRefs(), cellOf);
   return cached;
 }
 

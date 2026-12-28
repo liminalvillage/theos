@@ -14,10 +14,13 @@
 // linked to it as its host. The pointers stay live when the profile changes;
 // run this again when a change adds or drops a sector.
 //
-// The file is one entry like those in scripts/projects-seed.yaml.
+// The file is one entry like those in scripts/projects-seed.yaml. Its `hex`
+// (an H3 cell) or `at` (the town's latitude and longitude) becomes the home
+// cell in the project's own settings, no finer than a town.
 
 import { readFileSync } from "node:fs";
 import { parse } from "yaml";
+import { acrossKm, cellOf, PLACE_RES, whereOf } from "../src/lib/place.js";
 import { FRAMEWORK_ID, readProfile } from "../src/lib/projects/profile.js";
 import { connect, finish, flag, frameworkOf, option, readProjects, sleep, speaksFor } from "./holons.mjs";
 import { sectorsFromBook } from "./sectors.mjs";
@@ -34,9 +37,14 @@ function check(raw, keys) {
 }
 
 const given = file ? parse(readFileSync(file, "utf8")) : null;
+const cell = given ? (cellOf(given.hex) ?? cellOf(given.at)) : null;
+if (given && (given.hex ?? given.at) != null && !cell) {
+  throw new Error("Its place could not be read. Give `hex` as an H3 cell, or `at` as [latitude, longitude].");
+}
 if (given) {
   const { effects, label } = check(given, sectorsFromBook().map((s) => s.key));
   console.log(`${given.name}: ${label}`);
+  if (cell) console.log(`  at ${cell}, about ${acrossKm(PLACE_RES)} km across, centred on ${whereOf(cell).at.join(", ")}`);
   for (const [key, e] of Object.entries(effects)) console.log(`  ${e.value > 0 ? "+" : ""}${e.value} ${key}${e.why ? `: ${e.why}` : ""}`);
 }
 if (!flag("write")) {
@@ -47,7 +55,7 @@ if (!flag("write")) {
 const master = process.env.THEOS_HOLON?.trim();
 if (!master) throw new Error("Set THEOS_HOLON to the master holon's id.");
 const { foundNewHolon } = await import("@holons/core/protocol");
-const { readHolonSettings } = await import("@holons/core/settings");
+const { patchSettings, readHolonSettings } = await import("@holons/core/settings");
 const { publishToFederation, removeFederationPartner, setFederationPartner, getFederationSnapshot } = await import(
   "@holons/core/federation"
 );
@@ -70,6 +78,16 @@ if (given) {
   const record = { id: holon, name, description, place, sector, framework: FRAMEWORK_ID, effects };
   await hs.put(holon, "projects", Object.fromEntries(Object.entries(record).filter(([, v]) => v !== undefined)));
   await sleep(250);
+  if (cell) {
+    // Taking "could not read" for "empty" would write over the project's other settings.
+    const settings = await readHolonSettings(hs, holon);
+    if (!settings) console.log("Its settings could not be read, so its place was not written. Run this again.");
+    else if (settings.hex !== cell) {
+      await patchSettings(hs, holon, { hex: cell });
+      await sleep(250);
+      console.log(`home cell: ${cell}`);
+    }
+  }
 }
 
 const project = await hs.get(holon, "projects", holon);

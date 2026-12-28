@@ -8,3 +8,5 @@ vite.config.ts.timestamp-*
 graphify-out
 /content
 /generated
+# Local work products (screenshots, recordings, logs): never committed.
+/.local

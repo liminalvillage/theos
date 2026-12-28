@@ -45,8 +45,14 @@ export function frameworkOf(settings) {
   return f?.id === FRAMEWORK_ID && Array.isArray(f.sectors) ? f : null;
 }
 
-/** Every project the sectors hold, once each. A project's record lives in its own holon; the sectors point to it. */
+/**
+ * Every project the sectors hold, once each. A project's record lives in its
+ * own holon; the sectors point to it. Its place is its holon's home cell
+ * (`settings.hex`), as for any holon, so a Holons app and this site agree.
+ */
 export async function readProjects(hs, framework) {
+  const { readSettingsHex } = await import("@holons/core/federation");
   const lists = await Promise.all(framework.sectors.map((s) => hs.getAll(s.holon, "projects")));
-  return [...new Map(lists.flat().filter((p) => p?.id && !p._deleted).map((p) => [p.id, p])).values()];
+  const projects = [...new Map(lists.flat().filter((p) => p?.id && !p._deleted).map((p) => [p.id, p])).values()];
+  return Promise.all(projects.map(async ({ hex: _, ...p }) => ({ ...p, hex: (await readSettingsHex(hs, p.id)) ?? undefined })));
 }

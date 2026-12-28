@@ -22,57 +22,52 @@
 </svelte:head>
 
 <div class="column">
-  <h1>12 SECTors</h1>
-  <p class="status">
-    Twelve lenses on one interconnected whole. Each sector is a first draft of how the protocol
-    would help in that field{unwritten ? `; ${unwritten} still wait to be written` : ""}, and
-    each {unwritten ? "written one " : ""}names one small thing to build first.
-    <a href="/projects/">Projects</a> belong to the sector they help most.
-    The <a href="/navigator/">navigator</a> moves between the whole and its parts.
-  </p>
+  <h1 class="page-title">12 SECTors</h1>
+  <div class="veil">
+    <p class="lede">
+      Twelve lenses on one interconnected whole. Each sector is a first draft of how the protocol
+      would help in that field{unwritten ? `; ${unwritten} still wait to be written` : ""}, and
+      each {unwritten ? "written one " : ""}names one small thing to build first.
+      <a href="/projects/">Projects</a> belong to the sector they help most.
+      The <a href="/navigator/">navigator</a> moves between the whole and its parts.
+    </p>
 
-  <ol class="sectors veil">
-    {#each data.sectors as s (s.slug)}
-      <li class:pointed={pointed.slug === s.slug} style:--sector="var(--sector-{s.number})">
-        <a
-          href="/sectors/{s.slug}/"
-          onpointerenter={() => (pointed.slug = s.slug)}
-          onpointerleave={() => (pointed.slug = null)}
-          onfocus={() => (pointed.slug = s.slug)}
-          onblur={() => (pointed.slug = null)}
-        >
-          {s.title}
-        </a>
-        {#if !s.written}<span class="unwritten">not written yet</span>{/if}
-        {#if s.summary}<p class="summary">{s.summary}</p>{/if}
-      </li>
-    {/each}
-  </ol>
+    <ol class="sectors">
+      {#each data.sectors as s (s.slug)}
+        <li class:pointed={pointed.slug === s.slug} style:--sector="var(--sector-{s.number})">
+          <a
+            class="quiet-link"
+            href="/sectors/{s.slug}/"
+            onpointerenter={() => (pointed.slug = s.slug)}
+            onpointerleave={() => (pointed.slug = null)}
+            onfocus={() => (pointed.slug = s.slug)}
+            onblur={() => (pointed.slug = null)}
+          >
+            {s.title}
+          </a>
+          {#if !s.written}<span class="note unwritten">not written yet</span>{/if}
+          {#if s.summary}<p class="summary">{s.summary}</p>{/if}
+        </li>
+      {/each}
+    </ol>
+  </div>
 
   <section class="essay" aria-labelledby="slicing-title">
-    <header>
-      <h2 id="slicing-title">Slicing the Pie</h2>
-      {#if data.slicing.summary}<p class="sub">{data.slicing.summary}</p>{/if}
-    </header>
-    <div class="prose veil">
-      <Prose parts={data.slicing.parts} />
+    <h2 id="slicing-title">Slicing the Pie</h2>
+    <div class="veil">
+      {#if data.slicing.summary}<p class="standfirst">{data.slicing.summary}</p>{/if}
+      <div class="prose">
+        <Prose parts={data.slicing.parts} />
+      </div>
     </div>
   </section>
 </div>
 
 <style>
-  h1 {
-    font-size: clamp(2.6rem, 6vw, 4.2rem);
-  }
-  .status {
-    margin-top: 1.1rem;
-    color: var(--ink-soft);
-    text-wrap: pretty;
-  }
   .sectors {
     margin: 2.6rem 0 0;
     padding-left: 2.2em;
-    font-size: 1.15rem;
+    font-size: var(--text-item);
     line-height: 1.3;
   }
   .sectors li {
@@ -83,7 +78,7 @@
   }
   .summary {
     margin-top: 0.15em;
-    font-size: 0.82em;
+    font-size: var(--text-s);
     line-height: 1.4;
     color: var(--ink-soft);
     text-wrap: pretty;
@@ -94,35 +89,23 @@
   }
   .sectors a {
     color: var(--sector);
-    text-decoration: none;
   }
-  .sectors .pointed a,
-  .sectors a:hover {
+  /* Also while the wheel points at it. */
+  .sectors .pointed a {
     text-decoration: underline;
     text-decoration-thickness: 0.06em;
   }
   .unwritten {
     margin-left: 0.5em;
-    font-size: 0.8em;
-    font-style: italic;
-    color: var(--muted);
     white-space: nowrap;
   }
   .essay {
     margin-top: clamp(6rem, 24vh, 12rem);
   }
-  .essay header {
-    margin-bottom: 3.2rem;
-  }
   .essay h2 {
-    font-size: clamp(2.1rem, 4.6vw, 3.3rem);
+    font-size: var(--title-chapter);
   }
-  .sub {
-    margin-top: 0.7rem;
-    font-size: 1.2rem;
-    font-style: italic;
-    line-height: 1.4;
-    color: var(--ink-soft);
-    text-wrap: pretty;
+  .essay .prose {
+    margin-top: 3.2rem;
   }
 </style>

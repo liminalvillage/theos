@@ -9,12 +9,7 @@
 
 <style>
   .work {
-    padding-top: calc(var(--head) + 3rem);
+    padding-top: var(--page-top);
     padding-bottom: 4rem;
-  }
-  @media (min-width: 60rem) {
-    .work {
-      padding-top: calc(var(--head) + clamp(2.5rem, 12vh, 7rem));
-    }
   }
 </style>

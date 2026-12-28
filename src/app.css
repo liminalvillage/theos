@@ -4,18 +4,52 @@
   backdrop (components/Backdrop.svelte) reads them from here.
 */
 
+/* What both themes share. */
 :root {
   --font: "EB Garamond Variable", "EB Garamond", Garamond, "Iowan Old Style",
     "Palatino Linotype", Palatino, Georgia, serif;
 
-  --gutter: clamp(1.25rem, 6vw, 6.5rem);
-  --measure: 34rem;
-  --head: 4.25rem;
+  /* Sizes of type, smallest first. */
+  --text-xs: 0.86rem; /* meta, status, captions, footer */
+  --text-note: 0.9rem;
+  --text-s: 0.95rem; /* nav, crumb, asides */
+  --text-item: 1.15rem; /* titles of items in a list */
+  --text-lede: 1.2rem; /* lede and standfirst, line-height 1.4 */
+  --text-h3: 1.3rem;
+  --text-h2: 1.7rem; /* a heading inside a page */
+  --title-section: clamp(1.8rem, 3.4vw, 2.2rem); /* never under --text-h2 */
+  --title-chapter: clamp(2.1rem, 4.6vw, 3.3rem);
+  --title-detail: clamp(2.3rem, 5vw, 3.6rem); /* sector, quest, navigator, 404 */
+  --title-page: clamp(2.6rem, 6vw, 4.2rem);
+
+  --radius: 0.4rem;
+  --fade: 0.15s;
+
+  /* On a phone held sideways the gutter also clears the notch. */
+  --gutter: max(
+    clamp(1.25rem, 6vw, 6.5rem),
+    env(safe-area-inset-left, 0px),
+    env(safe-area-inset-right, 0px)
+  );
+  /* About 78 characters to a line. */
+  --measure: 30rem;
+  /* The header bar: its own height, and the status bar it lies under. */
+  --bar: 4.25rem;
+  --head: calc(var(--bar) + env(safe-area-inset-top, 0px));
+  /* Where a page's first line starts. */
+  --page-top: calc(var(--head) + 3rem);
+
+  /* The plate under diagrams drawn for white paper, the same in both themes. */
+  --plate: #fffcf5;
 
   /* The centre of the geometry, in % of the stage (read by the backdrop). */
   --dial-x: 50;
   --dial-y: 30;
+}
 
+/* Night is also worn by anything marked for it, whatever the page wears: the map, which lies on dark ground. */
+:root,
+[data-theme="dark"] {
   color-scheme: dark;
   --paper: #120e22;
   --paper-deep: #0b0817;
@@ -26,6 +60,7 @@
   --accent: #e3bf6a;
   --accent-deep: #b8933f;
   --accent-ink: #f0d38f;
+  --accent-hover: #f0d38f;
   --on-accent: #221805;
   --second: #aa92ec;
   /* One colour per sector, by its number. Each reads as text on this theme's paper. */
@@ -58,6 +93,7 @@
   --accent: #6a3fa6;
   --accent-deep: #512f82;
   --accent-ink: #57338c;
+  --accent-hover: #512f82;
   --on-accent: #ffffff;
   --second: #966e1e;
   --sector-1: #9c5301;
@@ -80,8 +116,22 @@
 
 @media (min-width: 60rem) {
   :root {
+    --page-top: calc(var(--head) + clamp(2.5rem, 12vh, 7rem));
     --dial-x: 72;
     --dial-y: 50;
+  }
+}
+
+/* A phone on its side has little height to give to a bar. */
+@media (max-height: 30rem) {
+  :root {
+    --bar: 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --fade: 0s;
   }
 }
 
@@ -109,6 +159,13 @@ html {
   scroll-padding-top: calc(var(--head) + 1rem);
 }
 
+/* Whoever sets their own colours gets them plain, without the skin's gradients behind the text. */
+@media (forced-colors: active) {
+  html {
+    background: Canvas;
+  }
+}
+
 /* Jumps within a page glide; a new page opens at its top at once. */
 @media (prefers-reduced-motion: no-preference) {
   html:not(.navigating) {
@@ -121,12 +178,19 @@ body {
   min-height: 100svh;
   display: flex;
   flex-direction: column;
+  /* A veil may reach a scrollbar's width past the edge. */
+  overflow-x: clip;
 }
 
+/* The z-index makes this the ground every veil lies on: above the canvas, below all text. */
 main {
   position: relative;
   z-index: 1;
   flex: 1;
+}
+/* The skip link moves focus here; the whole page needs no ring. */
+main:focus {
+  outline: none;
 }
 
 h1,
@@ -163,6 +227,30 @@ a:hover {
   background: color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
+/*
+  A link that leaves the site says so with a small arrow. The arrow is taken
+  out of the line and the link leaves it room: so it is not underlined, and it
+  never wraps without the word before it. The variation selector keeps phones
+  from drawing it as an emoji.
+*/
+:is(main, footer) a[href^="http"]:not(.button, .mapboxgl-map *) {
+  position: relative;
+  padding-inline-end: 0.85em;
+}
+:is(main, footer) a[href^="http"]:not(.button, .mapboxgl-map *, .mapboxgl-ctrl *)::after {
+  content: "\202F\2197\FE0E";
+  content: "\202F\2197\FE0E" / "";
+  position: absolute;
+  /* No top or bottom: it stays where the text ends, whatever padding the link has.
+     Being smaller it would ride high in the line, so it is let down to the baseline. */
+  margin-top: calc(0.125lh + 0.09em);
+  font-size: 0.8em;
+  line-height: inherit;
+  white-space: nowrap;
+  font-style: normal;
+  color: var(--muted);
+}
+
 img {
   max-width: 100%;
   height: auto;
@@ -193,13 +281,28 @@ img {
   max-width: var(--measure);
 }
 
+/* A page that sets no top of its own: its first line clears the header, its last the footer. */
+.page {
+  padding-top: var(--page-top);
+  padding-bottom: 4rem;
+}
+
 /*
   A veil of the ground colour behind running text, so the geometry stays a
-  background there. Headings stand outside it, on the open figure.
+  background there. Headings may stand outside it, on the open figure. It lies
+  behind all of main's text, so its feathered edges never dim a neighbour.
+
+  One veil for each run of text: blocks that follow one another share one
+  wrapper, <div class="veil">, and are not veiled themselves. Two veils one
+  after the other would leave a bright gap or a dark band where their edges
+  meet. A veil inside a veil draws nothing, so a block that brings its own can
+  go in a wrapper as it is. Veil two neighbours apart only when at least 5rem
+  lies between them. A veil must start at the gutter: a box with a border or an
+  indent goes inside one. Nothing around it inside main may be a stacking
+  context (opacity, transform, z-index), or it dims the text before it again.
 */
 .veil {
   position: relative;
-  isolation: isolate;
 }
 .veil::before {
   content: "";
@@ -211,31 +314,180 @@ img {
   mask-image: linear-gradient(to bottom, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
   pointer-events: none;
 }
+.veil .veil::before {
+  content: none;
+}
+/* The text is narrower than a tablet: the veil still runs to the screen's edge. */
+@media (max-width: 59.99rem) {
+  .veil::before {
+    right: calc(100% + var(--gutter) - 100vw);
+  }
+}
+/* Solid as far as the text runs, then thinning towards the figure. */
 @media (min-width: 60rem) {
   .veil::before {
     inset: -2.5rem -9rem -2.5rem calc(-1 * var(--gutter));
     background: linear-gradient(
       to right,
-      color-mix(in srgb, var(--paper) 88%, transparent) 0 72%,
+      color-mix(in srgb, var(--paper) 88%, transparent) 0 calc(100% - 9rem),
       transparent
     );
   }
 }
 
+/* ── Shared parts of a page ─────────────────────────────────────────────── */
+
+/* The h1 of a page that opens a part of the site. */
+.page-title {
+  font-size: var(--title-page);
+}
+/* The h1 of one thing: a sector, a quest, a place in the navigator. */
+.detail-title {
+  font-size: var(--title-detail);
+}
+/* The path back, in italics above an h1. */
+.crumb {
+  font-size: var(--text-s);
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.crumb + h1 {
+  margin-top: 0.6rem;
+}
+/* What a page is about, under its h1. */
+.lede {
+  margin-top: 1.1rem;
+  font-size: var(--text-lede);
+  line-height: 1.4;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+/* One sentence that sums up a chapter or a sector, under its title. */
+.standfirst {
+  margin-top: 1rem;
+  font-size: var(--text-lede);
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+/* A closing remark, apart from the text: where to propose, what to change. */
+.aside {
+  margin-top: 3rem;
+  font-size: var(--text-s);
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+/* A few words beside an item: where it is, what it waits for. */
+.note {
+  font-size: var(--text-note);
+  font-style: italic;
+  color: var(--muted);
+}
+
+/* A link whose place already says it is one: underlined only when pointed at. */
+.quiet-link {
+  text-decoration: none;
+}
+.quiet-link:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+}
+/* The same in the colour of the text, for titles in a list. */
+a.quiet-link.ink {
+  color: var(--ink);
+}
+a.quiet-link.ink:hover {
+  color: var(--accent-ink);
+}
+
+/* The one thing to do next. The clear border is its edge in forced colours. */
 .button {
   display: inline-block;
-  padding: 0.5em 1.35em 0.56em;
+  padding: calc(0.5em - 1px) calc(1.35em - 1px) calc(0.56em - 1px);
+  border: 1px solid transparent;
   border-radius: 999px;
   background: var(--accent);
   color: var(--on-accent);
-  text-decoration: none;
+  font: inherit;
   font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
 }
 .button:hover {
-  background: var(--accent-ink);
+  background: var(--accent-hover);
 }
-:root[data-theme="light"] .button:hover {
-  background: var(--accent-deep);
+/* A smaller act beside the text: copy, show, filter. */
+.button.quiet {
+  padding: 0.3em 0.95em;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent-ink);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.button.quiet:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+/* A <button> that reads as a link in the text. */
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-ink);
+  font: inherit;
+  text-align: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+.link-button:hover {
+  text-decoration-thickness: 0.12em;
+}
+.button:active,
+.link-button:active {
+  transform: translateY(1px);
+}
+/* A row of things to do: a button, then links. */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.4rem;
+  margin-top: 1.6rem;
+}
+/* Fingers need more height than the words have. */
+@media (pointer: coarse) {
+  .actions a:not(.button),
+  .link-button {
+    display: inline-block;
+    padding-block: 0.45rem;
+  }
+}
+
+/* Read aloud, not shown. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A note that what is shown is a preview, not the published plan (the work pages). */
+.preview {
+  margin-top: 2rem;
+  padding-left: 0.9rem;
+  border-left: 2px dashed var(--muted);
+  font-size: var(--text-s);
+  color: var(--ink-soft);
 }
 
 /* ── Running text (rendered markdown) ───────────────────────────────────── */
@@ -244,11 +496,11 @@ img {
   margin-top: 1em;
 }
 .prose h2 {
-  font-size: 1.7rem;
+  font-size: var(--text-h2);
   margin-top: 2.4em;
 }
 .prose h3 {
-  font-size: 1.3rem;
+  font-size: var(--text-h3);
   font-style: italic;
   margin-top: 2em;
 }
@@ -286,8 +538,8 @@ img {
 .prose .plate img {
   display: block;
   padding: 0.75rem;
-  background: #fffcf5;
-  border-radius: 0.5rem;
+  background: var(--plate);
+  border-radius: var(--radius);
   border: 1px solid var(--line);
 }
 
@@ -307,7 +559,7 @@ img {
 .figure figcaption {
   max-width: 27rem;
   margin-top: 1em;
-  font-size: 0.86rem;
+  font-size: var(--text-xs);
   font-style: italic;
   line-height: 1.4;
   color: var(--ink-soft);
@@ -376,4 +628,13 @@ img {
 }
 .figure text.end {
   text-anchor: end;
+}
+/* A phone draws the figures smaller, so their labels are set larger. */
+@media (max-width: 30rem) {
+  .figure text {
+    font-size: 18px;
+  }
+  .figure text.s {
+    font-size: 16.5px;
+  }
 }

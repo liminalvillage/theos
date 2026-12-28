@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { affecting, normalizeProjects, type RawProjects } from "./model";
+import { affecting, normalizeDrafts, normalizeProjects, type RawProjects } from "./model";
 import { labelOf, parseEffects } from "./profile.js";
 
 const SECTORS = [
@@ -55,6 +55,13 @@ describe("projects", () => {
     expect(affecting(projects, "water-availability")).toHaveLength(1);
     expect(affecting(projects, "energy")).toHaveLength(0);
   });
+  it("keeps a project's home cell, from its holon's settings or from the coordinates in its file", () => {
+    const toCell = (given: unknown) => (typeof given === "string" ? `cell:${given}` : Array.isArray(given) ? "cell:at" : null);
+    const found = normalizeProjects(raw([{ ...farm, hex: "x" }, { ...farm, id: "b", at: [1, 2] }, { ...farm, id: "c" }]), SECTORS, undefined, toCell);
+    expect(found.map((p) => p.hex)).toEqual(["cell:x", "cell:at", null]);
+    expect(normalizeProjects(raw([{ ...farm, hex: "x" }]), SECTORS)[0].hex).toBeNull();
+  });
+
   it("leaves out a record it cannot read, and says why", () => {
     const skipped: string[] = [];
     const bad = [{ id: "a", name: "A", effects: { moon: 1 } }, { id: "b", name: "B", effects: { food: 1 }, framework: "other" }];
@@ -67,5 +74,34 @@ describe("projects", () => {
       "dam",
       "farm",
     ]);
+  });
+});
+
+describe("drafts", () => {
+  const village = { id: "village", origin: "root", holon: "holon_v", name: "Village", description: "a village", url: "https://v.example", hex: "cell", effects: { food: 2 } };
+  const forest = { id: "land-forest", origin: "elsewhere", name: "Forest", place: "Land", films: ["abc", 3], url: null, effects: { water: { value: 3, why: "springs" }, energy: -1 } };
+  const cell = (v: unknown) => (v === "cell" ? "CELL" : null);
+
+  it("reads each as a project whose effects are a draft", () => {
+    const [f, v] = normalizeDrafts([village, forest], SECTORS, [], undefined, cell);
+    expect(f).toMatchObject({ id: "land-forest", name: "Forest", place: "Land", draft: true, origin: "elsewhere", holon: null, url: null, films: ["abc"], hex: null });
+    expect(f.sector.slug).toBe("water-availability");
+    expect(f.effects.map((e) => [e.slug, e.value, e.why])).toEqual([["water-availability", 3, "springs"], ["energy", -1, null]]);
+    expect(v).toMatchObject({ id: "village", draft: true, origin: "root", holon: "holon_v", url: "https://v.example", hex: "CELL", example: false });
+  });
+
+  it("lets a hosted root speak for itself, and leaves out a work that has joined", () => {
+    const hosted = normalizeProjects(raw([{ id: "holon_v", name: "The Village", description: "ours", effects: { energy: 3 } }, { id: "h2", name: "forest", effects: { food: 1 } }]), SECTORS);
+    const drafts = normalizeDrafts([village, forest], SECTORS, hosted);
+    expect(drafts).toHaveLength(1);
+    expect(drafts[0]).toMatchObject({ id: "village", name: "Village", draft: false, description: "ours", sector: { slug: "energy" } });
+    expect(drafts[0].effects.map((e) => [e.slug, e.value])).toEqual([["energy", 3]]);
+  });
+
+  it("leaves out a draft that helps no sector, and says why", () => {
+    const skipped: string[] = [];
+    expect(normalizeDrafts([{ ...forest, effects: { energy: -1 } }, { ...village, effects: { fod: 1 } }], SECTORS, [], (id, why) => skipped.push(`${id}: ${why}`))).toEqual([]);
+    expect(skipped).toHaveLength(2);
+    expect(skipped[1]).toMatch(/village: .*not a sector/);
   });
 });

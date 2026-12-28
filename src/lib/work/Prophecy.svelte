@@ -40,9 +40,9 @@
     margin-top: 1.7rem;
   }
   .told {
-    font-size: 1.3rem;
+    font-size: var(--text-h3);
     font-style: italic;
-    line-height: 1.32;
+    line-height: 1.3;
     color: var(--muted);
     text-wrap: pretty;
   }
@@ -55,7 +55,7 @@
   }
   .state {
     margin-top: 0.3rem;
-    font-size: 0.95rem;
+    font-size: var(--text-s);
     color: var(--ink-soft);
   }
   .sector {

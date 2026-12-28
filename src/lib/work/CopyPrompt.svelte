@@ -19,56 +19,39 @@
 
 <div class="prompt">
   <p>{text}</p>
-  <button type="button" onclick={copy}>{copied ? "Copied" : label}</button>
-  <span class="sr" aria-live="polite">{copied ? "Copied to the clipboard" : ""}</span>
+  <button type="button" class="button quiet" onclick={copy}>{copied ? "Copied" : label}</button>
+  <span class="sr-only" aria-live="polite">{copied ? "Copied to the clipboard" : ""}</span>
 </div>
 
 <style>
   .prompt {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 0.8rem 1rem;
     align-items: start;
     padding: 1rem 1.15rem;
     border: 1px solid var(--line);
     border-left: 3px solid var(--accent);
-    border-radius: 0.4rem;
+    border-radius: var(--radius);
     background: color-mix(in srgb, var(--card) 80%, transparent);
   }
   p {
-    margin: 0;
-    font-size: 1rem;
     line-height: 1.45;
+    -webkit-user-select: all;
     user-select: all;
     overflow-wrap: anywhere;
   }
-  button {
-    padding: 0.3em 0.95em;
-    border: 1px solid var(--accent);
-    border-radius: 999px;
-    background: transparent;
-    color: var(--accent-ink);
-    font: inherit;
-    font-size: 0.9rem;
-    cursor: pointer;
-  }
-  button:hover {
-    background: var(--accent);
-    color: var(--on-accent);
-  }
-  .sr {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
   @media (max-width: 26rem) {
     .prompt {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
     button {
       justify-self: start;
+    }
+  }
+  @media (pointer: coarse) {
+    button {
+      min-height: 2.75rem;
     }
   }
 </style>

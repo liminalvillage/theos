@@ -12,7 +12,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.4em;
-    font-size: 0.85rem;
+    font-size: var(--text-xs);
     font-style: italic;
     color: var(--ink-soft);
     white-space: nowrap;

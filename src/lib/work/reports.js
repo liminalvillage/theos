@@ -1,11 +1,12 @@
-// What people can report on a quest, each as an issue in the GitBook's
-// repository: the words the site fills in, and how a program reads them back.
+// What people can report, each as an issue in the GitBook's repository: on a
+// quest, or to propose a quest or a project that is missing. The words the
+// site fills in, and how a program reads them back.
 //
 // Pure, and plain JavaScript, because the site and the bridge that carries
 // issues into the holon (scripts/bridge.mjs) share it.
 
 /** @typedef {{ key: string, label: string }} Field */
-/** @typedef {"claim" | "build" | "blocker" | "tried" | "offer" | "propose"} Report */
+/** @typedef {"claim" | "build" | "blocker" | "tried" | "offer" | "propose" | "project"} Report */
 
 const PLACE = "a town or region, never an address";
 
@@ -40,7 +41,18 @@ export const REPORTS = {
     title: "Proposal",
     fields: [
       { key: "missing", label: "What is missing, and who needs it" },
+      { key: "needs", label: "It needs (skills, tools, a place, materials)" },
       { key: "done", label: "It is done when" },
+    ],
+  },
+  // Something that goes on in a place, where a quest is a piece of work with an end.
+  project: {
+    title: "Project",
+    fields: [
+      { key: "what", label: "What it is, and who it serves" },
+      { key: "place", label: `Place (${PLACE})` },
+      { key: "effects", label: "Its effect on each sector it changes (the sector, a number from -3 to 3, and why)" },
+      { key: "needs", label: "What it still needs" },
     ],
   },
 };
